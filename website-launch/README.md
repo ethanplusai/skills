@@ -7,7 +7,7 @@ Three Agent Skills that carry a website from "built" to "launched and verified".
 From a fresh clone, against a staging url of your own:
 
     git clone https://github.com/ethanplusai/skills
-    cd skills/plugins/website-launch
+    cd skills/website-launch
     node skills/launch-audit/scripts/launch-audit.mjs --url https://staging.your-site.example
 
 Node 20, no install step, no dependencies. The audit is read-only and always exits 0; it writes a
@@ -64,12 +64,12 @@ Install all three with the skills CLI:
 
     npx skills add ethanplusai/skills --skill pre-launch --skill launch-audit --skill post-launch
 
-Or clone the repository and point the agent at `plugins/website-launch/skills/`:
+Or clone the repository and point the agent at `website-launch/skills/`:
 
     git clone https://github.com/ethanplusai/skills
-    cd skills/plugins/website-launch
+    cd skills/website-launch
 
-Then either add `skills/plugins/website-launch/skills` to wherever your tool looks for skills, or copy the
+Then either add `skills/website-launch/skills` to wherever your tool looks for skills, or copy the
 three directories — `skills/pre-launch`, `skills/launch-audit`, `skills/post-launch` — into that
 location **together**, preserving their relative layout. Nothing in the skills refers to an
 agent-specific path or variable, so there is nothing else to configure.

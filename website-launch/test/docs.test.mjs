@@ -51,11 +51,11 @@ test('AGENTS.md names all three skills', () => {
 test('the plugin manifest and the skills catalog list exactly the three skills', () => {
   const plugin = JSON.parse(read('.claude-plugin/plugin.json'))
   assert.equal(plugin.name, 'website-launch')
-  // The catalog lives at the root of the skills repo, two levels up.
-  const catalog = JSON.parse(readFileSync(join(REPO_ROOT, '..', '..', '.claude-plugin', 'marketplace.json'), 'utf8'))
+  // The catalog lives at the root of the skills repo, one level up.
+  const catalog = JSON.parse(readFileSync(join(REPO_ROOT, '..', '.claude-plugin', 'marketplace.json'), 'utf8'))
   const entry = catalog.plugins.find((p) => p.name === 'website-launch')
   assert.ok(entry, 'website-launch is missing from the skills catalog')
-  assert.equal(entry.source, './plugins/website-launch')
+  assert.equal(entry.source, './website-launch')
   assert.deepEqual(entry.skills, ['./skills/pre-launch', './skills/launch-audit', './skills/post-launch'])
   for (const skill of entry.skills) {
     assert.ok(existsSync(join(REPO_ROOT, skill, 'SKILL.md')), `${skill} has no SKILL.md`)

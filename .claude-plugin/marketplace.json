@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "design-with-taste",
-      "source": "./plugins/design-with-taste",
+      "source": "./design-with-taste",
       "description": "Design like a person with taste: raise the bar, find references with you through DesignTaste, study real sites, check the work by looking at it. Connects the DesignTaste MCP.",
       "category": "design",
       "skills": [
@@ -17,7 +17,7 @@
     },
     {
       "name": "on-brand",
-      "source": "./plugins/on-brand",
+      "source": "./on-brand",
       "description": "Keep everything an agent makes on brand: find the guide, follow it exactly, check work against it, keep it current, and write one when there isn't one.",
       "category": "design",
       "skills": [
@@ -26,7 +26,7 @@
     },
     {
       "name": "website-launch",
-      "source": "./plugins/website-launch",
+      "source": "./website-launch",
       "description": "Carry a website from built to launched and verified: pre-launch gate, launch audit, post-launch cutover and 30-day watch. Read-only, any stack.",
       "category": "launch",
       "skills": [
@@ -37,7 +37,7 @@
     },
     {
       "name": "generate-image",
-      "source": "./plugins/generate-image",
+      "source": "./generate-image",
       "description": "Generate real images for what you're building (heroes, product shots, illustrations, textures) from inside your agent.",
       "category": "media",
       "skills": [
@@ -61,7 +61,7 @@
     },
     {
       "name": "conductor",
-      "source": "./plugins/conductor",
+      "source": "./conductor",
       "description": "Let one coding-agent session see, read, steer and start your other Claude Code and Codex sessions.",
       "category": "development",
       "skills": [

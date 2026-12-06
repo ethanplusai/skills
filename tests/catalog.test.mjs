@@ -13,11 +13,16 @@ const exists = (p) => stat(p).then(() => true, () => false);
 test("every plugin folder is in the catalog, and every entry is valid", async () => {
   const catalog = await readJson(".claude-plugin/marketplace.json");
   assert.equal(catalog.name, "ethanplus");
-  const folders = (await readdir(join(root, "plugins"))).sort();
+  // A plugin is any top-level folder with a Claude Code manifest.
+  const folders = [];
+  for (const d of await readdir(root)) {
+    if (await exists(join(root, d, ".claude-plugin", "plugin.json"))) folders.push(d);
+  }
+  folders.sort();
   // Skills that live in the repo of the tool they belong to (Anywhere's) are linked, not copied.
   const linked = catalog.plugins.filter((p) => typeof p.source === "object");
   const local = catalog.plugins.filter((p) => typeof p.source === "string");
-  assert.deepEqual(local.map((p) => p.name).sort(), folders, "catalog and plugins/ must list the same plugins");
+  assert.deepEqual(local.map((p) => p.name).sort(), folders, "the catalog and the plugin folders must list the same plugins");
   for (const entry of linked) {
     assert.equal(entry.source.source, "git-subdir", `${entry.name}: linked plugins use a git-subdir source`);
     assert.match(entry.source.url, /^ethanplusai\//, `${entry.name}: linked plugins come from ethanplusai repos`);
@@ -27,7 +32,7 @@ test("every plugin folder is in the catalog, and every entry is valid", async ()
 
   const seen = new Set();
   for (const entry of local) {
-    assert.equal(entry.source, `./plugins/${entry.name}`);
+    assert.equal(entry.source, `./${entry.name}`);
     assert.ok(entry.description && entry.category, `${entry.name} needs a description and a category`);
     const manifest = await readJson(join(entry.source, ".claude-plugin/plugin.json"));
     assert.equal(manifest.name, entry.name, `${entry.name}: plugin.json name must match`);

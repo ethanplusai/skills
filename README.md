@@ -42,13 +42,13 @@ In Claude Code, add the catalog once, then install plugins by name:
 | `launch-audit` | A read-only audit of a staging or live site: links, SEO, accessibility, forms, performance, redirects and more. |
 | `post-launch` | Cutover checks on launch day, then a 30-day watch. |
 
-These three share one engine, so install them together. See [plugins/website-launch](plugins/website-launch).
+These three share one engine, so install them together. See [website-launch](website-launch).
 
 ### Images
 
 | Skill | What it does |
 | --- | --- |
-| `generate-image` | Generates real images for what you're building (heroes, product shots, illustrations, textures) from inside your agent. See [plugins/generate-image](plugins/generate-image). |
+| `generate-image` | Generates real images for what you're building (heroes, product shots, illustrations, textures) from inside your agent. See [generate-image](generate-image). |
 
 ### Memory
 
@@ -65,7 +65,7 @@ These three share one engine, so install them together. See [plugins/website-lau
 | `conductor-digest` | A one-screen summary of every agent session on your machine. |
 | `conductor-watch` | Waits for another session to finish or say something. |
 
-See [plugins/conductor](plugins/conductor).
+See [conductor](conductor).
 
 More are on the way: writing, SEO, launch QA, and thinking and planning.
 
@@ -80,7 +80,7 @@ Two of these skills are the agent half of tools I build:
 
 ```
 .claude-plugin/marketplace.json     the catalog: every plugin and its skills
-plugins/<plugin>/
+<plugin>/                           one folder per plugin, e.g. on-brand/
   .claude-plugin/plugin.json        Claude Code plugin manifest
   skills/<skill>/SKILL.md           the skill itself, plus its references and scripts
   README.md, tests, ...             anything else that plugin needs

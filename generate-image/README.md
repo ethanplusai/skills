@@ -64,7 +64,7 @@ the first time and walks you through anything that's missing.
 
 ```bash
 git clone https://github.com/ethanplusai/skills
-cp -R skills/plugins/generate-image/skills/generate-image ~/.claude/skills/   # Claude Code, all projects
+cp -R skills/generate-image/skills/generate-image ~/.claude/skills/   # Claude Code, all projects
 # or: .claude/skills/ inside one project, or your agent's skills folder
 ```
 

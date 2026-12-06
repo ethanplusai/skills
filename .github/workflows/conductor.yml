@@ -2,9 +2,9 @@ name: conductor
 on:
   push:
     branches: [main]
-    paths: ["plugins/conductor/**"]
+    paths: ["conductor/**"]
   pull_request:
-    paths: ["plugins/conductor/**"]
+    paths: ["conductor/**"]
 permissions:
   contents: read
 jobs:
@@ -17,7 +17,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     defaults:
       run:
-        working-directory: plugins/conductor
+        working-directory: conductor
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

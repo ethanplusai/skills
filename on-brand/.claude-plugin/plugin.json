@@ -2,7 +2,7 @@
   "name": "on-brand",
   "description": "Keep everything an agent makes on brand: find the brand guide, follow it exactly, check work against it, keep it current, and write one when there isn't one.",
   "author": { "name": "Ethan Rogers", "url": "https://ethanplus.ai" },
-  "homepage": "https://github.com/ethanplusai/skills/tree/main/plugins/on-brand",
+  "homepage": "https://github.com/ethanplusai/skills/tree/main/on-brand",
   "repository": "https://github.com/ethanplusai/skills",
   "license": "MIT",
   "keywords": ["brand", "brand guide", "design system", "voice", "style guide"]

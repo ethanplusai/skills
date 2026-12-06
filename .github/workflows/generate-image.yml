@@ -2,9 +2,9 @@ name: generate-image
 on:
   push:
     branches: [main]
-    paths: ["plugins/generate-image/**"]
+    paths: ["generate-image/**"]
   pull_request:
-    paths: ["plugins/generate-image/**"]
+    paths: ["generate-image/**"]
 permissions:
   contents: read
 jobs:
@@ -12,7 +12,7 @@ jobs:
     runs-on: macos-15 # Apple Silicon runner
     defaults:
       run:
-        working-directory: plugins/generate-image
+        working-directory: generate-image
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5

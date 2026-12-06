@@ -1,13 +1,13 @@
 # Working in this repo
 
-This repo holds Ethan Rogers' public agent skills. Each plugin under `plugins/` stands on its own,
+This repo holds Ethan Rogers' public agent skills. Each plugin is a folder at the top of the repo and stands on its own,
 with its own README and tests. The catalog at `.claude-plugin/marketplace.json` lists every plugin
 and its skills.
 
 ## Adding a skill
 
 1. Put it in an existing plugin if it shares code or purpose with one; otherwise create
-   `plugins/<name>/` with `.claude-plugin/plugin.json` and `skills/<skill>/SKILL.md`.
+   `<name>/` at the top of the repo with `.claude-plugin/plugin.json` and `skills/<skill>/SKILL.md`.
 2. Add it to the catalog: the plugin entry with a `category`, and the skill path in its `skills` list.
 3. Add a row to the README table for its category.
 4. Run `node --test tests/*.test.mjs`. If Claude Code is installed, also run `claude plugin validate .`.
