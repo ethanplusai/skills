@@ -16,6 +16,8 @@ Or install one directly:
 npx skills add ethanplusai/skills --skill on-brand
 ```
 
+`memory` lives in the Anywhere repo, so with the skills CLI install it from there: `npx skills add ethanplusai/anywhere`.
+
 In Claude Code, add the catalog once, then install plugins by name:
 
 ```sh
@@ -52,7 +54,7 @@ These three share one engine, so install them together. See [plugins/website-lau
 
 | Skill | What it does |
 | --- | --- |
-| `memory` | Gives all your agents one memory. It captures ideas, decisions and next steps from what you say, files each in the right place in [Anywhere](https://anywr.ai), saves ideas mid-task without breaking your focus, and brings the right things back when you start work or finish a task. Needs Anywhere (free to run on your computer, or hosted). |
+| `memory` | Gives all your agents one memory. It captures ideas, decisions and next steps from what you say, files each on the right page in [Anywhere](https://anywr.ai), saves ideas mid-task without breaking your focus, and brings the right things back when you start work or finish a task. It's Anywhere's own skill (named `anywhere` once installed), kept in the [Anywhere repo](https://github.com/ethanplusai/anywhere/tree/main/skill) and linked from here. |
 
 ### Development
 

@@ -1,9 +1,0 @@
-{
-  "name": "memory",
-  "description": "Give your agents one memory: capture ideas, decisions and next steps from what you say, file them in the right place in Anywhere, and bring them back when they matter.",
-  "author": { "name": "Ethan Rogers", "url": "https://ethanplus.ai" },
-  "homepage": "https://anywr.ai",
-  "repository": "https://github.com/ethanplusai/skills",
-  "license": "MIT",
-  "keywords": ["memory", "ideas", "decisions", "context", "anywhere", "mcp"]
-}

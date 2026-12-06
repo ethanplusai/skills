@@ -46,11 +46,17 @@
     },
     {
       "name": "memory",
-      "source": "./plugins/memory",
-      "description": "Give your agents one memory: capture ideas, decisions and next steps from what you say, file them in the right place in Anywhere, and bring them back when they matter.",
+      "source": {
+        "source": "git-subdir",
+        "url": "ethanplusai/anywhere",
+        "path": "skill"
+      },
+      "description": "Give your agents one memory with Anywhere: capture ideas, decisions and next steps from what you say, file them on the right page, and bring them back when they matter. This is Anywhere's own skill.",
       "category": "memory",
+      "homepage": "https://anywr.ai",
+      "strict": false,
       "skills": [
-        "./skills/memory"
+        "./anywhere"
       ]
     },
     {

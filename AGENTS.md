@@ -12,6 +12,12 @@ and its skills.
 3. Add a row to the README table for its category.
 4. Run `node --test tests/*.test.mjs`. If Claude Code is installed, also run `claude plugin validate .`.
 
+## Skills that belong to a tool
+
+A skill that is the agent half of one of my tools (Anywhere's `anywhere` skill, for example) lives in
+that tool's repo, where the tool builds and ships it. The catalog links to it with a `git-subdir`
+source, `strict: false` and its `skills` list, instead of copying it here.
+
 ## Writing skills
 
 - A skill teaches a process. It never imposes a visual style, a voice or one person's taste on the
