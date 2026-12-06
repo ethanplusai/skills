@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { run, makeHome, SCRIPTS, REPO } from "./helpers.mjs";
+import { run, makeHome, SCRIPTS, REPO, codexDayDir } from "./helpers.mjs";
 
 const SCRIPT = path.join(SCRIPTS, "read.mjs");
 const FIX = path.join(REPO, "tests", "fixtures");
@@ -18,7 +18,7 @@ function seedClaude(home) {
 }
 
 function seedCodex(home, ageMs) {
-  const day = path.join(home, ".codex", "sessions", "2026", "09", "14");
+  const day = codexDayDir(home);
   fs.mkdirSync(day, { recursive: true });
   const f = path.join(day, "rollout-2026-09-14T02-24-52-01a00000-1111-7222-8333-444455556666.jsonl");
   fs.copyFileSync(path.join(FIX, "codex-rollout.jsonl"), f);

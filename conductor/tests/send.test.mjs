@@ -4,7 +4,7 @@ import fs from "node:fs";
 import net from "node:net";
 import os from "node:os";
 import path from "node:path";
-import { run, makeHome, makeBin, SCRIPTS, REPO } from "./helpers.mjs";
+import { run, makeHome, makeBin, SCRIPTS, REPO, codexDayDir } from "./helpers.mjs";
 
 const SCRIPT = path.join(SCRIPTS, "send.mjs");
 const FIX = path.join(REPO, "tests", "fixtures");
@@ -46,7 +46,7 @@ test("send refuses to target the conductor's own session", async () => {
 
 test("send refuses the conductor's own codex thread", async () => {
   const home = makeHome();
-  const day = path.join(home, ".codex", "sessions", "2026", "09", "14");
+  const day = codexDayDir(home);
   fs.mkdirSync(day, { recursive: true });
   fs.copyFileSync(path.join(FIX, "codex-rollout.jsonl"), path.join(day, "rollout-2026-09-14T02-24-52-01a00000-1111-7222-8333-444455556666.jsonl"));
   const bin = fs.mkdtempSync(path.join(os.tmpdir(), "bin-"));
@@ -71,7 +71,7 @@ test("send to a dead or socketless claude session is not_live", async () => {
 
 test("send to codex shells out to codex queue with the exact argv", async () => {
   const home = makeHome();
-  const day = path.join(home, ".codex", "sessions", "2026", "09", "14");
+  const day = codexDayDir(home);
   fs.mkdirSync(day, { recursive: true });
   fs.copyFileSync(path.join(FIX, "codex-rollout.jsonl"), path.join(day, "rollout-2026-09-14T02-24-52-01a00000-1111-7222-8333-444455556666.jsonl"));
   const bin = fs.mkdtempSync(path.join(os.tmpdir(), "bin-"));

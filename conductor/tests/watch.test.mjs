@@ -4,7 +4,7 @@ import fs from "node:fs";
 import net from "node:net";
 import os from "node:os";
 import path from "node:path";
-import { run, makeHome, REPO } from "./helpers.mjs";
+import { run, makeHome, REPO, codexDayDir } from "./helpers.mjs";
 
 const SCRIPT = path.join(REPO, "skills", "conductor-watch", "scripts", "watch.mjs");
 const FIX = path.join(REPO, "tests", "fixtures");
@@ -93,7 +93,7 @@ test("a bare --timeout is bad_args, not a one second wait", async () => {
 
 test("watch on codex waits for the rollout to advance and settle", async () => {
   const home = makeHome();
-  const day = path.join(home, ".codex", "sessions", "2026", "09", "14");
+  const day = codexDayDir(home);
   fs.mkdirSync(day, { recursive: true });
   const f = path.join(day, "rollout-2026-09-14T02-24-52-01a00000-1111-7222-8333-444455556666.jsonl");
   fs.copyFileSync(path.join(FIX, "codex-rollout.jsonl"), f);

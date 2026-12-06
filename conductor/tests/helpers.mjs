@@ -38,3 +38,13 @@ export function makeBin(dir, name, body) {
   fs.writeFileSync(file, `#!/bin/sh\n${body}\n`);
   fs.chmodSync(file, 0o755);
 }
+
+/**
+ * Today's Codex sessions folder under a fake home. Conductor only looks back a few days for
+ * rollouts, so seeding a fixed date makes the tests fail once that date is old.
+ */
+export function codexDayDir(home) {
+  const d = new Date();
+  const y = String(d.getUTCFullYear()), m = String(d.getUTCMonth() + 1).padStart(2, "0"), day = String(d.getUTCDate()).padStart(2, "0");
+  return path.join(home, ".codex", "sessions", y, m, day);
+}
