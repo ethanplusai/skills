@@ -1,0 +1,69 @@
+{
+  "name": "ethanplus",
+  "description": "Ethan Rogers' skills for AI agents: design, brand, launch, images, planning and development.",
+  "owner": {
+    "name": "Ethan Rogers",
+    "url": "https://ethanplus.ai"
+  },
+  "plugins": [
+    {
+      "name": "design-with-taste",
+      "source": "./plugins/design-with-taste",
+      "description": "Design like a person with taste: raise the bar, find references with you through DesignTaste, study real sites, check the work by looking at it. Connects the DesignTaste MCP.",
+      "category": "design",
+      "skills": [
+        "./skills/design-with-taste"
+      ]
+    },
+    {
+      "name": "on-brand",
+      "source": "./plugins/on-brand",
+      "description": "Keep everything an agent makes on brand: find the guide, follow it exactly, check work against it, keep it current, and write one when there isn't one.",
+      "category": "design",
+      "skills": [
+        "./skills/on-brand"
+      ]
+    },
+    {
+      "name": "website-launch",
+      "source": "./plugins/website-launch",
+      "description": "Carry a website from built to launched and verified: pre-launch gate, launch audit, post-launch cutover and 30-day watch. Read-only, any stack.",
+      "category": "launch",
+      "skills": [
+        "./skills/pre-launch",
+        "./skills/launch-audit",
+        "./skills/post-launch"
+      ]
+    },
+    {
+      "name": "generate-image",
+      "source": "./plugins/generate-image",
+      "description": "Generate real images for what you're building (heroes, product shots, illustrations, textures) from inside your agent.",
+      "category": "media",
+      "skills": [
+        "./skills/generate-image"
+      ]
+    },
+    {
+      "name": "ideas",
+      "source": "./plugins/ideas",
+      "description": "Capture project ideas mid-task without losing focus, and get reminded when they're relevant.",
+      "category": "planning",
+      "skills": [
+        "./skills/ideas"
+      ]
+    },
+    {
+      "name": "conductor",
+      "source": "./plugins/conductor",
+      "description": "Let one coding-agent session see, read, steer and start your other Claude Code and Codex sessions.",
+      "category": "development",
+      "skills": [
+        "./skills/conductor",
+        "./skills/conductor-worktree",
+        "./skills/conductor-digest",
+        "./skills/conductor-watch"
+      ]
+    }
+  ]
+}

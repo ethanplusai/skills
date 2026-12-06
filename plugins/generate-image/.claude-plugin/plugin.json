@@ -1,0 +1,17 @@
+{
+  "name": "generate-image",
+  "description": "Generate real images for what you're building (heroes, product shots, illustrations, textures) from inside your agent, with local or hosted models.",
+  "author": {
+    "name": "Ethan Rogers",
+    "url": "https://ethanplus.ai"
+  },
+  "homepage": "https://github.com/ethanplusai/skills/tree/main/plugins/generate-image",
+  "repository": "https://github.com/ethanplusai/skills",
+  "license": "MIT",
+  "keywords": [
+    "image",
+    "generation",
+    "assets",
+    "design"
+  ]
+}

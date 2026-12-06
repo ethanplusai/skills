@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://www.skills.sh/ethanplusai/generate-image-skill"><img alt="skills.sh" src="https://img.shields.io/badge/skills.sh-generate--image-black"></a>
-  <a href="https://github.com/ethanplusai/generate-image-skill/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ethanplusai/generate-image-skill/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/ethanplusai/skills/actions/workflows/generate-image.yml"><img alt="CI" src="https://github.com/ethanplusai/skills/actions/workflows/generate-image.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <img alt="Works with Claude Code, Codex, Cursor" src="https://img.shields.io/badge/works%20with-Claude%20Code%20·%20Codex%20·%20Cursor-8A2BE2">
 </p>
@@ -43,7 +43,7 @@ backgrounds, product shots and illustrations instead of gray boxes and
 ## Install
 
 ```bash
-npx skills add ethanplusai/generate-image-skill
+npx skills add ethanplusai/skills --skill generate-image
 ```
 
 That installs the `generate-image` skill for Claude Code, Codex, Cursor, and
@@ -63,8 +63,8 @@ the first time and walks you through anything that's missing.
 <summary><b>Manual install</b></summary>
 
 ```bash
-git clone https://github.com/ethanplusai/generate-image-skill
-cp -R generate-image-skill/skills/generate-image ~/.claude/skills/   # Claude Code, all projects
+git clone https://github.com/ethanplusai/skills
+cp -R skills/plugins/generate-image/skills/generate-image ~/.claude/skills/   # Claude Code, all projects
 # or: .claude/skills/ inside one project, or your agent's skills folder
 ```
 

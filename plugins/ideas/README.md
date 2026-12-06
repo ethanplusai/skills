@@ -55,7 +55,13 @@ This means ideas never get lost. Claude keeps them in mind and brings them up wh
 
 ### 1. Install the `/ideas` slash command
 
-Copy the skill folder to your Claude Code skills directory:
+With the skills CLI:
+
+```bash
+npx skills add ethanplusai/skills --skill ideas
+```
+
+Or copy the skill folder to your Claude Code skills directory, from `plugins/ideas` in this repo:
 
 ```bash
 # Create the skills directory if it doesn't exist

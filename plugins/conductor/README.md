@@ -6,7 +6,7 @@ Works from **Claude Code** and from **Codex**, across every project on your mach
 No daemon, no server, no accounts, no network, no dependencies. Just skills.
 
 ```
-npx skills add ethanplusai/conductor -a claude-code -a codex -y
+npx skills add ethanplusai/skills --skill conductor --skill conductor-worktree --skill conductor-digest --skill conductor-watch -a claude-code -a codex -y
 ```
 
 Then, in any session:
