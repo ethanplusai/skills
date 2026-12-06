@@ -48,11 +48,11 @@ These three share one engine, so install them together. See [plugins/website-lau
 | --- | --- |
 | `generate-image` | Generates real images for what you're building (heroes, product shots, illustrations, textures) from inside your agent. See [plugins/generate-image](plugins/generate-image). |
 
-### Planning
+### Memory
 
 | Skill | What it does |
 | --- | --- |
-| `ideas` | Captures an idea mid-task without breaking your focus, and brings it back when it's relevant. See [plugins/ideas](plugins/ideas). |
+| `memory` | Gives all your agents one memory. It captures ideas, decisions and next steps from what you say, files each in the right place in [Anywhere](https://anywr.ai), saves ideas mid-task without breaking your focus, and brings the right things back when you start work or finish a task. Needs Anywhere (free to run on your computer, or hosted). |
 
 ### Development
 
@@ -66,6 +66,13 @@ These three share one engine, so install them together. See [plugins/website-lau
 See [plugins/conductor](plugins/conductor).
 
 More are on the way: writing, SEO, launch QA, and thinking and planning.
+
+## Tools they use
+
+Two of these skills are the agent half of tools I build:
+
+- **[DesignTaste](https://designtaste.wtf)**: a hand-picked gallery of standout websites with an open MCP server. `design-with-taste` uses it to find references with you. Its plugin connects the MCP for you; there's no account or key.
+- **[Anywhere](https://anywr.ai)**: shared project memory for every agent you use, in Claude, ChatGPT, Codex and others. `memory` keeps it. Run it free on your computer or use the hosted version, then connect it ([how](https://github.com/ethanplusai/anywhere/blob/main/docs/install-for-agents.md)).
 
 ## How it's laid out
 
@@ -81,7 +88,7 @@ Each plugin folder stands on its own. Skills that share code live in the same pl
 
 ## Where these came from
 
-Some of these started as their own repos, which now point here: [website-launch-skills](https://github.com/ethanplusai/website-launch-skills), [generate-image-skill](https://github.com/ethanplusai/generate-image-skill), [claude-ideas](https://github.com/ethanplusai/claude-ideas) and [conductor](https://github.com/ethanplusai/conductor). Their full commit history came with them.
+Some of these started as their own repos, which now point here: [website-launch-skills](https://github.com/ethanplusai/website-launch-skills), [generate-image-skill](https://github.com/ethanplusai/generate-image-skill) and [conductor](https://github.com/ethanplusai/conductor). Their full commit history came with them. `memory` replaces my older [claude-ideas](https://github.com/ethanplusai/claude-ideas) command.
 
 ## Contributing
 

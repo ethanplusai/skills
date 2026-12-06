@@ -1,6 +1,6 @@
 {
   "name": "ethanplus",
-  "description": "Ethan Rogers' skills for AI agents: design, brand, launch, images, planning and development.",
+  "description": "Ethan Rogers' skills for AI agents: design, brand, memory, launch, images and development.",
   "owner": {
     "name": "Ethan Rogers",
     "url": "https://ethanplus.ai"
@@ -45,12 +45,12 @@
       ]
     },
     {
-      "name": "ideas",
-      "source": "./plugins/ideas",
-      "description": "Capture project ideas mid-task without losing focus, and get reminded when they're relevant.",
-      "category": "planning",
+      "name": "memory",
+      "source": "./plugins/memory",
+      "description": "Give your agents one memory: capture ideas, decisions and next steps from what you say, file them in the right place in Anywhere, and bring them back when they matter.",
+      "category": "memory",
       "skills": [
-        "./skills/ideas"
+        "./skills/memory"
       ]
     },
     {
