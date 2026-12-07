@@ -12,7 +12,7 @@ This skill puts you in that loop. It is not a visual style. Nothing here should 
 The loop:
 
 1. Set the bar
-2. Find out what they like, with real examples
+2. Find out what they like, with real examples, and stop to check in
 3. Study the references by looking at them
 4. Commit to a direction and build it
 5. Look at what you made
@@ -52,12 +52,14 @@ Open: <what they've left to you>
 
 - `search_sites` with the brief's words, a `category` and a visual `tag` (Dark, Minimal, Editorial, Typography, Motion, 3D, Playful and others).
 - `find_similar_sites` from a site they named that's in the catalog, or from tags.
-- `get_site` with `include_image: true` to see a screenshot, and read its `observation`, `lesson` and `caution` notes. The lesson says what to take; the caution says how copying it goes wrong.
+- `get_site` with `include_image: true` to see a screenshot, and read its `observation` and, where present, its `lesson` and `caution` notes. The lesson says what to take; the caution says how copying it goes wrong.
 - `get_saved_list` if they give you a `dt_...` moodboard ID. That is their taste, already curated.
 
 See [references/designtaste-mcp.md](references/designtaste-mcp.md) for tool details, search recipes, and what to do when the MCP isn't connected.
 
 **Check in: "Is this what you mean?"** Before you build anything big, show 4 to 8 references grouped into 2 or 3 distinct directions, with one line each on what you'd take from it. Make a shareable moodboard with `create_saved_list` so they can open it in a browser and look properly. Ask one question: which direction, or which pieces from each. Their answer tells you more than any description.
+
+This check-in is a stop. For a new design or a redesign, end your turn after it and wait for their answer. Don't build first and ask afterwards: a finished page anchors them to your guess.
 
 If they've said they're away or don't want questions, pick the direction yourself, say which and why at the top of your work, and carry on.
 
