@@ -35,6 +35,10 @@ Installing the design-with-taste plugin for Claude Code connects it automaticall
 - `tags`, `category`, `theme` (light or dark).
 - `url`: the live site, for studying it in a browser.
 - `thumbUrl` (640×400), `previewUrl` (720 wide) and `imageUrl` (a tall full-page capture). The full-page capture shows the page's whole rhythm; the thumbnail only shows the top.
+  `include_image` returns only the thumbnail, which is enough to choose but not enough to build from.
+  To study an anchor, open the site itself in a browser. If you can't, open `imageUrl` in a browser
+  (a plain HTTP fetch of these image URLs can be refused as bot traffic) and read it in crops about
+  one screen tall, top to bottom, so type sizes and spacing are readable.
 
 Treat the notes as a curator's starting point. Your own look at the live site decides what you take.
 

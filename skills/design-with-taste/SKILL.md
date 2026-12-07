@@ -13,9 +13,9 @@ The loop:
 
 1. Set the bar
 2. Find out what they like, with real examples, and stop to check in
-3. Study the references by looking at them
-4. Commit to a direction and build it
-5. Look at what you made
+3. Work from one anchor reference
+4. Build to the anchor's system
+5. Compare it with the anchor, side by side
 6. Show it, then go further
 7. Write the taste down
 
@@ -25,8 +25,9 @@ Do all of it for a new design or a redesign. For a small change (one button, one
 
 The person who wrote this skill got his best results by telling the agent things like: *"I want you to genuinely impress me. Try to even impress yourself. Make it 100 times better than you normally would. Literally 100 times better."* That sounds like hype. It works because it changes what the agent is aiming at. Hold yourself to that without being told:
 
+- **The references are the bar.** Your page should sit next to the best reference you found without looking like the amateur in the room. If it would not, it isn't done, however clever it is.
 - **Your first idea is the median.** Before you design, write one line describing the obvious version: the layout and look anyone would produce from this brief. That is the thing to beat, not the plan.
-- **Name the signature moment before you build.** Every memorable design has one thing someone would screenshot and send to a friend: an interaction, a type treatment, a transition, an object. Decide what yours is and where it lives. Build it properly, not as a demo.
+- **Name the signature moment before you build.** Every memorable design has one thing someone would screenshot and send to a friend: often a photograph, a type treatment or a layout decision, sometimes an interaction. Decide what yours is and where it lives. A gadget (a draggable widget, an object drawn in CSS) is not a signature moment unless the references would do it too.
 - **Spend boldness in one place.** One loud idea, everything else quiet and exact. Ambition is not clutter. Ten effects read as a template; one perfect effect reads as taste.
 - **Craft is part of the bar.** Alignment, optical centering, consistent baselines in numbers, hover and focus states, empty and error states, loading, mobile, reduced motion, how a share image crops in a text message. Most "wow" is a hundred small things that are right.
 - **Creative control means use it.** If the person hands you the wheel, make real decisions (new type, new art direction, cutting something that no longer fits) and tell them what you decided and why. Don't ask permission for each move.
@@ -63,45 +64,57 @@ This check-in is a stop. For a new design or a redesign, end your turn after it 
 
 If they've said they're away or don't want questions, still find and study references (steps 2 and 3); only skip the wait. Pick the direction yourself from those references, say which and why at the top of your work, and carry on. Building from memory is the failure this skill exists to prevent, and "don't ask me anything" doesn't change that.
 
-## 3. Study the references by looking at them
+## 3. Work from one anchor reference
 
-A text summary of a website tells you almost nothing about why it's good. Look at it the way a person would.
+Agents fail here by glancing at a few thumbnails and then designing from memory. A thumbnail shows you the mood. The quality lives in measurements, imagery and restraint you can only see at full size.
 
-- **Open the live site in a real browser if you have one.** Scroll the whole page. Hover the headline, the buttons, the cards, the nav. Watch what moves and how. Resize to phone width. Screenshots and thumbnails miss motion and interaction, which is often the best part.
-- **Find out how the effect works.** For anything worth taking, inspect it: the DOM structure, computed styles, the CSS rules and keyframes behind it, the font family, size, weight and tracking, the colors, radii, shadows and timings. "The letters turn into 3D objects on hover" becomes something you can build only once you know it's per-letter spans swapping to images with a spring easing.
-- **Write a reference sheet.** For each site: the one to three things worth taking, how each one works, and what not to take.
-- **Take techniques, never identities.** Don't copy logos, wordmarks, copy, illustrations, photography, or a whole layout. Take the mechanism and the principle.
-- **Combine to make something new.** The best results usually merge ideas from two references into something neither has. One example: a heading where each letter becomes a 3D object as the cursor passes over it (from one site), merged with a headline whose key word cycles inside a pill with an icon (from another), produced a hero neither site has.
+**Pick an anchor.** From the references, choose the one site whose quality you are going to match, ideally one close to the person's product in kind (a shop for a shop, a tool for a tool), not just in mood. Add at most one secondary reference for a specific technique. Say which you chose.
 
-[references/studying-live-sites.md](references/studying-live-sites.md) has browser recipes for touring a page, hovering across a headline, and pulling the CSS behind an effect.
+**Look at the whole page at full size.**
 
-If you can't open a browser, use the full-page screenshots from `get_site` (`imageUrl` is a tall capture) and say plainly what you couldn't see, especially motion.
+- Open the live site in a real browser if you have one: scroll it, hover, resize to phone width. See [references/studying-live-sites.md](references/studying-live-sites.md).
+- Otherwise open its `imageUrl`, the tall full-page capture, in a browser and read it in screen-sized crops from top to bottom. A plain HTTP fetch of DesignTaste images can be blocked by bot protection; a browser gets through.
+- Never work from the 640×400 thumbnail alone.
 
-## 4. Commit to a direction and build it
+**Write the anchor's system down, measured.** Before any code, fill this in from what you see:
 
-Write the direction down before you code. Keep it short:
+```
+Anchor: <site>, and why it fits
+Grid: <max width, columns, outer margins, gutter>
+Type: <family style, sizes for display / heading / body / label in px, weights, tracking, case>
+Color: <background, text, accent, how much of the page each covers>
+Imagery: <what kind (photography, product shots, 3D, screenshots), how big, how cropped, how much of each screen is image>
+Rhythm: <section heights, space between sections, how dense each screen is>
+Restraint: <what it leaves out: borders, shadows, effects, copy>
+Take: <the 2 or 3 things you are taking>
+```
 
-- **Type:** specific families and roles, chosen for this project. Not the default you use everywhere.
-- **Color:** a few named hex values.
-- **Layout:** one sentence, plus a rough sketch if it helps.
-- **Signature moment:** what it is and where it lives.
-- **Motion:** what moves, why, and what respects reduced motion.
-- **Left out on purpose:** what you're not doing.
+**Get real imagery.** Most standout sites are standout because of their images. Match what the anchor does:
 
-Then compare it to the brief and to your one-line "obvious version". If any part of the direction could have come from any similar prompt, change that part.
+1. Use the person's own photos, product shots or screenshots if there are any.
+2. Otherwise generate images with an image model, for example the `generate-image` skill, art-directed to match the anchor's imagery notes.
+3. Otherwise use licensed stock (such as Unsplash), chosen and cropped with care, and say it's a stand-in.
+
+Never stand in a CSS drawing or an SVG illustration of the product where the anchor uses photography. For a software product, the real interface is the imagery, built at the same fidelity as the anchor's.
+
+**Take techniques, never identities.** Take the measurements, the mechanisms and the principles. Don't copy logos, wordmarks, copy, illustrations, photography or a whole layout. Combine the anchor with a technique from the secondary reference to make something neither has.
+
+## 4. Build to the anchor's system
+
+Write the direction down before you code: type, color, layout, imagery, the signature moment, motion and what reduced motion does, and what you're leaving out on purpose. Start from the anchor's measured system, then make it the person's: their content, their product, their brand. If any part of the direction could have come from any similar prompt, change that part.
 
 **Check in before a big change, not after.** If the direction drops something they had (an art style, a font, a section), changes the brand, or would be expensive to undo, say it in three lines and let them react. Otherwise build, and list those choices under "Decisions for you" when you show it.
 
 Build with their real content. Placeholder text hides layout problems and makes everything look generic.
 
-## 5. Look at what you made
+## 5. Compare it with the anchor, side by side
 
-You haven't finished when it compiles. You've finished when you've looked at it.
+You haven't finished when it compiles, or when it has no bugs. You've finished when it holds up next to the anchor.
 
-- Screenshot it at phone, tablet and desktop widths. Capture hover states mid-animation and scroll through the page.
-- Put your screenshots next to the references. Would yours sit comfortably beside them? If not, find the gap and close it.
-- Critique like a designer: what's misaligned, what's crowded, what's timid, what's generic, what breaks at a narrow width. Fix it, then look again. Do at least one full pass of this.
-- Check the details people notice: centered icons that aren't, numbers that don't line up, text that wraps one word onto its own line, focus outlines, dark mode if it exists, and how the page's share image looks when cropped.
+- Screenshot your page at the anchor's width and put each of your screens next to the matching crop of the anchor, in one image if you can.
+- List every gap, concretely: "their display type is 64px at weight 400, mine is 96px at 800", "their hero is 80% photograph, mine is a drawn object on a flat color", "they have three things on this screen, I have nine".
+- Fix the gaps and compare again. Do at least two full passes. Stop only when a designer seeing both side by side would not pick yours as the weaker one.
+- Then check the craft: phone and tablet widths, hover and focus states, icons that aren't centered, numbers that don't line up, one word wrapping onto its own line, dark mode if it exists, and how the share image crops.
 
 ## 6. Show it, then go further
 
