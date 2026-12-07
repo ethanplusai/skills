@@ -3,6 +3,8 @@
 // spacing, radii, buttons and the order of its sections, plus screenshots.
 //
 //   node extract-style.mjs <url-or-file> [--out dir] [--width 1440]
+//   node extract-style.mjs <url> --section 2 --out hero              one section only (numbers from a full run)
+//   node extract-style.mjs <url> --select 'header' --out nav           one element only
 //   node extract-style.mjs --image capture.jpg [--out dir]      palette from a screenshot
 //   node extract-style.mjs --compare ref/style.json build/style.json
 //
@@ -68,15 +70,28 @@ for (let y = 0; y < height; y += 500) {
 await page.evaluate(() => window.scrollTo(0, 0))
 await page.waitForTimeout(1200)
 
-const style = await page.evaluate(readStyle)
+const sectionCount = await page.evaluate(markSections)
+// --section N (from a full run's section table) or --select <css> scopes everything to one part.
+const scope = flag('--select') || (flag('--section') ? `[data-xs-section="${flag('--section')}"]` : null)
+if (scope && !(await page.$(scope))) {
+  console.error(`Nothing matches ${scope}. The page has ${sectionCount} sections; run without --section to see them.`)
+  await browser.close()
+  process.exit(1)
+}
+const style = await page.evaluate(readStyle, scope)
+if (scope) {
+  style.scope = scope
+  style.sections = style.sections.filter((x) => x.index === Number(flag('--section')) || !flag('--section'))
+}
+const box = scope ? await page.$eval(scope, (el) => { const r = el.getBoundingClientRect(); return { top: r.top + scrollY, bottom: r.bottom + scrollY } }) : null
 
 // Backgrounds as seen: sample a grid of points one screen at a time and take the
 // top painted background at each, so wrappers hidden behind content don't count.
 const seen = {}
-for (let y = 0; y < height; y += 900) {
+for (let y = box ? box.top : 0; y < (box ? box.bottom : height); y += 900) {
   await page.evaluate((y) => window.scrollTo(0, y), y)
   await page.waitForTimeout(120)
-  const part = await page.evaluate(sampleBackgrounds)
+  const part = await page.evaluate(sampleBackgrounds, box)
   for (const [k, v] of Object.entries(part)) seen[k] = (seen[k] || 0) + v
 }
 const all = Object.values(seen).reduce((a, b) => a + b, 0) || 1
@@ -87,7 +102,9 @@ style.source = url
 style.viewport = width
 
 // Is each font family on Google Fonts? Then it can be used freely.
+const systemFonts = /^(-apple-system|system-ui|BlinkMacSystemFont|ui-sans-serif|ui-serif|ui-monospace|sans-serif|serif|monospace|Arial|Helvetica|Helvetica Neue|Georgia|Times|Times New Roman|Impact|Verdana|Tahoma|Courier|Courier New|Segoe UI|Roboto)$/i
 for (const f of style.fonts) {
+  if (systemFonts.test(f.family)) { f.googleFonts = 'system'; continue }
   try {
     const r = await fetch('https://fonts.googleapis.com/css2?family=' + encodeURIComponent(f.family))
     f.googleFonts = r.ok
@@ -97,6 +114,7 @@ for (const f of style.fonts) {
 }
 
 await page.screenshot({ path: join(out, 'full.png'), fullPage: true })
+if (scope) await page.locator(scope).first().screenshot({ path: join(out, 'part.png') }).catch(() => {})
 const total = await page.evaluate(() => document.documentElement.scrollHeight)
 let n = 0
 for (let y = 0; y < total && n < 12; y += 900, n++) {
@@ -113,11 +131,31 @@ await browser.close()
 writeFileSync(join(out, 'style.json'), JSON.stringify(style, null, 2))
 writeFileSync(join(out, 'style.md'), summary(style))
 console.log(summary(style))
-console.log(`\nWrote ${out}/style.json, style.md, full.png, screen-01..${String(n).padStart(2, '0')}.png and phone.png`)
+console.log(`\nWrote ${out}/style.json, style.md,${scope ? ' part.png (the scoped part),' : ''} full.png, screen-01..${String(n).padStart(2, '0')}.png and phone.png`)
 
 // ---------------------------------------------------------------- in the page
 
-function readStyle() {
+function markSections() {
+  const W = innerWidth
+  const pageH = document.documentElement.scrollHeight
+  const visible = (el, cs) => cs.display !== 'none' && cs.visibility !== 'hidden' && el.getBoundingClientRect().height > 0
+  // Sections: full-width blocks stacked down the page. Open up any block that
+  // holds most of the page (a wrapper or <main>) until the page splits apart.
+  const skip = ['SCRIPT', 'STYLE', 'NOSCRIPT', 'LINK', 'TEMPLATE']
+  const kids = (el) => [...el.children].filter((c) => !skip.includes(c.tagName) && visible(c, getComputedStyle(c)) && full(c))
+  const full = (el) => { const r = el.getBoundingClientRect(); return r.width >= W * 0.85 && r.height > 40 }
+  let level = kids(document.body)
+  for (let pass = 0; pass < 12; pass++) {
+    const i = level.findIndex((el) => el.getBoundingClientRect().height > pageH * 0.45 && kids(el).length >= 1)
+    if (i < 0) break
+    level = [...level.slice(0, i), ...kids(level[i]), ...level.slice(i + 1)]
+  }
+  level.forEach((el, i) => el.setAttribute('data-xs-section', String(i + 1)))
+  return level.length
+}
+
+
+function readStyle(scope) {
   // Any CSS color (rgb, oklch, lab, color()) to hex, by painting it on a canvas.
   const cx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
   const memo = new Map()
@@ -158,7 +196,8 @@ function readStyle() {
   const shadows = new Map()
   const buttons = new Map()
 
-  for (const el of document.body.querySelectorAll('*')) {
+  const root = scope ? document.querySelector(scope) : document.body
+  for (const el of root.querySelectorAll('*')) {
     const cs = getComputedStyle(el)
     if (!visible(el, cs)) continue
     const r = el.getBoundingClientRect()
@@ -231,17 +270,7 @@ function readStyle() {
     }
   }
 
-  // Sections: full-width blocks stacked down the page. Open up any block that
-  // holds most of the page (a wrapper or <main>) until the page splits apart.
-  const skip = ['SCRIPT', 'STYLE', 'NOSCRIPT', 'LINK', 'TEMPLATE']
-  const kids = (el) => [...el.children].filter((c) => !skip.includes(c.tagName) && visible(c, getComputedStyle(c)) && full(c))
-  const full = (el) => { const r = el.getBoundingClientRect(); return r.width >= W * 0.85 && r.height > 40 }
-  let level = kids(document.body)
-  for (let pass = 0; pass < 12; pass++) {
-    const i = level.findIndex((el) => el.getBoundingClientRect().height > pageH * 0.45 && kids(el).length >= 1)
-    if (i < 0) break
-    level = [...level.slice(0, i), ...kids(level[i]), ...level.slice(i + 1)]
-  }
+  const level = [...document.querySelectorAll('[data-xs-section]')].sort((x, y) => x.dataset.xsSection - y.dataset.xsSection)
   let lastBg = hex(getComputedStyle(document.body).backgroundColor) || '#ffffff'
   const sections = level.map((el) => {
     const r = el.getBoundingClientRect()
@@ -264,6 +293,7 @@ function readStyle() {
     })
     const cols = inner ? new Set([...inner.children].map((c) => Math.round(c.getBoundingClientRect().x / 8))).size : 1
     return {
+      index: Number(el.dataset.xsSection),
       top: Math.round(r.top + scrollY), height: Math.round(r.height), background: bg,
       heading: h ? once(h.textContent.trim().replace(/\s+/g, ' ')).slice(0, 70) : '',
       headingSize: h ? getComputedStyle(h).fontSize : '',
@@ -273,7 +303,7 @@ function readStyle() {
 
   // Content width: where headings and paragraphs start on the left, most often.
   const lefts = new Map()
-  for (const el of document.body.querySelectorAll('h1, h2, h3, p')) {
+  for (const el of root.querySelectorAll('h1, h2, h3, p')) {
     const r = el.getBoundingClientRect()
     if (r.width > 120 && r.left > 0 && r.left < W / 3) add(lefts, Math.round(r.left), (el.textContent || '').length)
   }
@@ -284,7 +314,7 @@ function readStyle() {
     const all = [...map.values()].reduce((s, v) => s + v.n, 0) || 1
     return top(map, k).map(([key, v]) => ({ hex: key, share: Math.round((1000 * v.n) / all) / 10 }))
   }
-  const h = document.querySelector('h1')
+  const h = root.querySelector('h1') || root.querySelector('h2')
   return {
     title: document.title,
     pageHeight: pageH,
@@ -308,7 +338,7 @@ function readStyle() {
   }
 }
 
-function sampleBackgrounds() {
+function sampleBackgrounds(box) {
   const out = {}
   const cx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
   const toHex = (c) => {
@@ -320,6 +350,7 @@ function sampleBackgrounds() {
     return a < 128 ? null : '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')
   }
   for (let y = 10; y < innerHeight; y += 40) {
+    if (box && (y + scrollY < box.top || y + scrollY > box.bottom)) continue
     for (let x = 10; x < innerWidth; x += 40) {
       let key = null
       for (const el of document.elementsFromPoint(x, y)) {
@@ -375,10 +406,10 @@ function imagePalette(src) {
 
 function summary(s) {
   const L = []
-  L.push(`# Style of ${s.title || s.source}`, '', `Source: ${s.source} at ${s.viewport}px. Page height ${s.pageHeight}px. Content width ${s.contentWidth ?? 'unknown'}px (side margin ${s.pageMargin ?? '?'}px).`, '')
+  L.push(`# Style of ${s.title || s.source}${s.scope ? ' (only ' + s.scope + ')' : ''}`, '', `Source: ${s.source} at ${s.viewport}px. Page height ${s.pageHeight}px. Content width ${s.contentWidth ?? 'unknown'}px (side margin ${s.pageMargin ?? '?'}px).`, '')
   L.push('## Fonts', '')
   for (const f of s.fonts.slice(0, 6)) {
-    const where = f.googleFonts === true ? 'on Google Fonts' : f.googleFonts === false ? 'not on Google Fonts: licensed or custom, find the closest free match' : 'availability unknown'
+    const where = f.googleFonts === 'system' ? 'a system font' : f.googleFonts === true ? 'on Google Fonts' : f.googleFonts === false ? 'not on Google Fonts: licensed or custom, find the closest free match' : 'availability unknown'
     L.push(`- **${f.family}** weights ${f.weights.join(', ')}${f.italic ? ', italic' : ''}, ${f.chars} characters, ${where}.${f.files.length ? ' Files: ' + f.files.slice(0, 2).join(', ') : ''}`)
   }
   L.push('', '## Type scale (largest first)', '', '| Size | Weight | Line height | Tracking | Case | Font | Color | Example |', '|---|---|---|---|---|---|---|---|')
@@ -390,7 +421,7 @@ function summary(s) {
   for (const b of s.buttons) L.push(`- "${b.label}": ${b.style}`)
   L.push('', `Radii: ${s.radii.map((r) => r.value).join(', ') || 'none'}. Shadows: ${s.shadows.map((r) => r.value).join(' ; ') || 'none'}.`)
   L.push('', '## Sections, top to bottom', '', '| # | Top | Height | Background | Columns | Image % | Heading |', '|---|---|---|---|---|---|---|')
-  s.sections.forEach((x, i) => L.push(`| ${i + 1} | ${x.top} | ${x.height} | ${x.background} | ${x.columns} | ${x.imageShare} | ${x.heading}${x.headingSize ? ' (' + x.headingSize + ')' : ''} |`))
+  s.sections.forEach((x, i) => L.push(`| ${x.index ?? i + 1} | ${x.top} | ${x.height} | ${x.background} | ${x.columns} | ${x.imageShare} | ${x.heading}${x.headingSize ? ' (' + x.headingSize + ')' : ''} |`))
   const tk = Object.entries(s.tokens)
   if (tk.length) L.push('', '## CSS variables', '', ...tk.slice(0, 40).map(([k, v]) => `- \`${k}: ${v}\``))
   return L.join('\n') + '\n'

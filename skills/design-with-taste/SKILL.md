@@ -1,129 +1,140 @@
 ---
 name: design-with-taste
-description: Inspiration-led design. Find a reference site the person loves, recreate its design system and layout faithfully (its exact fonts, colors, type scale, spacing, components and section structure), then fill it with their content and customize it. Use whenever you design, redesign or restyle anything visual (a website, landing page, app screen, component, portfolio, email or deck), whenever the person shares an inspiration link or says "make it look like X" or "in the style of X", when they want something "better", "more creative" or "impressive", or give you creative control. Covers finding references through the DesignTaste MCP, extracting a live site's real styles with a script, rebuilding to match, comparing the result with the reference by the numbers and by eye, and checking in at the right moments.
+description: Inspiration-led design. Every font, color, size, theme and layout decision comes from real reference sites, never from the agent's own defaults. Use whenever you design, redesign or restyle anything visual (a website, landing page, app screen, component, portfolio, email or deck), when the person shares an inspiration link or says "make it look like X", "I like the hero from this" or "in the style of X", when they want it "better" or "impressive", or give you creative control. Covers finding references through the DesignTaste MCP, extracting a live site's real styles with a script, cloning a whole page or just one piece of it, turning the clone into a page about their actual product, and writing the brand standard (BRAND.md) the rest of the work follows.
 ---
 
 # Design with taste
 
-Agents design generic things because they design from memory, which is an average of everything they have seen. Designers with taste start from a piece of work they admire and get very close to it before they make it their own.
+Agents design generic things because they design from memory, an average of everything they have seen. Designers with taste start from work they admire, get very close to it, and then make it about their own product.
 
-This skill works the same way. **The goal is to recreate the inspiration**: its fonts, colors, type scale, spacing, components, imagery and the order and layout of its sections, closely enough that anyone who knows the reference recognizes the style at a glance. Then you fill it with the person's content and customize it. The quality comes from the reference, so the closer you get to it, the better the result.
+**The rule: every design decision comes from a reference.** That covers light or dark theme, fonts, colors, type sizes, spacing, radii, buttons, imagery and layout. Each one comes from a reference the person chose or approved, or from their own brand. If you can't point to where a value came from, don't use it. Your own taste in fonts and colors is exactly the average this skill exists to avoid.
 
-The style is always one the person chose or approved. This skill never brings a look of its own.
+Pick the job:
 
-The loop:
-
-1. Find the inspiration, and check in
-2. Extract its design system from the live site
-3. Recreate it with their content
-4. Compare with the reference until it matches
-5. Customize
-6. Show it, then go further
-7. Write the system down
-
-Do all of it for a new design or a redesign. For a small change to an existing site, the person's own site is the reference: extract its system (step 2) and match it.
+- **A whole page or site** (new or redesign): do every step below.
+- **A piece** ("I like the hero from this", "their pricing table", "that nav"): see [Pieces](#pieces).
+- **A small change to an existing design:** the existing site is the reference. Extract its system (step 2) and match it.
 
 ## 1. Find the inspiration, and check in
 
-**Use what they gave you first.** A link they sent, a site they named, a `dt_...` DesignTaste moodboard (read it with `get_saved_list`), or their current site if they like it. If they named one site, that is the anchor; skip the search.
+**Start from what they gave you:** links, a site they named, a `dt_...` DesignTaste moodboard (`get_saved_list`), or what they said about their current site. For a redesign, run the extractor on their current site too (step 2). Note what must survive (logo, product names, content, features) and what they dislike. Their current look is not a source unless they say they like it.
 
-**Otherwise find candidates with the DesignTaste MCP**, a curated gallery of standout sites (`https://designtaste.wtf/api/mcp/`):
+**Otherwise find references with the DesignTaste MCP** (`https://designtaste.wtf/api/mcp/`):
 
-- `search_sites` with words from the brief, a `category` and a visual `tag`; `find_similar_sites` from a site they like.
-- `get_site` with `include_image: true` to see each one, and read its `observation`, `lesson` and `caution` notes.
-- Prefer sites close to their product in kind (a shop for a shop, a developer tool for a developer tool). The structure transfers much better than the mood.
+- `search_sites` and `find_similar_sites` in the category that matches their product: AI tools, developer tools, SaaS, product and so on. Then `get_site` with `include_image: true` on the best, reading the `observation`, `lesson` and `caution` notes.
+- Look at what the best sites of their kind do and follow the majority. Are they dark or light? Serif or sans? Product UI or photography in the hero? That is how you decide the theme and the feel, not by preference.
 
-See [references/designtaste-mcp.md](references/designtaste-mcp.md) for search recipes and connecting the server.
+See [references/designtaste-mcp.md](references/designtaste-mcp.md) for search recipes.
 
-**Check in.** For a new design or a redesign, show 3 to 6 candidates with one line each on why it fits, make a moodboard with `create_saved_list`, and ask which one to build from. End your turn and wait: their pick is the most important decision in the whole job.
+**Pick the system anchor.** One reference supplies the whole system: type, color, spacing, components. Others can each supply one named piece (a hero layout, a pricing table), rebuilt in the anchor's system. If the person gave several references, decide which one should drive the system and say which piece you'll take from each.
 
-If they're away or said not to ask, pick the anchor yourself, say which and why at the top of your report, and carry on. Never skip having an anchor.
+**Check in.** For a new design or a redesign, show 3 to 6 candidates or your plan for the ones they gave, as a moodboard (`create_saved_list`). Say which you'd use as the anchor and what you'd take from each. Then end your turn and wait. If they're away or said not to ask, decide, say what you decided at the top of your report, and carry on.
 
-**One anchor.** Everything gets built from one reference site. You may borrow one component from a second site, built in the anchor's style. Mixing several systems is how designs go back to generic.
+## 2. Extract the design system
 
-## 2. Extract its design system
-
-Don't eyeball the style from a screenshot. Read the real values out of the live site:
+Read the real values from the live site. Don't guess them from a screenshot.
 
 ```bash
 node <skill-dir>/scripts/extract-style.mjs https://anchor.example --out refs/anchor
 ```
 
-It scrolls the page in a browser and writes `style.md` and `style.json`. These list:
+It writes `style.md` and `style.json`:
 
-- every font with its weights, where the files come from, and whether it's on Google Fonts;
-- the type scale (size, weight, line height, tracking and color of every text style, largest first);
-- background, text and border colors by share of the page;
-- the button styles, radii, shadows and content width;
-- the CSS variables;
-- each section's height, background, column count and how much of it is image.
+- fonts, with their weights, files and whether each is free;
+- the full type scale;
+- colors by share of the visible page;
+- buttons, radii, shadows and content width;
+- CSS variables;
+- a numbered table of sections.
 
-It also saves `full.png`, one-screen crops `screen-01.png` onward, and `phone.png`. It needs Playwright. If the site blocks automation or you can't run it, see [references/recreating-a-design.md](references/recreating-a-design.md) for the in-browser snippets and the screenshot-only route.
+It also saves `full.png`, one-screen crops and `phone.png`. Add `--section N` or `--select <css>` to extract one part. The script needs Playwright. See [references/recreating-a-design.md](references/recreating-a-design.md) for reading the output, the routes without the script, and font matching.
 
-Look at every crop, then write the spec. This is the contract for the build:
+Look at every crop, then write the spec:
 
 ```
-Anchor: <site and url>
-Fonts: <family and weights per role: display, body, mono, labels> (original, or the free match and why)
+Anchor: <site>; pieces: <piece from site, piece from site>
+Theme: <light or dark, and which references set it>
+Fonts: <family and weights per role> (original, or the free match and why)
 Type scale: <each role: size / weight / line height / tracking / case>
-Colors: <hex per role: page, surface, ink, muted ink, borders, accent, button>
-Layout: <content width, side margin, grid, section spacing, radii, shadows>
-Components: <nav, buttons, cards, tags, inputs: exact styles>
-Imagery: <what kind, how big, how cropped, how much of each screen>
-Sections: <the anchor's sections in order, each mapped to the person's content>
-Motion: <what moves, how, and when>
+Colors: <hex per role: page, surface, ink, muted, border, accent, button>
+Layout: <content width, margins, grid, section spacing, radii, shadows>
+Components: <nav, buttons, cards, inputs, tags: exact styles>
+Imagery: <kind, size, crop, share of each screen>
+Motion: <what moves, how, when>
 ```
 
-**Fonts.** Use the same font when it's free (Google Fonts, or open source) or when the person has a license. When it's commercial, pick the closest free match by setting a line of the anchor's text in two or three candidates next to the original crop and choosing by eye. Match the proportions, x-height and weight, not just the category.
+Every line names its source. Use the anchor's fonts when they're free or licensed; otherwise use the closest free match, chosen by comparing them side by side.
 
-## 3. Recreate it with their content
+## 3. Clone it
 
-Build the anchor's page, section by section, with the person's content in it:
+Rebuild the anchor's page with the person's content: same section order, same layout inside each section, exact type scale, colors, spacing and components, set up as CSS variables first. Build each borrowed piece from its own extraction, in the anchor's system.
 
-- Same section order and the same layout inside each section: columns, alignment, where the headline sits, how big the image is.
-- The exact type scale, colors, spacing, radii, buttons and borders from the spec, set up as CSS variables first.
-- The same kind of imagery at the same size and crop. Use their own photos or product screenshots, otherwise generate images (for example with the `generate-image` skill) or use licensed stock labeled as a stand-in. For software, build the real interface at the anchor's fidelity. Never draw a product in CSS where the anchor uses a photograph.
-- Where their content needs a section the anchor doesn't have, build it from the anchor's own components. Where the anchor has a section they have nothing for, drop it rather than invent content.
-
-**What you recreate and what you don't.** Recreate the design: system, layout, components and the feel of the imagery. Never take the brand or the content: their logo or wordmark, their written copy, their photos and illustrations, and font files you have no license for. If the person asks for a literal copy ("headline and all"), build the design and write copy for their product in the same rhythm and length.
-
-## 4. Compare with the reference until it matches
-
-Run the extractor on your own page and compare the two:
+Then make sure you got it right. Run the extractor on your page and compare:
 
 ```bash
 node <skill-dir>/scripts/extract-style.mjs index.html --out refs/build
 node <skill-dir>/scripts/extract-style.mjs --compare refs/anchor/style.json refs/build/style.json
 ```
 
-It lines the two up: fonts, type scale rank by rank, nearest colors, content width, radii and sections. It ends with a list of gaps. Then put each of your screens next to the anchor's crop at the same width, in one image, and list what still differs by eye: "their hero image fills 60% of the screen, mine 35%", "their nav is 60px tall with 14px links, mine is 80px with 16px".
+Fix the gaps it lists, then put your screens next to the anchor's crops and fix what still differs by eye. The clone is done when someone who knows the anchor would say it's built on the same system.
 
-Fix everything, rerun the compare, and look again. Do at least two passes. You're done when the numbers line up and someone who knows the anchor would say yours is built on the same system. A version that is "inspired by" but drifts on type size, weight, spacing or color is the failure this step exists to catch.
+Never copy the anchor's logo, wordmark, written copy, photos, illustrations or font files you have no license for.
 
-Then check the craft: phone and tablet widths, hover and focus states, reduced motion, nothing wrapping badly, and how the share image crops.
+## 4. Make it theirs
 
-## 5. Customize
+For a whole page or site, the clone is scaffolding, not the deliverable. Keep the system and rebuild the page around what their product actually is:
 
-Only now change the system, and only where the person needs it: their brand color or logo, their own photography, something they asked for, or one signature moment that comes from their product. Each change uses the anchor's language: their accent goes where the anchor's accent was, at the same weight. List every departure from the anchor in your report.
+- **Story.** Re-plan the sections around what their visitor needs to understand and do, in order. Keep the anchor's sections that serve that, drop the ones that don't, and add what's missing, built from the anchor's components.
+- **Their product as the imagery.** Real screenshots, real product shots or their photography, presented the way the anchor presents its own. For software, build the real interface at the anchor's fidelity. Otherwise generate images (for example with the `generate-image` skill) or use labeled stock.
+- **One signature moment from their product.** Something only this product could have, built in the anchor's language.
+- **Their brand.** Their logo and name. Their color replaces the anchor's accent only if they have one, in the same places and amounts.
 
-**Check in before a big change.** If you'd drop something they had (a font, an art style, a section) or change their brand, say it in three lines and let them react first.
+Check: put the page next to the anchor. The system should read as the same family, but nobody should mistake one for the other with the names swapped. If they would, it isn't theirs yet.
+
+**Check in before a big change** that drops something they had or changes their brand.
+
+## 5. Write the brand standard
+
+For a whole page or site, this step is required. Write `BRAND.md` at the project root: the system you built, written for the agents and people who'll touch it next. Include:
+
+- who it's for and the idea in one line;
+- voice;
+- color tokens with hex and use;
+- type;
+- layout;
+- the signature element;
+- components;
+- motion;
+- imagery;
+- accessibility;
+- a checklist;
+- where each thing lives in the code;
+- the references it came from.
+
+For a website, also serve the file at `/brand.md` and add a `/brand` page that draws it: swatches, the type specimen and live components. Add one line to `AGENTS.md` or `CLAUDE.md`: read `BRAND.md` before you design, build or write anything. See [references/brand-standard.md](references/brand-standard.md) for the outline and what makes a good one.
 
 ## 6. Show it, then go further
 
-- Lead with the anchor you built from and the page, with screenshots or a preview link, next to the anchor.
-- List **Decisions for you**: substituted fonts, stand-in images, invented details, departures from the anchor.
+- Lead with the anchor and pieces you used, and the page next to the anchor.
+- List **Decisions for you**: substituted fonts, stand-in images, invented details, every departure from the references.
 - Say what you couldn't verify.
-- Offer three to six concrete ideas for a further pass, and which you'd do first.
+- Offer three to six concrete ideas for a further pass, and say which you'd do first.
 
-When they react, take it literally. "I love X" means use X in more places. "This feels off" with a screenshot means look at exactly that spot first. "Closer to the reference" means another compare pass.
+Take reactions literally. "Closer to the reference" means another compare pass. "I love X" means use X in more places.
 
-## 7. Write the system down
+## Pieces
 
-Once it settles, save the spec where future work will find it, usually `DESIGN.md` at the project root or the project's design system. Include the anchor and its URL, fonts, tokens, components, imagery rules and a short "never do" list. If the project has an `AGENTS.md` or `CLAUDE.md`, add one line pointing to it. Ask before creating files in a project with its own conventions.
+When they want one part of a site ("the hero from this", "that pricing table"):
+
+1. Run the extractor on the whole page to find the part's section number, then again with `--section N` (or `--select <css>`). That gives the part's own fonts, scale, colors and a `part.png`.
+2. Rebuild the piece to match: layout, proportions, type, spacing, every state (hover, open, mobile) and its motion. Read its rules and keyframes as in [references/studying-live-sites.md](references/studying-live-sites.md).
+3. Fit it into the host. On an existing site, translate the piece's layout and mechanics into the host's own fonts and colors, unless they asked for the piece's look too. On a new page, the piece's system can become the anchor.
+4. Compare the piece and the original side by side, at desktop and phone widths, until they match.
 
 ## Words the person can use
 
-- **"Make it look like <site>."** That site is the anchor. Start at step 2.
-- **"Use my list dt_..."** Pick the anchor from that moodboard.
-- **"Closer."** Run another compare pass in step 4.
+- **"Make it look like <site>."** That site is the anchor.
+- **"I like the <part> from <site>."** Build that piece.
+- **"Use my list dt_..."** Choose the references from that moodboard.
+- **"Closer."** Another compare pass.
 - **"Go further."** Build the best ideas from step 6.

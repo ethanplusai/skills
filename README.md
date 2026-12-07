@@ -33,7 +33,7 @@ The plugins are `design-with-taste`, `on-brand`, `website-launch`, `seo`, `gener
 
 | Skill | What it does |
 | --- | --- |
-| `design-with-taste` | Inspiration-led design. It finds a reference site you love (through [DesignTaste](https://designtaste.wtf) or a link you give it), pulls the site's real fonts, colors, type scale and layout out of the browser, rebuilds that design with your content, and compares the result with the reference until they match. The plugin also connects the DesignTaste MCP. |
+| `design-with-taste` | Inspiration-led design: every font, color and layout choice comes from real reference sites, found through [DesignTaste](https://designtaste.wtf) or given by you. It pulls a site's real styles out of the browser, clones the whole page or just the piece you like, makes it about your product, and writes the BRAND.md that keeps later work on brand. The plugin also connects the DesignTaste MCP. |
 | `on-brand` | Keeps everything your agent makes on brand. It finds the brand guide, follows it exactly, checks its work against it, keeps it current, and writes one with you when there isn't one. |
 
 ### Launch

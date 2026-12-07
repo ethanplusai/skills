@@ -9,6 +9,8 @@ How to get a reference site's real design system out of it, rebuild it, and chec
 | Command | What it does |
 | --- | --- |
 | `node extract-style.mjs <url or file> --out refs/name` | Scrolls the page at 1440px wide (change with `--width`), reads computed styles, and writes `style.md`, `style.json`, `full.png`, `screen-NN.png` and `phone.png`. |
+| `node extract-style.mjs <url> --section N --out refs/hero` | Only section N of the page (numbers from the section table of a full run). Adds `part.png`. |
+| `node extract-style.mjs <url> --select 'header' --out refs/nav` | Only the first element matching a CSS selector. |
 | `node extract-style.mjs --compare a/style.json b/style.json` | Lines up two extractions and lists the gaps. The first is the reference. |
 | `node extract-style.mjs --image capture.jpg --out refs/name` | Lists the colors in a screenshot by share of area, for when you only have an image. |
 
