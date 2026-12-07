@@ -8,21 +8,14 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = async (p) => JSON.parse(await readFile(join(root, p), "utf8"));
 const exists = (p) => stat(p).then(() => true, () => false);
 
-// One catalog serves both `npx skills add ethanplusai/skills` (it reads each entry's skills
-// list) and the Claude Code marketplace (it reads each plugin's own folder). They must agree.
-test("every plugin folder is in the catalog, and every entry is valid", async () => {
+// One catalog serves both `npx skills add ethanplusai/skills` (it reads skills/) and the Claude Code
+// marketplace (it reads each entry's skills list). They must agree.
+test("every skill is in exactly one plugin, and every entry is valid", async () => {
   const catalog = await readJson(".claude-plugin/marketplace.json");
   assert.equal(catalog.name, "ethanplus");
-  // A plugin is any top-level folder with a Claude Code manifest.
-  const folders = [];
-  for (const d of await readdir(root)) {
-    if (await exists(join(root, d, ".claude-plugin", "plugin.json"))) folders.push(d);
-  }
-  folders.sort();
-  // Skills that live in the repo of the tool they belong to (Anywhere's) are linked, not copied.
+  const onDisk = (await readdir(join(root, "skills"))).sort();
   const linked = catalog.plugins.filter((p) => typeof p.source === "object");
   const local = catalog.plugins.filter((p) => typeof p.source === "string");
-  assert.deepEqual(local.map((p) => p.name).sort(), folders, "the catalog and the plugin folders must list the same plugins");
   for (const entry of linked) {
     assert.equal(entry.source.source, "git-subdir", `${entry.name}: linked plugins use a git-subdir source`);
     assert.match(entry.source.url, /^ethanplusai\//, `${entry.name}: linked plugins come from ethanplusai repos`);
@@ -30,33 +23,31 @@ test("every plugin folder is in the catalog, and every entry is valid", async ()
     assert.ok(entry.description && entry.category, `${entry.name} needs a description and a category`);
   }
 
-  const seen = new Set();
+  const listed = [];
   for (const entry of local) {
-    assert.equal(entry.source, `./${entry.name}`);
+    assert.equal(entry.source, "./", `${entry.name}: plugins in this repo use the repo root as source`);
+    assert.equal(entry.strict, false, `${entry.name}: the catalog entry defines the plugin`);
     assert.ok(entry.description && entry.category, `${entry.name} needs a description and a category`);
-    const manifest = await readJson(join(entry.source, ".claude-plugin/plugin.json"));
-    assert.equal(manifest.name, entry.name, `${entry.name}: plugin.json name must match`);
-
-    const pluginDir = join(root, entry.source);
-    const onDisk = (await readdir(join(pluginDir, "skills"))).map((d) => `./skills/${d}`).sort();
-    assert.deepEqual([...entry.skills].sort(), onDisk, `${entry.name}: catalog skills must match skills/ on disk`);
-
+    assert.ok(!("version" in entry), `${entry.name}: plugins carry no version`);
     for (const skillPath of entry.skills) {
-      const skillDir = join(pluginDir, skillPath);
-      const md = await readFile(join(skillDir, "SKILL.md"), "utf8");
-      const front = md.match(/^---\n([\s\S]*?)\n---\n/);
-      assert.ok(front, `${skillPath}/SKILL.md needs YAML frontmatter`);
-      const name = front[1].match(/^name:\s*(.+)$/m)?.[1].trim();
-      const description = front[1].match(/^description:\s*(.+)$/m)?.[1].trim();
-      assert.equal(name, skillDir.split("/").pop(), `${skillPath}: name must match its folder`);
-      assert.match(name, /^[a-z0-9]+(-[a-z0-9]+)*$/);
-      assert.ok(!seen.has(name), `skill name ${name} is used twice`);
-      seen.add(name);
-      assert.ok(description && description.length <= 1024, `${name}: description is required, 1024 characters at most`);
+      assert.match(skillPath, /^\.\/skills\/[^/]+$/, `${entry.name}: skills are listed as ./skills/<name>`);
+      listed.push(skillPath.split("/").pop());
+    }
+  }
+  assert.deepEqual([...listed].sort(), onDisk, "every folder in skills/ belongs to exactly one plugin");
 
-      for (const [, link] of md.matchAll(/\]\(((?!https?:|#|mailto:|\/)[^)\s]+)\)/g)) {
-        assert.ok(await exists(join(skillDir, link)), `broken link in ${name}/SKILL.md: ${link}`);
-      }
+  for (const name of onDisk) {
+    const skillDir = join(root, "skills", name);
+    const md = await readFile(join(skillDir, "SKILL.md"), "utf8");
+    const front = md.match(/^---\n([\s\S]*?)\n---\n/);
+    assert.ok(front, `${name}/SKILL.md needs YAML frontmatter`);
+    const fmName = front[1].match(/^name:\s*(.+)$/m)?.[1].trim();
+    const description = front[1].match(/^description:\s*(.+)$/m)?.[1].trim();
+    assert.equal(fmName, name, `${name}: name must match its folder`);
+    assert.match(name, /^[a-z0-9]+(-[a-z0-9]+)*$/);
+    assert.ok(description && description.length <= 1024, `${name}: description is required, 1024 characters at most`);
+    for (const [, link] of md.matchAll(/\]\(((?!https?:|#|mailto:|\/)[^)\s]+)\)/g)) {
+      assert.ok(await exists(join(skillDir, link)), `broken link in ${name}/SKILL.md: ${link}`);
     }
   }
 });

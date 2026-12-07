@@ -2,3 +2,6 @@ node_modules/
 __pycache__/
 .pytest_cache/
 .DS_Store
+tests/website-launch/tmp/*
+!tests/website-launch/tmp/.gitkeep
+*.log

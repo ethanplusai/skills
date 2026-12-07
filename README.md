@@ -16,7 +16,7 @@ Or install one directly:
 npx skills add ethanplusai/skills --skill on-brand
 ```
 
-`memory` lives in the Anywhere repo and `seo` in the SEObird repo, so with the skills CLI install them from there: `npx skills add ethanplusai/anywhere` and `npx skills add ethanplusai/seobird --skill seobird-seo`.
+`memory` lives in the Anywhere repo, so with the skills CLI install it from there: `npx skills add ethanplusai/anywhere`.
 
 In Claude Code, add the catalog once, then install plugins by name:
 
@@ -24,6 +24,8 @@ In Claude Code, add the catalog once, then install plugins by name:
 /plugin marketplace add ethanplusai/skills
 /plugin install design-with-taste@ethanplus
 ```
+
+The plugins are `design-with-taste`, `on-brand`, `website-launch`, `seo`, `generate-image`, `memory` and `conductor`. Each one installs only its own skills.
 
 ## The skills
 
@@ -42,19 +44,19 @@ In Claude Code, add the catalog once, then install plugins by name:
 | `launch-audit` | A read-only audit of a staging or live site: links, SEO, accessibility, forms, performance, redirects and more. |
 | `post-launch` | Cutover checks on launch day, then a 30-day watch. |
 
-These three share one engine, so install them together. See [website-launch](website-launch).
+These three share one engine, so install them together. See [the website-launch guide](docs/website-launch/README.md).
 
 ### SEO
 
 | Skill | What it does |
 | --- | --- |
-| `seo` | Gets your site found on Google and in AI answers. It finds which pages explain a traffic drop, turns Search Console data into page decisions, checks whether ChatGPT, Claude and Perplexity can read and cite you, plans programmatic pages, and writes search pages that convert, with every number tied to where it came from. It's [SEObird](https://seobird.ai)'s own skill (named `seobird-seo` once installed), kept in the [SEObird repo](https://github.com/ethanplusai/seobird/tree/main/skills/seobird-seo) and linked from here. It works on its own with a Search Console export or a public page; SEObird adds the weekly loop. |
+| `seo` | Gets your site found on Google and in AI answers. It finds which pages explain a traffic drop, turns Search Console data into page decisions, checks whether ChatGPT, Claude and Perplexity can read and cite you, plans programmatic pages, and writes search pages that convert, with every number tied to where it came from. It's [SEObird](https://seobird.ai)'s own skill, named `seobird-seo`; this repo ships a copy of it. It works on its own with a Search Console export or a public page; SEObird adds the weekly loop. |
 
 ### Images
 
 | Skill | What it does |
 | --- | --- |
-| `generate-image` | Generates real images for what you're building (heroes, product shots, illustrations, textures) from inside your agent. See [generate-image](generate-image). |
+| `generate-image` | Generates real images for what you're building (heroes, product shots, illustrations, textures) from inside your agent. See [the generate-image guide](docs/generate-image/README.md). |
 
 ### Memory
 
@@ -71,7 +73,7 @@ These three share one engine, so install them together. See [website-launch](web
 | `conductor-digest` | A one-screen summary of every agent session on your machine. |
 | `conductor-watch` | Waits for another session to finish or say something. |
 
-See [conductor](conductor).
+See [the conductor guide](docs/conductor/README.md).
 
 More are on the way: writing, and thinking and planning.
 
@@ -86,14 +88,11 @@ Three of these skills are the agent half of tools I build:
 ## How it's laid out
 
 ```
-.claude-plugin/marketplace.json     the catalog: every plugin and its skills
-<plugin>/                           one folder per plugin, e.g. on-brand/
-  .claude-plugin/plugin.json        Claude Code plugin manifest
-  skills/<skill>/SKILL.md           the skill itself, plus its references and scripts
-  README.md, tests, ...             anything else that plugin needs
+skills/<name>/SKILL.md              every skill, with its references and scripts
+.claude-plugin/marketplace.json     the catalog: which skills make up each plugin
+tests/                              tests, one folder per plugin
+docs/                               longer guides for the bigger plugins
 ```
-
-Each plugin folder stands on its own. Skills that share code live in the same plugin, so they always install together.
 
 ## Where these came from
 
@@ -101,7 +100,7 @@ Some of these started as their own repos, which now point here: [website-launch-
 
 ## Contributing
 
-Issues and pull requests are welcome. If you add or change a skill, run `node --test tests/*.test.mjs` so the catalog, names and links stay valid. [AGENTS.md](AGENTS.md) has the conventions.
+Issues and pull requests are welcome. If you add or change a skill, run `npm test` so the catalog, names and links stay valid. [AGENTS.md](AGENTS.md) has the conventions.
 
 ## License
 
