@@ -17,7 +17,7 @@ at `.claude-plugin/marketplace.json` groups them into plugins: each entry has `s
 
 A skill that is the agent half of one of my tools lives in that tool's repo.
 
-- If the tool's repo is public (Anywhere's `anywhere` skill), the catalog links to it with a
+- If the tool's repo is public (Anywhere's `anywhere` skill, DesignTaste's `design-taste` skill), the catalog links to it with a
   `git-subdir` source, `strict: false` and its `skills` list.
 - If it is private (SEObird's `seobird-seo` skill), this repo ships a copy. Edit the skill in the
   tool's repo, then run `scripts/sync-seobird.sh /path/to/seobird` and commit the result. Never edit

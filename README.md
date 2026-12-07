@@ -16,16 +16,16 @@ Or install one directly:
 npx skills add ethanplusai/skills --skill on-brand
 ```
 
-`memory` lives in the Anywhere repo, so with the skills CLI install it from there: `npx skills add ethanplusai/anywhere`.
+`design-taste` and `memory` live in their tools' own repos, so with the skills CLI install them from there: `npx skills add ethanplusai/designtaste` and `npx skills add ethanplusai/anywhere`.
 
 In Claude Code, add the catalog once, then install plugins by name:
 
 ```sh
 /plugin marketplace add ethanplusai/skills
-/plugin install design-with-taste@ethanplus
+/plugin install design-taste@ethanplus
 ```
 
-The plugins are `design-with-taste`, `on-brand`, `website-launch`, `seo`, `generate-image`, `memory` and `conductor`. Each one installs only its own skills.
+The plugins are `design-taste`, `on-brand`, `website-launch`, `seo`, `generate-image`, `memory` and `conductor`. Each one installs only its own skills.
 
 ## The skills
 
@@ -33,7 +33,7 @@ The plugins are `design-with-taste`, `on-brand`, `website-launch`, `seo`, `gener
 
 | Skill | What it does |
 | --- | --- |
-| `design-with-taste` | Inspiration-led design: every font, color and layout choice comes from real reference sites, found through [DesignTaste](https://designtaste.wtf) or given by you. It pulls a site's real styles out of the browser, clones the whole page or just the piece you like, makes it about your product, and writes the BRAND.md that keeps later work on brand. The plugin also connects the DesignTaste MCP. |
+| `design-taste` | Inspiration-led design: every font, color and layout choice comes from real reference sites, found through [DesignTaste](https://designtaste.wtf) or given by you. It pulls a site's real styles out of the browser, clones the whole page or just the piece you like, makes it about your product, and writes the BRAND.md that keeps later work on brand. It lives in [ethanplusai/designtaste](https://github.com/ethanplusai/designtaste) and also connects the DesignTaste MCP. |
 | `on-brand` | Keeps everything your agent makes on brand. It finds the brand guide, follows it exactly, checks its work against it, keeps it current, and writes one with you when there isn't one. |
 
 ### Launch
@@ -81,7 +81,7 @@ More are on the way: writing, and thinking and planning.
 
 Three of these skills are the agent half of tools I build:
 
-- **[DesignTaste](https://designtaste.wtf)**: a hand-picked gallery of standout websites with an open MCP server. `design-with-taste` uses it to find references with you. Its plugin connects the MCP for you; there's no account or key.
+- **[DesignTaste](https://designtaste.wtf)**: a hand-picked gallery of standout websites with an open MCP server. `design-taste` is its skill. Its plugin connects the MCP for you; there's no account or key.
 - **[SEObird](https://seobird.ai)**: a weekly SEO and AI-search loop for your own sites, where your coding agents propose and make changes and you approve each one. `seo` is its standalone skill and needs no account.
 - **[Anywhere](https://anywr.ai)**: shared project memory for every agent you use, in Claude, ChatGPT, Codex and others. `memory` keeps it. Run it free on your computer or use the hosted version, then connect it ([how](https://github.com/ethanplusai/anywhere/blob/main/docs/install-for-agents.md)).
 
