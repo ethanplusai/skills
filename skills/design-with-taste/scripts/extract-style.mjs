@@ -104,9 +104,12 @@ style.viewport = width
 // Is each font family on Google Fonts? Then it can be used freely.
 const systemFonts = /^(-apple-system|system-ui|BlinkMacSystemFont|ui-sans-serif|ui-serif|ui-monospace|sans-serif|serif|monospace|Arial|Helvetica|Helvetica Neue|Georgia|Times|Times New Roman|Impact|Verdana|Tahoma|Courier|Courier New|Segoe UI|Roboto)$/i
 for (const f of style.fonts) {
-  if (systemFonts.test(f.family)) { f.googleFonts = 'system'; continue }
+  // Build tools rename fonts ("__Inter_d65c78", "Geist Variable-0cf583"); recover the real name.
+  f.name = f.family.replace(/^__/, '').replace(/[-_][0-9a-f]{6,}$/i, '').replace(/_/g, ' ')
+    .replace(/\s*(Variable|VF|Fallback)$/i, '').replace(/([a-z])([A-Z])/g, '$1 $2').trim()
+  if (systemFonts.test(f.name)) { f.googleFonts = 'system'; continue }
   try {
-    const r = await fetch('https://fonts.googleapis.com/css2?family=' + encodeURIComponent(f.family))
+    const r = await fetch('https://fonts.googleapis.com/css2?family=' + encodeURIComponent(f.name))
     f.googleFonts = r.ok
   } catch {
     f.googleFonts = null
@@ -410,7 +413,7 @@ function summary(s) {
   L.push('## Fonts', '')
   for (const f of s.fonts.slice(0, 6)) {
     const where = f.googleFonts === 'system' ? 'a system font' : f.googleFonts === true ? 'on Google Fonts' : f.googleFonts === false ? 'not on Google Fonts: licensed or custom, find the closest free match' : 'availability unknown'
-    L.push(`- **${f.family}** weights ${f.weights.join(', ')}${f.italic ? ', italic' : ''}, ${f.chars} characters, ${where}.${f.files.length ? ' Files: ' + f.files.slice(0, 2).join(', ') : ''}`)
+    L.push(`- **${f.family}**${f.name && f.name !== f.family ? ' (' + f.name + ')' : ''} weights ${f.weights.join(', ')}${f.italic ? ', italic' : ''}, ${f.chars} characters, ${where}.${f.files.length ? ' Files: ' + f.files.slice(0, 2).join(', ') : ''}`)
   }
   L.push('', '## Type scale (largest first)', '', '| Size | Weight | Line height | Tracking | Case | Font | Color | Example |', '|---|---|---|---|---|---|---|---|')
   for (const t of s.typeScale) L.push(`| ${t.size}px | ${t.weight} | ${t.lineHeight} | ${t.tracking} | ${t.transform === 'none' ? '' : t.transform}${t.style === 'italic' ? ' italic' : ''} | ${t.family} | ${t.color} | ${t.sample.replace(/\|/g, '/')} |`)
