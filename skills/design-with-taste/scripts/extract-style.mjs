@@ -69,6 +69,20 @@ await page.evaluate(() => window.scrollTo(0, 0))
 await page.waitForTimeout(1200)
 
 const style = await page.evaluate(readStyle)
+
+// Backgrounds as seen: sample a grid of points one screen at a time and take the
+// top painted background at each, so wrappers hidden behind content don't count.
+const seen = {}
+for (let y = 0; y < height; y += 900) {
+  await page.evaluate((y) => window.scrollTo(0, y), y)
+  await page.waitForTimeout(120)
+  const part = await page.evaluate(sampleBackgrounds)
+  for (const [k, v] of Object.entries(part)) seen[k] = (seen[k] || 0) + v
+}
+const all = Object.values(seen).reduce((a, b) => a + b, 0) || 1
+style.colors.backgrounds = Object.entries(seen).sort((a, b) => b[1] - a[1]).slice(0, 8)
+  .map(([hex, n]) => ({ hex, share: Math.round((1000 * n) / all) / 10 }))
+await page.evaluate(() => window.scrollTo(0, 0))
 style.source = url
 style.viewport = width
 
@@ -104,12 +118,20 @@ console.log(`\nWrote ${out}/style.json, style.md, full.png, screen-01..${String(
 // ---------------------------------------------------------------- in the page
 
 function readStyle() {
+  // Any CSS color (rgb, oklch, lab, color()) to hex, by painting it on a canvas.
+  const cx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+  const memo = new Map()
   const hex = (c) => {
-    const m = c && c.match(/rgba?\(([^)]+)\)/)
-    if (!m) return null
-    const [r, g, b, a = 1] = m[1].split(/[ ,/]+/).filter(Boolean).map(Number)
-    if (a < 0.1) return null
-    return '#' + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, '0')).join('') + (a < 1 ? ` @${Math.round(a * 100)}%` : '')
+    if (!c || c === 'transparent') return null
+    if (memo.has(c)) return memo.get(c)
+    cx.clearRect(0, 0, 1, 1)
+    cx.fillStyle = '#000'
+    cx.fillStyle = c
+    cx.fillRect(0, 0, 1, 1)
+    const [r, g, b, a] = cx.getImageData(0, 0, 1, 1).data
+    const out = a < 26 ? null : '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('') + (a < 250 ? ` @${Math.round((a / 255) * 100)}%` : '')
+    memo.set(c, out)
+    return out
   }
   const visible = (el, cs) => {
     if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) return false
@@ -286,6 +308,34 @@ function readStyle() {
   }
 }
 
+function sampleBackgrounds() {
+  const out = {}
+  const cx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+  const toHex = (c) => {
+    cx.clearRect(0, 0, 1, 1)
+    cx.fillStyle = '#000'
+    cx.fillStyle = c
+    cx.fillRect(0, 0, 1, 1)
+    const [r, g, b, a] = cx.getImageData(0, 0, 1, 1).data
+    return a < 128 ? null : '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')
+  }
+  for (let y = 10; y < innerHeight; y += 40) {
+    for (let x = 10; x < innerWidth; x += 40) {
+      let key = null
+      for (const el of document.elementsFromPoint(x, y)) {
+        if (/^(IMG|VIDEO|CANVAS|PICTURE|IFRAME)$/.test(el.tagName)) { key = 'image'; break }
+        const c = getComputedStyle(el)
+        if (c.backgroundImage !== 'none' && /url\(/.test(c.backgroundImage)) { key = 'image'; break }
+        const h = toHex(c.backgroundColor)
+        if (h) { key = h; break }
+      }
+      key = key || toHex(getComputedStyle(document.documentElement).backgroundColor) || '#ffffff'
+      out[key] = (out[key] || 0) + 1
+    }
+  }
+  return out
+}
+
 function imagePalette(src) {
   return new Promise((done) => {
     const img = new Image()
@@ -333,7 +383,7 @@ function summary(s) {
   }
   L.push('', '## Type scale (largest first)', '', '| Size | Weight | Line height | Tracking | Case | Font | Color | Example |', '|---|---|---|---|---|---|---|---|')
   for (const t of s.typeScale) L.push(`| ${t.size}px | ${t.weight} | ${t.lineHeight} | ${t.tracking} | ${t.transform === 'none' ? '' : t.transform}${t.style === 'italic' ? ' italic' : ''} | ${t.family} | ${t.color} | ${t.sample.replace(/\|/g, '/')} |`)
-  L.push('', '## Colors', '', 'Backgrounds, by area: ' + s.colors.backgrounds.map((c) => `${c.hex} (${c.share}%)`).join(', '))
+  L.push('', '## Colors', '', 'Backgrounds, by share of what you see (image = photos and video): ' + s.colors.backgrounds.map((c) => `${c.hex} (${c.share}%)`).join(', '))
   L.push('', 'Text, by amount: ' + s.colors.text.map((c) => `${c.hex} (${c.share}%)`).join(', '))
   if (s.colors.borders.length) L.push('', 'Borders: ' + s.colors.borders.map((b) => b.value).join(', '))
   L.push('', '## Buttons', '')
@@ -367,7 +417,7 @@ function compare(a, b) {
   if (ba && bb && Math.abs(ba.size - bb.size) / ba.size > 0.12) gaps.push(`Largest type is ${bb.size}px, reference ${ba.size}px.`)
   if (ba && bb && Math.abs(Number(ba.weight) - Number(bb.weight)) >= 200) gaps.push(`Display weight is ${bb.weight}, reference ${ba.weight}.`)
   console.log('\n## Colors (nearest build color, and distance; under 20 is a match)')
-  for (const c of a.colors.backgrounds.slice(0, 5)) {
+  for (const c of a.colors.backgrounds.filter((c) => c.hex !== 'image').slice(0, 5)) {
     const near = b.colors.backgrounds.map((d) => [d.hex, dist(c.hex, d.hex)]).sort((p, q) => p[1] - q[1])[0] || ['-', 999]
     console.log(`bg   ${c.hex} ${String(c.share).padStart(5)}%  -> ${near[0]} (${near[1]})`)
     if (c.share > 8 && near[1] > 20) gaps.push(`Reference background ${c.hex} (${c.share}% of area) has no match.`)
