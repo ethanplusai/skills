@@ -1,0 +1,16 @@
+{
+  "https://form-script.test/robots.txt": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain"
+    },
+    "body": "User-agent: *\nAllow: /\n"
+  },
+  "https://form-script.test/": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8"
+    },
+    "body": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Newsletter</title><script src=\"/_next/static/chunks/main.js\" defer></script></head><body><main><h1>Newsletter</h1><form method=\"get\"><label for=\"e\">Email address</label><input id=\"e\" type=\"email\" required><button>Subscribe</button></form><form action=\"#\"><label for=\"q\">Search</label><input id=\"q\" name=\"q\"><button>Go</button></form></main></body></html>"
+  }
+}

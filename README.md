@@ -16,14 +16,16 @@ Or install one directly:
 npx skills add ethanplusai/skills --skill on-brand
 ```
 
-`memory` lives in the Anywhere repo, so with the skills CLI install it from there: `npx skills add ethanplusai/anywhere`.
+`design-taste` and `memory` live in their tools' own repos, so with the skills CLI install them from there: `npx skills add ethanplusai/designtaste` and `npx skills add ethanplusai/anywhere`.
 
 In Claude Code, add the catalog once, then install plugins by name:
 
 ```sh
 /plugin marketplace add ethanplusai/skills
-/plugin install design-with-taste@ethanplus
+/plugin install design-taste@ethanplus
 ```
+
+The plugins are `design-taste`, `on-brand`, `website-launch`, `seo`, `generate-image`, `memory` and `conductor`. Each one installs only its own skills.
 
 ## The skills
 
@@ -31,7 +33,7 @@ In Claude Code, add the catalog once, then install plugins by name:
 
 | Skill | What it does |
 | --- | --- |
-| `design-with-taste` | Makes your agent design like a person with taste. It raises its own bar, finds references with you through [DesignTaste](https://designtaste.wtf), studies real sites by looking at them, and checks its work with screenshots before showing you. The plugin also connects the DesignTaste MCP. |
+| `design-taste` | Inspiration-led design: every font, color and layout choice comes from real reference sites, found through [DesignTaste](https://designtaste.wtf) or given by you. It pulls a site's real styles out of the browser, clones the whole page or just the piece you like, makes it about your product, and writes the BRAND.md that keeps later work on brand. It lives in [ethanplusai/designtaste](https://github.com/ethanplusai/designtaste) and also connects the DesignTaste MCP. |
 | `on-brand` | Keeps everything your agent makes on brand. It finds the brand guide, follows it exactly, checks its work against it, keeps it current, and writes one with you when there isn't one. |
 
 ### Launch
@@ -42,13 +44,19 @@ In Claude Code, add the catalog once, then install plugins by name:
 | `launch-audit` | A read-only audit of a staging or live site: links, SEO, accessibility, forms, performance, redirects and more. |
 | `post-launch` | Cutover checks on launch day, then a 30-day watch. |
 
-These three share one engine, so install them together. See [website-launch](website-launch).
+These three share one engine, so install them together. See [the website-launch guide](docs/website-launch/README.md).
+
+### SEO
+
+| Skill | What it does |
+| --- | --- |
+| `seo` | Gets your site found on Google and in AI answers. It finds which pages explain a traffic drop, turns Search Console data into page decisions, checks whether ChatGPT, Claude and Perplexity can read and cite you, plans programmatic pages, and writes search pages that convert, with every number tied to where it came from. It's [SEObird](https://seobird.ai)'s own skill, named `seobird-seo`; this repo ships a copy of it. It works on its own with a Search Console export or a public page; SEObird adds the weekly loop. |
 
 ### Images
 
 | Skill | What it does |
 | --- | --- |
-| `generate-image` | Generates real images for what you're building (heroes, product shots, illustrations, textures) from inside your agent. See [generate-image](generate-image). |
+| `generate-image` | Generates real images for what you're building (heroes, product shots, illustrations, textures) from inside your agent. See [the generate-image guide](docs/generate-image/README.md). |
 
 ### Memory
 
@@ -65,28 +73,26 @@ These three share one engine, so install them together. See [website-launch](web
 | `conductor-digest` | A one-screen summary of every agent session on your machine. |
 | `conductor-watch` | Waits for another session to finish or say something. |
 
-See [conductor](conductor).
+See [the conductor guide](docs/conductor/README.md).
 
-More are on the way: writing, SEO, launch QA, and thinking and planning.
+More are on the way: writing, and thinking and planning.
 
 ## Tools they use
 
-Two of these skills are the agent half of tools I build:
+Three of these skills are the agent half of tools I build:
 
-- **[DesignTaste](https://designtaste.wtf)**: a hand-picked gallery of standout websites with an open MCP server. `design-with-taste` uses it to find references with you. Its plugin connects the MCP for you; there's no account or key.
+- **[DesignTaste](https://designtaste.wtf)**: a hand-picked gallery of standout websites with an open MCP server. `design-taste` is its skill. Its plugin connects the MCP for you; there's no account or key.
+- **[SEObird](https://seobird.ai)**: a weekly SEO and AI-search loop for your own sites, where your coding agents propose and make changes and you approve each one. `seo` is its standalone skill and needs no account.
 - **[Anywhere](https://anywr.ai)**: shared project memory for every agent you use, in Claude, ChatGPT, Codex and others. `memory` keeps it. Run it free on your computer or use the hosted version, then connect it ([how](https://github.com/ethanplusai/anywhere/blob/main/docs/install-for-agents.md)).
 
 ## How it's laid out
 
 ```
-.claude-plugin/marketplace.json     the catalog: every plugin and its skills
-<plugin>/                           one folder per plugin, e.g. on-brand/
-  .claude-plugin/plugin.json        Claude Code plugin manifest
-  skills/<skill>/SKILL.md           the skill itself, plus its references and scripts
-  README.md, tests, ...             anything else that plugin needs
+skills/<name>/SKILL.md              every skill, with its references and scripts
+.claude-plugin/marketplace.json     the catalog: which skills make up each plugin
+tests/                              tests, one folder per plugin
+docs/                               longer guides for the bigger plugins
 ```
-
-Each plugin folder stands on its own. Skills that share code live in the same plugin, so they always install together.
 
 ## Where these came from
 
@@ -94,7 +100,7 @@ Some of these started as their own repos, which now point here: [website-launch-
 
 ## Contributing
 
-Issues and pull requests are welcome. If you add or change a skill, run `node --test tests/*.test.mjs` so the catalog, names and links stay valid. [AGENTS.md](AGENTS.md) has the conventions.
+Issues and pull requests are welcome. If you add or change a skill, run `npm test` so the catalog, names and links stay valid. [AGENTS.md](AGENTS.md) has the conventions.
 
 ## License
 
