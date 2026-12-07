@@ -102,4 +102,4 @@ Don't take: <the part that's their identity or wouldn't suit this project>.
 
 ## Be a good visitor
 
-Look, don't scrape. Don't fill in forms, sign up, or click anything that sends data. Respect sites that block automation, and use the DesignTaste screenshots instead.
+Look, don't scrape. Don't fill in forms, sign up, or click anything that sends data. Respect sites that block automation, and work from the DesignTaste capture instead (see recreating-a-design.md).

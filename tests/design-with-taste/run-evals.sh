@@ -15,7 +15,7 @@ process.stdout.write(JSON.stringify({ name: "design-with-taste", mcpServers: c.m
 cp -R "$repo/skills/design-with-taste" "$work/skills/"
 cp -R "$here/evals" "$work/evals"
 mkdir -p "$here/results"
-tools=(Write Edit)
+tools=(Write Edit Bash)
 for t in search_sites find_similar_sites get_site discover_random list_categories get_saved_list create_saved_list; do
   tools+=("mcp__plugin_design-with-taste_designtaste__$t")
 done

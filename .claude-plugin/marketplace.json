@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "design-with-taste",
-      "description": "Design like a person with taste: raise the bar, find references with you through DesignTaste, study real sites, check the work by looking at it. Connects the DesignTaste MCP.",
+      "description": "Inspiration-led design: pick a reference site, extract its real fonts, colors and layout, rebuild it with your content and compare until it matches. Connects the DesignTaste MCP.",
       "category": "design",
       "source": "./",
       "strict": false,

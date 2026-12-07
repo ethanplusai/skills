@@ -40,7 +40,7 @@ Installing the design-with-taste plugin for Claude Code connects it automaticall
   (a plain HTTP fetch of these image URLs can be refused as bot traffic) and read it in crops about
   one screen tall, top to bottom, so type sizes and spacing are readable.
 
-Treat the notes as a curator's starting point. Your own look at the live site decides what you take.
+Treat the notes as a curator's starting point. Extract the anchor's real styles from the live site with `scripts/extract-style.mjs` (see recreating-a-design.md).
 
 ## Categories and tags
 
