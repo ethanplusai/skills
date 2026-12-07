@@ -61,7 +61,7 @@ See [references/designtaste-mcp.md](references/designtaste-mcp.md) for tool deta
 
 This check-in is a stop. For a new design or a redesign, end your turn after it and wait for their answer. Don't build first and ask afterwards: a finished page anchors them to your guess.
 
-If they've said they're away or don't want questions, pick the direction yourself, say which and why at the top of your work, and carry on.
+If they've said they're away or don't want questions, still find and study references (steps 2 and 3); only skip the wait. Pick the direction yourself from those references, say which and why at the top of your work, and carry on. Building from memory is the failure this skill exists to prevent, and "don't ask me anything" doesn't change that.
 
 ## 3. Study the references by looking at them
 
