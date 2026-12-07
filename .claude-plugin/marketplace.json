@@ -1,6 +1,6 @@
 {
   "name": "ethanplus",
-  "description": "Ethan Rogers' skills for AI agents: design, brand, memory, launch, images and development.",
+  "description": "Ethan Rogers' skills for AI agents: design, brand, SEO, memory, launch, images and development.",
   "owner": {
     "name": "Ethan Rogers",
     "url": "https://ethanplus.ai"
@@ -33,6 +33,21 @@
         "./skills/pre-launch",
         "./skills/launch-audit",
         "./skills/post-launch"
+      ]
+    },
+    {
+      "name": "seo",
+      "source": {
+        "source": "git-subdir",
+        "url": "ethanplusai/seobird",
+        "path": "skills"
+      },
+      "description": "Get found on Google and in AI answers: diagnose traffic drops, find keyword and page opportunities, check AI visibility and crawler access, plan programmatic pages, and write search pages that convert, with every number tied to its source. This is SEObird's own skill.",
+      "category": "seo",
+      "homepage": "https://seobird.ai",
+      "strict": false,
+      "skills": [
+        "./seobird-seo"
       ]
     },
     {

@@ -54,8 +54,16 @@ def test_list_keys_uses_presence_check(monkeypatch, capsys):
 
 
 def test_check_environment_hosted_allows_non_apple_silicon(monkeypatch):
+    # An Intel Mac: hosted backends need macOS (the Keychain), not Apple Silicon.
+    monkeypatch.setattr(generate.sys, "platform", "darwin")
     monkeypatch.setattr(generate.platform, "machine", lambda: "x86_64")
     generate.check_environment("replicate")  # must not exit
+
+
+def test_check_environment_hosted_requires_macos(monkeypatch):
+    monkeypatch.setattr(generate.sys, "platform", "linux")
+    with pytest.raises(SystemExit):
+        generate.check_environment("replicate")
 
 
 def test_check_environment_local_requires_apple_silicon(monkeypatch):

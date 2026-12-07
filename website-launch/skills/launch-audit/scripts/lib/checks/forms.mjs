@@ -99,6 +99,28 @@ function hostOf(href) {
 // Posting to the page's own url is *not* dead: that is how a server-rendered form has always
 // worked, and `action="/contact"` on /contact is a working form, so an action that resolves to the
 // page itself is passed over before the hash test can see it.
+// The marks a client-side framework leaves in a page's markup. A form with no action on a page
+// like this is how React, Vue, Svelte and the hosted builders write every form: script sends it.
+// That cannot be proved from markup either way, so it is a thing to check in a browser, not a
+// defect, and calling all of them broken teaches people to skip the forms dimension.
+const SCRIPT_DRIVEN = [
+  ['Next.js', /\/_next\/|__NEXT_DATA__/],
+  ['Nuxt', /\/_nuxt\/|__NUXT__/],
+  ['SvelteKit', /\/_app\/immutable\/|__sveltekit/],
+  ['Astro', /<astro-island\b/],
+  ['React', /data-reactroot|id="root"><\/div>/],
+  ['Vue', /data-v-app\b/],
+  ['Angular', /\bng-version="/],
+  ['Framer', /framerusercontent\.com|data-framer-/],
+  ['Webflow', /\bdata-wf-site="/],
+]
+
+function scriptDriven(entry) {
+  const markup = entry.response?.body ?? ''
+  for (const [name, pattern] of SCRIPT_DRIVEN) if (pattern.test(markup)) return name
+  return null
+}
+
 function deadReason(action, pageUrl) {
   if (action === null) return 'no action attribute'
   if (action.trim() === '') return 'action=""'
@@ -179,6 +201,18 @@ export const deadAction = define({
     for (const { form, entry, where } of forms(ctx)) {
       const reason = deadReason(form.action, entry.finalUrl ?? entry.url)
       if (reason === null) continue
+      const framework = reason === 'no action attribute' ? scriptDriven(entry) : null
+      if (framework !== null) {
+        out.push(emit(deadAction, {
+          severity: 'medium',
+          page: entry.url,
+          title: 'A form has no action, so script has to send it',
+          detail: `${where} has no action attribute on a ${framework} page. That is how ${framework} forms are usually written, with script sending the submission, but nothing in the markup proves this one is wired to anything.`,
+          evidence: [url(entry.url), html(`<form (no action) method="${form.method}">`), text(reason), text(`page built with ${framework}`)],
+          fix: 'Submit the form once in a browser and confirm the submission arrives where it should.',
+        }))
+        continue
+      }
       out.push(emit(deadAction, {
         page: entry.url,
         detail: `${where} has ${reason}. Unless script intercepts the submit — and nothing here can prove it does — every enquiry typed into this form is discarded the moment somebody presses the button.`,

@@ -16,7 +16,7 @@ Or install one directly:
 npx skills add ethanplusai/skills --skill on-brand
 ```
 
-`memory` lives in the Anywhere repo, so with the skills CLI install it from there: `npx skills add ethanplusai/anywhere`.
+`memory` lives in the Anywhere repo and `seo` in the SEObird repo, so with the skills CLI install them from there: `npx skills add ethanplusai/anywhere` and `npx skills add ethanplusai/seobird --skill seobird-seo`.
 
 In Claude Code, add the catalog once, then install plugins by name:
 
@@ -44,6 +44,12 @@ In Claude Code, add the catalog once, then install plugins by name:
 
 These three share one engine, so install them together. See [website-launch](website-launch).
 
+### SEO
+
+| Skill | What it does |
+| --- | --- |
+| `seo` | Gets your site found on Google and in AI answers. It finds which pages explain a traffic drop, turns Search Console data into page decisions, checks whether ChatGPT, Claude and Perplexity can read and cite you, plans programmatic pages, and writes search pages that convert, with every number tied to where it came from. It's [SEObird](https://seobird.ai)'s own skill (named `seobird-seo` once installed), kept in the [SEObird repo](https://github.com/ethanplusai/seobird/tree/main/skills/seobird-seo) and linked from here. It works on its own with a Search Console export or a public page; SEObird adds the weekly loop. |
+
 ### Images
 
 | Skill | What it does |
@@ -67,13 +73,14 @@ These three share one engine, so install them together. See [website-launch](web
 
 See [conductor](conductor).
 
-More are on the way: writing, SEO, launch QA, and thinking and planning.
+More are on the way: writing, and thinking and planning.
 
 ## Tools they use
 
-Two of these skills are the agent half of tools I build:
+Three of these skills are the agent half of tools I build:
 
 - **[DesignTaste](https://designtaste.wtf)**: a hand-picked gallery of standout websites with an open MCP server. `design-with-taste` uses it to find references with you. Its plugin connects the MCP for you; there's no account or key.
+- **[SEObird](https://seobird.ai)**: a weekly SEO and AI-search loop for your own sites, where your coding agents propose and make changes and you approve each one. `seo` is its standalone skill and needs no account.
 - **[Anywhere](https://anywr.ai)**: shared project memory for every agent you use, in Claude, ChatGPT, Codex and others. `memory` keeps it. Run it free on your computer or use the hosted version, then connect it ([how](https://github.com/ethanplusai/anywhere/blob/main/docs/install-for-agents.md)).
 
 ## How it's laid out

@@ -66,6 +66,18 @@ test('host.cert-invalid blocks on a certificate that does not validate', async (
   assert.ok(!has(await good(), 'host.cert-invalid'))
 })
 
+test('host.cert-invalid skips, with the reason, when no handshake happened', async () => {
+  for (const error of ['getaddrinfo ENOTFOUND plain.test', 'connect ECONNREFUSED 127.0.0.1:443', 'timeout']) {
+    const { findings, skipped } = await findingsAndSkips(checks, 'recorded/http-only-site.json', {
+      url: 'http://plain.test/',
+      cacheTag: `no-handshake-${error}`,
+      cert: { valid: false, subject: null, altNames: [], issuer: null, validFrom: null, validTo: null, daysLeft: null, error },
+    })
+    assert.ok(!has(findings, 'host.cert-invalid'), error)
+    assert.match(skipReason(skipped, 'host.cert-invalid'), /no TLS handshake/)
+  }
+})
+
 test('host.cert-expiring fires inside 30 days', async () => {
   const found = of(await run('https-site.json', {
     url: 'https://good.test/',

@@ -24,8 +24,11 @@ export const PLACEHOLDER_TEXT = [
   /\bcoming soon\b/i,
   /\[INSERT[^\]]*\]/i,
   /\{\{\s*[\w.]+\s*\}\}/,
-  /\bTODO\b/,
-  /\bFIXME\b/,
+  // A marker, not the word: "TODO: write this" and a FIXME that opens a line are unfinished pages,
+  // while an article about how to "track TODO comments" is finished copy that names the marker.
+  // So the word is skipped when a lowercase word runs straight into it, the way it sits in prose.
+  /(?<![a-z]\s)\bTODO\b/,
+  /(?<![a-z]\s)\bFIXME\b/,
   /REPLACE[_ ]ME/i,
   // A token a template ships with, so the one file that needs a real value cannot be missed:
   // REPLACE_WITH_FORM_ID, REPLACE_WITH_THIS_SITES_BUCKET_URL. Upper case only, because that is how a

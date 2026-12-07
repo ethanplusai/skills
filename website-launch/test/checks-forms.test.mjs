@@ -70,6 +70,17 @@ test('forms.dead-action flags "#", an empty action and a missing one, and nothin
   assert.equal(of(await actions(), 'forms.inventory').length, 5)
 })
 
+test('forms.dead-action asks for a browser check, not a fix, when a framework page has no action', async () => {
+  const found = of(await run('form-script-site.json', { url: 'https://form-script.test/' }), 'forms.dead-action')
+  assert.equal(found.length, 2)
+  const missing = found.find((f) => /no action/.test(evidenceText(f)))
+  assert.equal(missing.severity, 'medium')
+  assert.match(evidenceText(missing), /Next\.js/)
+  // "#" is not how a framework writes a form, so it stays a defect on the same page.
+  const hash = found.find((f) => /action="#"/.test(evidenceText(f)))
+  assert.equal(hash.severity, 'high')
+})
+
 test('forms.dev-endpoint exempts the audited site, on a preview domain or on staging', async () => {
   // Both forms on this site post to acme.vercel.app — one by path, one by absolute url.
   assert.ok(!has(await preview(), 'forms.dev-endpoint'))

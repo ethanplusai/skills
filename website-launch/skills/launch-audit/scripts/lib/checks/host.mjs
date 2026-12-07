@@ -229,6 +229,8 @@ export const hstsShort = define({
   },
 })
 
+const NO_HANDSHAKE = /\b(ENOTFOUND|EAI_AGAIN|ECONNREFUSED|ETIMEDOUT|EHOSTUNREACH|ENETUNREACH)\b|^timeout$/
+
 export const certInvalid = define({
   id: 'host.cert-invalid',
   severity: 'blocker',
@@ -236,6 +238,12 @@ export const certInvalid = define({
   catches: 'A self-signed, expired, or wrong-host certificate: a full-page browser warning.',
   run(ctx) {
     if (!ctx.cert || ctx.cert.valid === true) return []
+    // A lookup that failed, a refused connection or a timeout means no handshake happened, so no
+    // certificate was read. Calling that an invalid certificate would send somebody to renew one
+    // that may be fine; whether the host answers at all is the start-url check's finding.
+    if (NO_HANDSHAKE.test(ctx.cert.error ?? '')) {
+      throw new SkipCheck(`no TLS handshake with ${ctx.target.host}, so no certificate was read (${ctx.cert.error})`)
+    }
     return [emit(certInvalid, {
       page: `https://${ctx.target.host}/`,
       detail: 'The certificate served for this host does not validate, so every visitor gets an interstitial security warning before they see anything.',
