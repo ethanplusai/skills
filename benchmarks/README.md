@@ -1,5 +1,7 @@
 # How we test skills
 
+[Judge full outputs](output-review/README.md) side by side across 13 skills. Vote before seeing which draft used the guide.
+
 [Three-model advice comparison](visibility-models/README.md) reports 288 decisions across Claude, Qwen and Andy. It includes no-guide controls for the advice step, brand rate errors and an exploratory review queue.
 
 [Transcript scoring](visibility-workflow/README.md) compares the two original workflows. [Target-specific follow-up](visibility-workflow/focused.md) reports 80% on 20 fresh decisions with three repetitions.

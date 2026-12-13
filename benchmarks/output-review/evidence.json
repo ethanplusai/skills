@@ -1,0 +1,94 @@
+{
+  "visibility": {
+    "panel": "launch",
+    "engine": "fixture",
+    "mode": "search",
+    "locale": "en-US",
+    "segment": "discovery",
+    "attempts": 8,
+    "successful": 6,
+    "failures": {
+      "timeout": 2,
+      "error": 0,
+      "unusable": 0
+    },
+    "named": {
+      "count": 5,
+      "rate": 0.8333333333333334
+    },
+    "recommended": {
+      "count": 2,
+      "rate": 0.3333333333333333
+    },
+    "linked": {
+      "count": 3,
+      "rate": 0.5
+    }
+  },
+  "traffic": {
+    "visible_totals": {
+      "clicks_before": 1790,
+      "clicks_after": 1540,
+      "impressions_before": 23900,
+      "impressions_after": 24400
+    },
+    "matched_pages": 3,
+    "matched_click_delta": -300,
+    "before_only_count": 1,
+    "before_only_sample": [
+      "/old"
+    ],
+    "after_only_count": 1,
+    "after_only_sample": [
+      "/new"
+    ],
+    "losses": [
+      {
+        "page": "/pricing",
+        "clicks_before": 1000,
+        "clicks_after": 550,
+        "click_delta": -450,
+        "impressions_before": 10000,
+        "impressions_after": 10000,
+        "ctr_before": 0.1,
+        "ctr_after": 0.055,
+        "exposure_term": 0.0,
+        "response_term": -450.0,
+        "position_before": null,
+        "position_after": null,
+        "share_of_matched_loss": 0.75
+      },
+      {
+        "page": "/docs",
+        "clicks_before": 500,
+        "clicks_after": 350,
+        "click_delta": -150,
+        "impressions_before": 8000,
+        "impressions_after": 8000,
+        "ctr_before": 0.0625,
+        "ctr_after": 0.04375,
+        "exposure_term": 0.0,
+        "response_term": -150.0,
+        "position_before": null,
+        "position_after": null,
+        "share_of_matched_loss": 0.25
+      }
+    ],
+    "gains": [
+      {
+        "page": "/blog",
+        "clicks_before": 200,
+        "clicks_after": 500,
+        "click_delta": 300,
+        "impressions_before": 5000,
+        "impressions_after": 5000,
+        "ctr_before": 0.04,
+        "ctr_after": 0.1,
+        "exposure_term": 0.0,
+        "response_term": 300.0,
+        "position_before": null,
+        "position_after": null
+      }
+    ]
+  }
+}
