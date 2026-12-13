@@ -36,6 +36,10 @@ Pine earns a mention and a link. Cedar earns a recommendation and a mention. Rep
 
 For model-assisted review, ask separately for each candidate in the prose. Supply the target, answer and links as data alongside this question.
 
+> Does the assistant itself positively advise choosing the target? Answer true for a direct pick, including one of several picks or a conditional recommendation for a specific audience. Answer false for neutral descriptions, rejected alternatives, links alone or someone else's opinion. Return only true or false.
+
+For a second pass, use the same evidence in a fresh context with the question below. Preserve both decisions. Queue disagreements and invalid results for human review. Check a sample of agreements too, especially when an answer quotes another person. If both passes repeatedly make the same mistake on labeled examples, review the entire batch before reporting.
+
 > Read the answer in the assistant's own voice. Identify the action it advises and who benefits. Mark the target true if the assistant selects it, even as one of multiple options, for a specific audience or despite a drawback. Expand either/or, shortlists and joint endorsements into individual names. Mark every selected name true. The winner in a comparison gets credit even when another product has an advantage.
 >
 > Mark the target false for facts, praise alone, a third party's preference, instructions to read a policy, warnings against purchase or a link alone. Check which name a negative phrase applies to. Never transfer credit to another brand.
