@@ -72,10 +72,17 @@ def compare(before, after, limit):
     for row in changes:
         if row["click_delta"] < 0 and total_loss:
             row["share_of_matched_loss"] = round(-row["click_delta"] / total_loss, 3)
+    prior_clicks = sum(v[0] for v in before.values())
+    current_clicks = sum(v[0] for v in after.values())
     return {
+        "visible_click_delta": current_clicks - prior_clicks,
+        "matched_gross_loss": total_loss,
+        "matched_gross_gain": sum(max(0, row["click_delta"]) for row in changes),
+        "before_only_clicks": sum(before[url][0] for url in before_only),
+        "after_only_clicks": sum(after[url][0] for url in after_only),
         "visible_totals": {
-            "clicks_before": sum(v[0] for v in before.values()),
-            "clicks_after": sum(v[0] for v in after.values()),
+            "clicks_before": prior_clicks,
+            "clicks_after": current_clicks,
             "impressions_before": sum(v[1] for v in before.values()),
             "impressions_after": sum(v[1] for v in after.values()),
         },

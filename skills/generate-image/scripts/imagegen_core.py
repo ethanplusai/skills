@@ -60,7 +60,7 @@ def plan_generation_size(
 
 def finalize_image(img: Image.Image, width: int, height: int) -> Image.Image:
     """Resize + center-crop (cover semantics) to the exact requested pixels."""
-    return ImageOps.fit(img, (width, height), Image.LANCZOS)
+    return ImageOps.fit(ImageOps.exif_transpose(img), (width, height), Image.LANCZOS)
 
 
 def save_image(img: Image.Image, path: Path) -> None:

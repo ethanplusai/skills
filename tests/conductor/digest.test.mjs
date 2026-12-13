@@ -42,3 +42,21 @@ test("digest CLI works on an empty home", async () => {
   assert.equal(json.ok, true);
   assert.match(json.markdown, /## Waiting on you\n\n_none_/);
 });
+
+test("Markdown preserves partial coverage when a live transcript is missing", async () => {
+  const fs = await import("node:fs");
+  const home = makeHome();
+  const live = JSON.parse(fs.readFileSync(path.join(REPO, "tests/conductor/fixtures/roster/12222.json")));
+  live.pid = process.pid;
+  fs.writeFileSync(path.join(home, ".claude/sessions", process.pid+".json"), JSON.stringify(live));
+  const { json } = await run(path.join(REPO, "skills/conductor-digest/scripts/digest.mjs"), ["--md"], { CONDUCTOR_HOME: home, CONDUCTOR_SELF_PIDS: "9999999" });
+  assert.match(json.markdown, /## Coverage warnings/);
+  assert.match(json.markdown, /transcript/i);
+  assert.doesNotMatch(json.markdown, /no turns yet/);
+});
+
+test("the current agent is excluded even if it appears to be waiting", () => {
+  const digest = buildDigest([{ ...S[0], self: true }, S[1]], L);
+  assert.equal(digest.waiting.length, 0);
+  assert.equal(digest.working.length, 1);
+});

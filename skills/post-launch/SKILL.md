@@ -12,6 +12,8 @@ never gates, never fixes, and never announces anything.
 
 For a new website traffic plan, community distribution or early search rankings, follow [First traffic](references/first-traffic.md). Start with the audience and a measurable conversion. For planning alone, skip the cutover inputs and report format. Keep the plan private and flag any unresolved launch blockers. The optional CSV comparison is local and does not extend the automated watch.
 
+When a community forbids promotion, write a complete helpful answer without a product mention or link. Ask only for redacted examples. Count relevant replies separately from product activations. Without a tracked path, do not attribute signups to an unlinked post. Set a concrete review date and a decision that would change the next action.
+
 ## The one rule
 
 **Blockers are read first and announced last.** Nothing about a launch is announced — no email, no

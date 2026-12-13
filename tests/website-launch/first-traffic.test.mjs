@@ -45,3 +45,25 @@ test('rejects missing brands, Pages data, duplicate queries and invalid position
     assert.equal(result.stdout, '')
   }
 })
+
+test('distinguishes missing query coverage from a measured zero', t => {
+  const before = header + 'keep,1,10,14\ndrop,1,20,16'
+  for (const [after, rate, coverage] of [['new,1,10,1', null, 0], ['keep,2,20,12', 0, .5], ['keep,2,30,7', 1, .5]]) {
+    const result = run(t, before, header + after, 'Example')
+    assert.equal(result.status, 0, result.stderr)
+    const cohort = JSON.parse(result.stdout).prior11to30
+    assert.deepEqual([cohort.matchedTop10Rate, cohort.observedCoverage], [rate, coverage])
+  }
+})
+
+test('brand growth cannot hide discovery losses or be confused with unmatched coverage', t => {
+  const result = run(t, header+'Vale,10,200,3\nrepair csv,50,400,9\nold,20,300,16',
+    header+'Vale,90,400,2\nrepair csv,20,300,18\nnew,10,100,8', 'Vale')
+  assert.equal(result.status,0)
+  const {brand,nonBrand} = JSON.parse(result.stdout).clickChange
+  assert.equal(brand.matchedClickDelta,80)
+  assert.deepEqual(nonBrand,{matched:1,gains:0,losses:30,beforeOnlyClicks:20,afterOnlyClicks:10,
+    matchedClickDelta:-30,visibleClickDelta:-40})
+  const empty = run(t,header+'old,5,100,12',header+'new,7,100,7','Vale')
+  assert.equal(JSON.parse(empty.stdout).clickChange.nonBrand.matchedClickDelta,null)
+})

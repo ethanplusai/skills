@@ -8,6 +8,8 @@ description: Start a coding-agent session in a fresh git worktree on its own bra
 Requires the `conductor` skill to be installed alongside this one; this skill
 imports its scripts.
 
+Check the repository root and current changes first. A failed Git status check leaves cleanliness unknown. Stop on `status_failed` or `dirty` and preserve the edits. For isolation alone use `--no-start` and verify the returned branch, path and null session.
+
 Run `node <skill-dir>/scripts/worktree.mjs --repo <dir> --slug <name> [--prompt "..."] [--agent claude|codex] [--no-start]`.
 
 - `--repo` must be the repository root, the directory holding `.git`. A
