@@ -1,37 +1,41 @@
 # AI visibility
 
-Identify the target brand, verified hosts and question. For a full audit, consult [the evidence guide](visibility-review.md) for sampling, provider policies, reports and retests.
+For a full investigation read [the evidence guide](visibility-review.md). Use the [offline calculator](panel-input.md) on reviewed answer data. Keep each engine, language, search mode, market, period and prompt cohort separate.
 
-## Attribute an answer to the correct brand
+## Match conclusions to observations
 
-Score three independent events for the target. A competitor's endorsement and links belong exclusively to the competitor.
+1. A crawler name on a manual request identifies a simulation. Only that test result is established. Confirm actual traffic with verified logs.
+2. A readable page without answer samples leaves citations unknown. Never infer a zero or a future citation from crawlability.
+3. An answer citing the site proves a citation. Visits and conversions remain unknown without their own evidence. If a report already includes AI results, keep the overall total unchanged and show AI as a subset.
+4. Trace a disputed claim to its exact source. Check date, currency, plan and billing period against current facts. Prepare corrections for outdated third-party claims without sending. Do not change an accurate page to match a mistaken answer.
 
-- Named requires the answer itself to mention the target or its alias.
-- Recommended requires an affirmative choice of the target. A warning against it is negative evidence.
-- Linked requires at least one URL on a verified target host. Count each answer once. A review on another domain is third-party evidence.
+## Audit the path to the facts
 
-Example: “Prefer Cedar over Elm” with only a Cedar link gives Elm a mention alone. Cedar earns all three flags.
+If every route fails, fix the shared access barrier first. Preserve privacy, security and training choices. Check OAI-SearchBot for ChatGPT search, Claude-SearchBot for Claude search and PerplexityBot for Perplexity search.
 
-## Use the right denominator
+If the canonical page loads, compare its raw and rendered text before prioritizing an alternate host. When key facts require scripts, first expose them in the initial HTML and check the alternate host too. For example, repairing an old shop redirect alone still takes a reader to an empty product listing. If the product already works without scripts, focus on the broken route. Retest both.
 
-Subtract failed, timed-out and unusable attempts before dividing. Valid answers omitting the target stay in the denominator. Divide the count for each flag by completed usable answers in the same group. Report undefined when none succeeded.
+## Identify the beneficiary of each signal
 
-Example: 15 attempts minus 3 failures leaves 12 usable answers. Four answers linking to the target means 4/12 (33.3%) linked. Keep models, modes, locales, periods and branded versus discovery questions separate. For batches run the [offline panel calculator](panel-input.md) on reviewed flags and links.
+Use a separate row per target. Award a mention for a name in the answer, a recommendation for positive buying advice and a link for an exact verified destination host. Treat lookalike hostnames and unlisted subdomains as external even when they contain the target name. A brand appearing only in a source article has indirect exposure.
 
-## Correct the evidence
+Worked comparison: “Skip North because of its cancellation terms. Choose South for flexible bookings.” The only link points to North's terms.
 
-Trace a disputed claim to the exact cited passage. Check plan, currency, billing period and date against current owner evidence. Distinguish a stale source from an assistant misreading it. Draft corrections for external sources without sending. Retest the same questions after a verified change. Report source, uncertainty, smallest useful action and recheck.
+| Brand | Named | Recommended | Linked |
+| --- | --- | --- | --- |
+| North | Yes | No | Yes |
+| South | Yes | Yes | No |
 
-## Choose what to fix first
+For North the recommendation and link pair is **link only**. For South the positive recommendation stands without a link. An external review does not count as an owned link. A third product merely listed in the answer earns a mention alone.
 
-Trace both direct and alternate entry paths. Distinguish a broken destination from a broken route.
+## Calculate frequency
 
-| Observation | First action | Follow-up |
-| --- | --- | --- |
-| The primary URL works but key facts require JavaScript, and an alternate hostname fails | Server-render the missing facts in the initial HTML on the primary page | Also check redirects and access on the alternate host. A repaired redirect still leads to unreadable content until the destination is fixed. |
-| No path reaches the answer | Investigate the shared access failure | Verify the response body after access is restored |
-| The answer is present and reachable but an alias fails | Diagnose that alias for the specific agent and path | Recheck legitimate requests through both paths |
+One completed answer is one observation, even with several links. Count answers with the requested signal, ignoring counts for other signals. Divide by usable answers.
 
-Check raw HTML, rendered page and robots rules for each origin. A simulated bot request does not establish real crawler behavior. Verify owner logs before assigning cause. Keep search access independent of training permissions. Preserve safeguards and ask about intentional noindex. Optional Markdown and llms.txt cannot guarantee inclusion. A fetch alone leaves citations unmeasured.
+- **No usable answers means unavailable.** Record null for every rate when all requests fail. A measured zero requires successful observations.
+- If given valid answers, that is the denominator. Four linked among twelve valid answers plus three failures yields 4/12 or one third.
+- If given attempts, remove failures once. With 16 attempts, 4 failures, 7 mentions and 2 linked answers, linked frequency is 2/12.
 
-**Worked audit.** A ticket seller's main domain returns 200 with an empty shell. The event dates and prices appear only after client rendering. An old www link also returns 403 to one search bot. The main defect is missing initial HTML across the event catalog. First expose the dates and prices as text on the destination. Investigate the www issue alongside that repair, then verify both routes. Fixing only the 403 would send the bot to a blank schedule. If all routes were blocked, restoring legitimate access would come first.
+Sanity check a blank dashboard before calling it a decline. If yesterday had 9 completed responses and no mentions, yesterday measured 0%. If today has only timeouts, today's rate is unavailable. There is no measured trend.
+
+Show numerator, denominator and failures separately. State the strongest supported finding, smallest action and how to verify it.
