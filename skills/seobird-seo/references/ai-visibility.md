@@ -32,6 +32,10 @@ Worked comparison: “Skip North because of its cancellation terms. Choose South
 
 For North the recommendation and link pair is **link only**. For South the positive recommendation stands without a link. An external review does not count as an owned link. A third product merely listed in the answer earns a mention alone.
 
+## Verify the report against the reviewed answers
+
+Run the calculator with `--include-ids` when you need to audit the evidence. Check each reported count against the matching IDs. Keep failed attempts separate from every signal. Use one completed-answer denominator for all three rates in the same cohort. If a draft credits the wrong brand or counts a reviewer as the assistant, correct the underlying annotation and rerun. Keep IDs local unless approved for sharing.
+
 ## Measure only the requested signal
 
 - Missing data → unknown. Zero completed answers means the rate is unavailable. Never fill an empty panel with 0%.

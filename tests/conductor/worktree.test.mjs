@@ -57,3 +57,12 @@ test("worktree CLI creates the tree and starts a session in it", async () => {
   assert.equal(json.session.handle, "abcdef12");
   assert.equal(fs.realpathSync(fs.readFileSync(log, "utf8").trim()), fs.realpathSync(json.worktree));
 });
+
+test("worktree refuses when git cannot establish repository status", async () => {
+  const repo = makeRepo();
+  const bin = fs.mkdtempSync(path.join(os.tmpdir(), "git-fail-"));
+  makeBin(bin, "git", 'case "$1" in rev-parse) pwd;; status) exit 128;; *) exit 1;; esac');
+  const { json } = await run(SCRIPT, ["--repo", repo, "--slug", "receipts", "--no-start"], { PATH: bin+":"+process.env.PATH });
+  assert.equal(json.reason, "status_failed");
+  assert.equal(fs.existsSync(repo+"-receipts"), false);
+});

@@ -45,3 +45,13 @@ test('rejects missing brands, Pages data, duplicate queries and invalid position
     assert.equal(result.stdout, '')
   }
 })
+
+test('distinguishes missing query coverage from a measured zero', t => {
+  const before = header + 'keep,1,10,14\ndrop,1,20,16'
+  for (const [after, rate, coverage] of [['new,1,10,1', null, 0], ['keep,2,20,12', 0, .5], ['keep,2,30,7', 1, .5]]) {
+    const result = run(t, before, header + after, 'Example')
+    assert.equal(result.status, 0, result.stderr)
+    const cohort = JSON.parse(result.stdout).prior11to30
+    assert.deepEqual([cohort.matchedTop10Rate, cohort.observedCoverage], [rate, coverage])
+  }
+})

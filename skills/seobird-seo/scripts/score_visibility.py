@@ -58,10 +58,11 @@ def signals(row, aliases):
     return any(present(name) for name in aliases), bool(aliases & picks)
 
 
-def score(lines, hosts, brands=()):
+def score(lines, hosts, brands=(), *, include_ids=False):
     aliases = {normalize(name) for name in brands}
     owned = {hostname(h) for h in hosts}
     groups = {}
+    evidence = {}
     seen = set()
     for number, line in enumerate(lines, 1):
         if not line.strip():
@@ -83,6 +84,10 @@ def score(lines, hosts, brands=()):
             if status not in ("ok", "timeout", "error", "unusable"):
                 raise ValueError("invalid status")
             counts[status] += 1
+            if include_ids:
+                ids = evidence.setdefault(key, {k: [] for k in (*FLAGS, "failed")})
+                if status != "ok":
+                    ids["failed"].append(uid)
             if status != "ok":
                 if EVIDENCE.intersection(row):
                     raise ValueError("failed attempt has answer fields")
@@ -91,9 +96,10 @@ def score(lines, hosts, brands=()):
             if not isinstance(row.get("links"), list):
                 raise ValueError("links must be an array")
             cited = {link_host(url) for url in row["links"]}
-            counts["named"] += named
-            counts["recommended"] += recommended
-            counts["linked"] += bool(cited & owned)
+            for flag, present in zip(FLAGS, (named, recommended, bool(cited & owned))):
+                counts[flag] += present
+                if include_ids and present:
+                    ids[flag].append(uid)
         except ValueError as exc:
             raise ValueError(f"line {number}: {exc}") from exc
     if not groups:
@@ -103,7 +109,8 @@ def score(lines, hosts, brands=()):
         n = counts["ok"]
         failures = {k: counts[k] for k in ("timeout", "error", "unusable")}
         flags = {k: {"count": counts[k], "rate": counts[k] / n if n else None} for k in FLAGS}
-        result.append({**dict(zip(GROUP, key)), "attempts": n + sum(failures.values()),
+        result.append({**({"answer_ids": evidence[key]} if include_ids else {}),
+                       **dict(zip(GROUP, key)), "attempts": n + sum(failures.values()),
                        "successful": n, "failures": failures, **flags})
     return result
 
@@ -114,9 +121,11 @@ if __name__ == "__main__":
     parser.add_argument("--host", action="append", required=True)
     parser.add_argument("--brand", action="append", default=[],
                         help="derive signals from answer and picks, repeat for aliases of one brand")
+    parser.add_argument("--include-ids", action="store_true",
+                        help="include matching and failed answer IDs for local reconciliation")
     args = parser.parse_args()
     try:
         with args.panel.open(encoding="utf-8-sig") as lines:
-            print(json.dumps(score(lines, args.host, args.brand), indent=2))
+            print(json.dumps(score(lines, args.host, args.brand, include_ids=args.include_ids), indent=2))
     except (OSError, ValueError) as error:
         parser.error(str(error))

@@ -52,6 +52,8 @@ function report(before, after, terms) {
     prior11to30: {
       total: cohort.length, matched: cohort.length - missing.length, missing: missing.length,
       movedToTop10: moved.length,
+      matchedTop10Rate: cohort.length === missing.length ? null : moved.length / (cohort.length - missing.length),
+      observedCoverage: cohort.length ? (cohort.length - missing.length) / cohort.length : null,
       examples: show(moved).map(r => ({ ...r, currentPosition: after.get(r.query).position })),
     },
     refreshCandidates: show(current.filter(range)),

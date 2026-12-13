@@ -146,3 +146,16 @@ def test_text_panel_example(tmp_path):
                      "--host", name.lower() + ".example")
         group, = json.loads(result.stdout)
         assert [group[k]["count"] for k in ("named", "recommended", "linked")] == expected
+
+
+def test_reconcile_truncated_losses(tmp_path):
+    before, after = tmp_path/"before.csv", tmp_path/"after.csv"
+    header = "Page,Clicks,Impressions\n"
+    before.write_text(header+"/pricing,1000,10000\n/docs,500,8000\n/blog,200,5000\n/old,90,900\n")
+    after.write_text(header+"/pricing,550,10000\n/docs,350,8000\n/blog,500,5000\n/new,140,1400\n")
+    result = json.loads(run(tmp_path, "compare_pages.py", before, after, "--limit", "1").stdout)
+    assert result["visible_click_delta"] == -250
+    assert result["matched_click_delta"] == -300
+    assert result["before_only_clicks"] == 90 and result["after_only_clicks"] == 140
+    assert result["matched_gross_loss"] == 600 and result["matched_gross_gain"] == 300
+    assert len(result["losses"]) == 1 and result["losses"][0]["share_of_matched_loss"] == .75

@@ -8,6 +8,8 @@ description: "Generate original images for websites and apps (hero images, backg
 Generate production-ready imagery while you build, then show it to the user.
 Images are saved straight into the project as exact-size `.webp`/`.png`/`.jpg`.
 
+For a brief-only request, give the usable prompt, target dimensions, safe crop and visual acceptance checks without generating or claiming a file exists. For a rendered asset, verify the saved file at the requested size. Check important subjects and any reserved text area after cropping at the intended mobile and desktop proportions.
+
 ## Backends: who actually makes the pixels
 
 | Backend | What it is | Cost | Needs |

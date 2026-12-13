@@ -2,6 +2,10 @@
 
 Start by naming the metric that actually fell. Search Console (GSC) clicks count visits from search results under its reporting rules. Analytics sessions depend on collection, attribution and session rules. A drop in one is a reason to inspect the other. Their absolute totals need not match.
 
+## Reconcile the report
+
+When Pages exports are supplied, run the local comparison before drafting conclusions. Reconcile visible click change as matched gross gains minus matched gross losses plus after-only clicks minus before-only clicks. The last two terms describe coverage in the exports. Never assign a per-page loss or gain to a URL visible on only one side. Use the full matched gross loss as the denominator even when the displayed list is truncated. If matched_pages is zero, say the cohorts cannot be compared. Only discuss stable impressions on rows that actually provide both values. Name the highest-priority check and the result that would change your advice.
+
 ## Build comparable windows
 
 1. Record the property, source, last complete date, time zone, search type, filters and aggregation. Use equal completed windows with the same mix of weekdays. Consult a longer daily or weekly series for holidays, seasonality and earlier step changes. Use year-over-year context when available. Exclude partial days from both sides.
