@@ -20,7 +20,7 @@ Help the person decide what to do for a specific site, page and reader. An inves
 | Draft, refresh or humanize an article, landing page, comparison, title or CTA | [Search and conversion writing](references/editorial.md) |
 | Review a previous change or pick this week's work | [Follow-up and measurement](references/measurement.md) |
 
-Read the relevant guide. Use the shared house reference, `references/writing.md`, when preparing copy for a SEObird proposal. Its field limits apply to proposal fields. A standalone article or brief can use the form its reader needs.
+Read the relevant guide. Use the shared house reference, `references/writing.md`, when preparing copy for a SEObird proposal. Its field limits apply to proposal fields. For a whole page or a section of one, `references/content.md` is the bar SEObird's written check holds it to: facts only from the site, answer first, and the exact limits. A standalone article or brief can use the form its reader needs.
 
 ## Establish the evidence
 
@@ -34,4 +34,4 @@ Read the relevant guide. Use the shared house reference, `references/writing.md`
 
 Lead with the answer. For an investigation, show the evidence that most changes the conclusion, a plausible competing explanation, the smallest next action and how to check it. For copy, deliver the requested text first and put unresolved factual questions outside the draft. For a broad audit, order issues by their effect on the reader's task and the strength of the evidence. Avoid an invented score.
 
-A standalone recommendation ends here. If the owner explicitly requests a formal SEObird proposal and the analyst role is available, pass the site, URL, evidence IDs, proposed change and measurement to the existing analyst workflow. Leave approvals and execution to their designated roles. A template pilot, new comparison page or publisher outreach can remain an editorial recommendation even when the current workflow has no matching task type.
+A standalone recommendation ends here. If the owner explicitly requests a formal SEObird proposal and the analyst role is available, pass the site, URL, evidence IDs, proposed change and measurement to the existing analyst workflow. Leave approvals and execution to their designated roles. A new page or a rewrite of one can become a `new_page` or `content_edit` request, but only the owner asks for those; the analyst does not propose a new page. A template pilot or publisher outreach can remain an editorial recommendation when the workflow has no matching task type.

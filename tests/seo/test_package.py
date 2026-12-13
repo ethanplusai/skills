@@ -1,0 +1,83 @@
+"""Exercise the shipped SEO package outside the source tree, with no provider credentials."""
+
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+import pytest
+
+SKILL = Path(__file__).resolve().parents[2] / "skills/seobird-seo"
+RESEARCH = SKILL / "scripts/research"
+
+
+def run(tmp_path, script, *args, success=True):
+    result = subprocess.run(
+        [sys.executable, str(SKILL / "scripts" / script), *args],
+        cwd=tmp_path, capture_output=True, text=True, timeout=20,
+        env={"HOME": str(tmp_path), "PATH": os.environ["PATH"], "PYTHONDONTWRITEBYTECODE": "1"},
+    )
+    assert (result.returncode == 0) == success, result.stderr
+    return result
+
+
+def test_install_and_no_provider(tmp_path):
+    assert os.access(RESEARCH / "seo", os.X_OK)
+    assert (RESEARCH / "doctor.py").is_file()
+    status = json.loads(run(tmp_path, "research/seo", "status").stdout)
+    providers = status["data"][0]["providers"]
+    assert any(p["name"] == "dataforseo" and not p["configured"] for p in providers)
+    missing = run(tmp_path, "research/seo", "keywords", "example query", success=False)
+    assert json.loads(missing.stdout)["error"] == "no_data"
+    assert not missing.stderr
+
+
+def test_query_filters_match_guide(tmp_path):
+    guide = (SKILL / "references/opportunities.md").read_text()
+    comparison, long_query = [re.compile(p) for p in re.findall(r"`(.*?)`", guide)
+                              if p.startswith(("(?i)", "^"))]
+    cases = [
+        ("alpha VS. beta", ["comparison"]),
+        ("what can I use instead of this tool", ["long", "comparison"]),
+        ("one two three four five six seven", []),
+        ("one two three four five six seven eight", ["long"]),
+        ("revs", []),
+        ("switching from Atlas", ["comparison"]),
+    ]
+    csv = tmp_path / "Queries.csv"
+    csv.write_text("Top queries,Clicks,Impressions,Position\n" +
+                   "".join(f"{q},0,100,3\n" for q, _ in cases), encoding="utf-8-sig")
+    report = json.loads(run(tmp_path, "find_queries.py", csv).stdout)
+    tags = {r["query"]: r["tags"] for r in report["rows"]}
+    for query, expected in cases:
+        assert bool(comparison.search(query)) == ("comparison" in expected)
+        assert bool(long_query.search(query)) == ("long" in expected)
+        assert tags.get(query, []) == expected
+
+
+def test_page_evidence_and_loss(tmp_path):
+    before, after = tmp_path / "before.csv", tmp_path / "after.csv"
+    header = "Top pages,Clicks,Impressions,Position\n"
+    before.write_text(header + "/guide,10,100,8\n/missing,80,500,1\n/zero,0,0,\n")
+    after.write_text(header + "/guide,3,60,NaN\n/zero,1,10,3\n")
+    result = json.loads(run(tmp_path, "compare_pages.py", before, after).stdout)
+    assert result["before_only_sample"] == ["/missing"]
+    assert result["matched_click_delta"] == -6
+    loss, = result["losses"]
+    assert loss["position_after"] is None
+    assert (loss["exposure_term"], loss["response_term"]) == (-4, -3)
+    assert result["gains"][0]["ctr_before"] is None
+    assert run(tmp_path, "find_queries.py", before, success=False).returncode == 2
+
+
+@pytest.mark.parametrize("script", ["compare_pages.py", "find_queries.py"])
+def test_reject_duplicate_rows(tmp_path, script):
+    csv = tmp_path / "duplicate.csv"
+    pages = script == "compare_pages.py"
+    key = "Page" if pages else "Query"
+    csv.write_text(f"{key},Clicks,Impressions,Position\n" + "same,5,100,9\n" * 2)
+    args = [csv, csv] if pages else [csv]
+    result = run(tmp_path, script, *args, success=False)
+    assert "duplicate" in result.stderr and not result.stdout

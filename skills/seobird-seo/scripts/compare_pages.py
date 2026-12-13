@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import math
 from pathlib import Path
 
 
@@ -31,6 +32,8 @@ def read_pages(path):
                 raw = (row["Position"] or "").strip()
                 try:
                     position = float(raw) if raw else None
+                    if position is not None and (not math.isfinite(position) or position < 1):
+                        position = None
                 except ValueError:
                     position = None  # a localized decimal; read it from the export by hand
             rows[url] = (*counts, position)

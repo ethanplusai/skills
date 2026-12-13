@@ -1,13 +1,24 @@
 #!/usr/bin/env bash
-# Copies SEObird's seobird-seo skill into skills/seobird-seo.
-# SEObird's repo is private, so the public catalog ships this copy. Edit the skill in SEObird,
-# then run: scripts/sync-seobird.sh /path/to/seobird
+# Export the committed skill only. Stage the replacement before touching the public copy.
 set -euo pipefail
-src="${1:?usage: scripts/sync-seobird.sh /path/to/seobird}/skills/seobird-seo"
-dest="$(cd "$(dirname "$0")/.." && pwd)/skills/seobird-seo"
-[ -f "$src/SKILL.md" ] || { echo "no skill at $src" >&2; exit 1; }
-rm -rf "$dest"
-mkdir -p "$dest"
-# Only files SEObird tracks, so caches and local files never come across.
-git -C "$src" ls-files -z . | (cd "$src" && xargs -0 cp --parents -t "$dest")
-echo "Synced $(git -C "$src" rev-parse --short HEAD) into skills/seobird-seo"
+source_repo="${1:?usage: scripts/sync-seobird.sh /path/to/seobird}"
+root="$(cd "$(dirname "$0")/.." && pwd)"
+skill=skills/seobird-seo
+commit=$(git -C "$source_repo" rev-parse HEAD)
+if [ -n "$(git -C "$source_repo" status --porcelain -- "$skill")" ] ||
+   [ -n "$(git -C "$root" status --porcelain -- "$skill")" ]; then
+  echo "Commit skill edits before syncing." >&2
+  exit 1
+fi
+stage=$(mktemp -d "$root/skills/.sync.XXXXXXXX")
+trap 'rm -rf "$stage"' EXIT
+git -C "$source_repo" archive "$commit:$skill" | tar -xf - -C "$stage"
+for file in SKILL.md scripts/compare_pages.py scripts/find_queries.py scripts/research/doctor.py; do
+  test -s "$stage/$file" || { echo "Missing $file" >&2; exit 1; }
+done
+test -x "$stage/scripts/research/seo" || { echo "Missing executable research CLI" >&2; exit 1; }
+# Keep a recoverable copy until the rename succeeds.
+mv "$root/$skill" "$stage.old"
+mv "$stage" "$root/$skill" || { mv "$stage.old" "$root/$skill"; exit 1; }
+rm -rf "$stage.old"
+echo "Synced $commit into $skill"
