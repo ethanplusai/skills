@@ -1,25 +1,46 @@
-# AI visibility and agent access
+# AI visibility
 
-First determine the question. “Do assistants recommend us?”, “Can a search service index this page?”, “Can an agent finish signup?” and “Did referred visitors buy?” require different evidence.
+For a full investigation read [the evidence guide](visibility-review.md). Use the [offline calculator](panel-input.md) on reviewed answer data. Keep each engine, language, search mode, market, period and prompt cohort separate.
 
-## Measure what appears
+## Match conclusions to observations
 
-Build a small panel from genuine buyer questions: category discovery, narrow use cases, comparisons, objections and branded factual checks. Include brand-free questions when measuring discovery. Store prompt text, engine, search mode, date, language, location if known, run count, response or excerpt, brands named, recommendation context, cited URLs, and factual discrepancies. Allow independent flags for named, recommended and linked. A competitor comparison can name the brand and recommend against it. A failed run stays missing data. Repeat under the same conditions and label variability.
+1. A crawler name on a manual request identifies a simulation. Only that test result is established. Confirm actual traffic with verified logs.
+2. A readable page without answer samples leaves citations unknown. Never infer a zero or a future citation from crawlability.
+3. An answer citing the site proves a citation. Visits and conversions remain unknown without their own evidence. Copy an inclusive total unchanged. An AI breakdown explains part of the total. Adding it counts visits twice and subtracting it gives only the non-AI remainder.
+4. Trace a disputed claim to its exact source. Check date, currency, plan and billing period against current facts. Prepare corrections for outdated third-party claims without sending. Do not change an accurate page to match a mistaken answer.
 
-For a panel of ten successful responses, four brand mentions and two links to the domain mean 4/10 mentions and 2/10 linked responses **in that sample**. A third-party comparison naming the brand is a separate attribution. Do not treat ten prompts as the site's share of all AI search. Frequencies from different providers or changed prompt sets need separate denominators.
+## Audit the path to the facts
 
-Check first-party reporting before buying more samples. Use Google's generative AI report when available. Label query groups, impression share and clicks using the report's actual definitions. An AI impression already included in the overall Search report must not be added again. A grouped query is not a verbatim user prompt. In Bing AI Performance, inspect citation counts, grounding query to page mapping and commercial/comparison intent where exposed. Record the exact report and scope. If a connector lacks a field present in the UI, request an export or report it unavailable. Acquisition analytics can measure attributable referral sessions and conversions; missing referrers prevent a complete census. [Google report details](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights) · [Bing AI visibility reports](https://blogs.bing.com/search/2026/6/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare/)
+If every route fails, fix the shared access barrier first. Preserve privacy, security and training choices. Check OAI-SearchBot for ChatGPT search, Claude-SearchBot for Claude search and PerplexityBot for Perplexity search.
 
-## Trace one answer
+If the canonical page loads, compare its raw and rendered text before prioritizing an alternate host. When key facts require scripts, first expose them in the initial HTML and check the alternate host too. For example, repairing an old shop redirect alone still takes a reader to an empty product listing. If the product already works without scripts, focus on the broken route. Retest both.
 
-Inspect each cited page and the passage that actually supports the response. Record whether it is owned, a directory, a comparison, a review, documentation or a discussion. When the reported price is wrong, trace the cited price to its plan, currency, billing term and date. Verify current facts against the owner. Correct the page where the discrepancy begins. If the source is external, draft a specific correction with evidence for the owner. Avoid treating an uncited source as the cause. Useful independent reviews, reproducible benchmarks and firsthand demos can fill genuine evidence gaps. Leave outreach, posting and account creation to an authorized task.
+## Identify the beneficiary of each signal
 
-## Inspect access on the public URLs in scope
+For answer transcripts, use [text mode](panel-input.md#text-mode). Separate visible prose from destination URLs and source titles. For each reply, list the literal names the assistant advises the buyer to choose in `picks`. Include conditional selections for the audience specified. Exclude rejected options, neutral listings and opinions attributed only to someone else. Review ambiguous advice in context. Run the calculator once per brand with the same picks and links.
 
-1. Sample a homepage, the page that should answer the question, a conversion or docs page, and a known-missing path. Record redirect chain, final status, content type, canonical and robots directives. Inspect the body: a 200 challenge or empty app shell does not demonstrate access to the answer.
-2. Compare raw HTML, the rendered page and, for a browser interaction, the accessibility tree. Check whether the same price, limitation, main text, descriptive links and named form controls are available. Identify the first failed step and the smallest fix. Most AI crawlers fetch raw HTML and do not run JavaScript, so when the price, product or main text appears only after rendering, rank that above a block on one host while another host serves the same pages. Stop before submitting a form or purchasing anything. Verify markup describes visible content.
-3. Read the robots rules for the exact origin, path and agent. Distinguish indexing (OAI-SearchBot, Claude-SearchBot, PerplexityBot), training (GPTBot, ClaudeBot), user-initiated fetching (ChatGPT-User, Claude-User, Perplexity-User), and interactive browsers. Names change, so confirm them in the vendor docs and say when you could not. Vendor policies differ. Record the matched rule and documented behavior separately. Preserve the owner's training preference. A request carrying a bot user-agent is a smoke test; verified logs or vendor identity checks are needed to establish actual bot access. Report CDN challenges as observations and request owner-side logs if the cause is unknown. Never remove broad security controls to improve a score. Repeat these checks on every host a link might use (the apex, www, http and any old domain): a CDN or firewall can block bots or serve a different robots.txt on one host while the other is open, and the impact depends on whether anything links to that host.
-4. If an agent client benefits from Markdown, compare HTML with a request advertising `Accept: text/markdown`. Check returned type, `Vary: Accept`, content signals and whether terms, tables and links survived conversion. HTML alone can answer the question. Treat Markdown, llms.txt, a searchable API or MCP discovery as optional usability work for a named consumer. No special AI schema or alternate file establishes inclusion. Check current provider docs before advising any dashboard or policy change. If you cannot reach them, give the change, say the docs were not checked, and name the owner-side check that confirms it.
-5. If the product is developer-facing, trace one documented installation path using a disposable environment and no real credentials when authorized. Identify the first incorrect package name, missing prerequisite or unclear auth step. Separate this product usability issue from search eligibility.
+First isolate the requested brand. Underline its name in the answer, identify who the buyer is advised to choose, then read each destination hostname. These are three independent tests. A losing option still gets a mention. A positive suggestion supported solely by press coverage gets a recommendation and zero owned links.
 
-Report URL, intended reader or agent, observed evidence, consequence, smallest fix and owner-only check. Put a blocked money page ahead of an optional representation. A noindexed or unlisted page may be private on purpose: present it as a question for the owner, not a defect. When only access was checked, say so: whether assistants actually cite the site needs the sample panel or a first-party report above, and is the one input to name. [Google AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) · [OpenAI bot roles](https://developers.openai.com/api/docs/bots) · [Anthropic bot policy](https://privacy.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) · [Perplexity crawler guidance](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) · [Cloudflare Markdown negotiation](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/)
+Use a separate row per target. Award a mention for a name in the answer, a recommendation for positive buying advice and a link for an exact verified destination host. Treat lookalike hostnames and unlisted subdomains as external even when they contain the target name. A brand appearing only in a source article has indirect exposure.
+
+Worked comparison: “Skip North because of its cancellation terms. Choose South for flexible bookings.” The only link points to North's terms.
+
+| Brand | Named | Recommended | Linked |
+| --- | --- | --- | --- |
+| North | Yes | No | Yes |
+| South | Yes | Yes | No |
+
+For North the recommendation and link pair is **link only**. For South the positive recommendation stands without a link. An external review does not count as an owned link. A third product merely listed in the answer earns a mention alone.
+
+## Verify the report against the reviewed answers
+
+Run the calculator with `--include-ids` when you need to audit the evidence. Check each reported count against the matching IDs. Keep failed attempts separate from every signal. Use one completed-answer denominator for all three rates in the same cohort. If a draft credits the wrong brand or counts a reviewer as the assistant, correct the underlying annotation and rerun. Keep IDs local unless approved for sharing.
+
+## Measure only the requested signal
+
+- Missing data → unknown. Zero completed answers means the rate is unavailable. Never fill an empty panel with 0%.
+- Measured zero → a successful sample with no matches.
+- Completed answers → use the count directly. For example, three linked answers among fifteen valid replies plus two timeouts gives 3/15 = 20%.
+- Total attempts → subtract failures once. With 48 attempts, 8 failures, 22 mentions and 6 recommended answers, recommendation frequency is 6/(48−8) = 6/40 = 15%. Ignore the 22 mentions when calculating this rate.
+
+Count each matching answer once even if it contains several links. For actual reports run the [calculator](panel-input.md) on the reviewed records. Report matching answers, completed answers, failures and rate together. State the strongest supported finding, smallest action and how to verify it.

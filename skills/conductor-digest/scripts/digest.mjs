@@ -11,6 +11,7 @@ const brief = (turn) => (turn ? String(turn.text).replace(/\s+/g, " ").slice(0, 
 export function buildDigest(sessions, lastTurns) {
   const out = { waiting: [], working: [], idle: [] };
   for (const s of sessions) {
+    if (s.self) continue;
     const last = lastTurns.get(s.id) ?? null;
     const row = { id: s.id, agent: s.agent, project: s.cwd ? path.basename(s.cwd) : null, cwd: s.cwd, status: s.status, since: s.since, last: brief(last) };
     if (s.agent === "claude") {
@@ -28,18 +29,26 @@ export function buildDigest(sessions, lastTurns) {
 
 export function renderMarkdown(d) {
   const section = (title, rows) => `## ${title}\n\n${rows.length ? rows.map((r) => `- **${r.project ?? "?"}** ${r.id} (${r.status}${r.heuristic ? ", heuristic" : ""}): ${r.last ?? "(no turns yet)"}`).join("\n") : "_none_"}\n`;
-  return [section("Waiting on you", d.waiting), section("Working", d.working), section("Idle", d.idle)].join("\n");
+  const parts = [section("Waiting on you", d.waiting), section("Working", d.working), section("Idle", d.idle)];
+  if (d.warnings?.length) parts.push("## Coverage warnings\n\n" + d.warnings.map(w => "- " + w).join("\n") + "\n");
+  return parts.join("\n");
 }
 
 export async function digest({ md = false } = {}) {
   const { sessions, warnings } = await listSessions({ agent: "all" });
   const lastTurns = new Map();
   for (const s of sessions) {
+    if (s.self) continue;
     const r = await readSession(s.id, { tail: 1 });
-    lastTurns.set(s.id, r.ok && r.turns.length ? r.turns[r.turns.length - 1] : null);
+    if (!r.ok) {
+      warnings.push(s.id + " transcript unavailable (" + r.error + ")");
+      lastTurns.set(s.id, { role: "unknown", text: "(transcript unavailable)" });
+    } else {
+      lastTurns.set(s.id, r.turns.at(-1) ?? null);
+    }
   }
   const d = buildDigest(sessions, lastTurns);
-  return md ? { ok: true, markdown: renderMarkdown(d), warnings } : { ok: true, ...d, warnings };
+  return md ? { ok: true, markdown: renderMarkdown({ ...d, warnings }), warnings } : { ok: true, ...d, warnings };
 }
 
 if (isMain(import.meta.url)) {

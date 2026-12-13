@@ -42,7 +42,7 @@ The plugins are `design-taste`, `on-brand`, `website-launch`, `seo`, `generate-i
 | --- | --- |
 | `pre-launch` | A launch gate for a website's repo: the checks that must pass before it goes live. |
 | `launch-audit` | A read-only audit of a staging or live site: links, SEO, accessibility, forms, performance, redirects and more. |
-| `post-launch` | Cutover checks on launch day, then a 30-day watch. |
+| `post-launch` | Cutover checks, a 30-day technical watch and an eight-week plan for first traffic. Choose communities, plan demos and measure branded searches and early rankings with Search Console exports. |
 
 These three share one engine, so install them together. See [the website-launch guide](docs/website-launch/README.md).
 
@@ -77,6 +77,12 @@ See [the conductor guide](docs/conductor/README.md).
 
 More are on the way: writing, and thinking and planning.
 
+## Try the SEO skill
+
+Give the agent a Search Console Queries export and ask, “Which comparisons and long questions deserve a closer look? Show me one change I could verify this week.” The skill can shortlist queries locally with Python. To identify the right page, filter to the exact query in Search Console and export Pages. Two independent exports cannot tell you which URL served a query.
+
+For a traffic drop, supply Pages exports for two matched periods. For a programmatic site, supply a sample of the dataset including sparse and duplicate rows. Keyword research uses `uv` and Python 3.10 or later. Run `skills/seobird-seo/scripts/research/seo status` to see provider availability without buying data.
+
 ## Tools they use
 
 Three of these skills are the agent half of tools I build:
@@ -97,6 +103,12 @@ docs/                               longer guides for the bigger plugins
 ## Where these came from
 
 Some of these started as their own repos, which now point here: [website-launch-skills](https://github.com/ethanplusai/website-launch-skills), [generate-image-skill](https://github.com/ethanplusai/generate-image-skill) and [conductor](https://github.com/ethanplusai/conductor). Their full commit history came with them. `memory` replaces my older [claude-ideas](https://github.com/ethanplusai/claude-ideas) command.
+
+For AI visibility, ask the skill to score a reviewed panel of assistant answers. The [offline calculator](skills/seobird-seo/references/panel-input.md) reports mentions, recommendations and links to your own sites separately, with failed attempts excluded from rates. The [access review](skills/seobird-seo/references/ai-visibility.md) checks whether crawlers can reach the facts behind an answer.
+
+## Validate a checkout
+
+Run `npm test` for the catalog, conductor and website launch suites, `npm run test:skills` for YAML, nested links, brand guidance and offline SEO scenarios, and `uvx --with "pillow<13" pytest tests/generate-image` for image tooling. These checks use fixtures. They do not measure how often a model selects a skill or whether a page will rank.
 
 ## Contributing
 

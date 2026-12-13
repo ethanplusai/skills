@@ -5,6 +5,8 @@ description: "Audit a live or staging website and report what would go wrong at 
 
 # launch-audit
 
+Include known preview and sandbox hostnames with `--dev-host`. Check the final destination of critical internal redirects as well as the original href. A successful HTTP response on a sandbox cannot establish live checkout. Record the source page, target and observed destination. Do not submit a transaction. Distinguish zero recorded sales from a verified absence of orders.
+
 Crawl a staging or live site, gather evidence, and hand a person a report they can act on.
 
 ## The golden rule

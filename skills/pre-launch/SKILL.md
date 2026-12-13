@@ -8,6 +8,8 @@ description: Gate a website launch from its repository — repo hygiene, placeho
 The gate. It inspects the repository and the build, and it blocks the launch if anything
 mechanical is wrong. Then it hands you up to nine things no script can check.
 
+For a cutover decision, distinguish intentional staging restrictions from the exact production artifact. Record the build identifier, public routes, HTTP robots headers and rendered directives. Treat a test payment as sandbox evidence only. Identify who has rollback access and the safe reversal before recommending a switch.
+
 ## The two rules
 
 **Never declare the site ready while any check fails.** There is no flag that turns a failure into

@@ -1,12 +1,18 @@
 ---
 name: post-launch
-description: The moment DNS moves and for the thirty days after — verifies the cutover (DNS propagation, certificate, http and www redirects, the noindex, robots and sitemap on the live host, every redirect the audit mapped, forms, analytics, the staging copy, the old host, security headers), diffs production against the pre-launch baseline, and schedules the watch. Use when asked did the launch work, is the site live, what should I check after launch, the domain just switched, or when a site went live in the last month and something looks wrong. It is read-only and exits 0 whatever it finds.
+description: Plan first traffic for a new domain, choose launch channels and measure branded versus non-brand demand over eight weeks. At DNS cutover and for thirty days afterward, verify the cutover (DNS propagation, certificate, http and www redirects, the noindex, robots and sitemap on the live host, every redirect the audit mapped, forms, analytics, the staging copy, the old host, security headers), diffs production against the pre-launch baseline, and schedules the watch. Use when asked did the launch work, is the site live, what should I check after launch, the domain just switched, or when a site went live in the last month and something looks wrong. It is read-only and exits 0 whatever it finds.
 ---
 
 # post-launch
 
 The watch. It runs the moment DNS has moved, and then once a day for thirty days. It reports; it
 never gates, never fixes, and never announces anything.
+
+## When the goal is first traffic
+
+For a new website traffic plan, community distribution or early search rankings, follow [First traffic](references/first-traffic.md). Start with the audience and a measurable conversion. For planning alone, skip the cutover inputs and report format. Keep the plan private and flag any unresolved launch blockers. The optional CSV comparison is local and does not extend the automated watch.
+
+When a community forbids promotion, write a complete helpful answer without a product mention or link. Ask only for redacted examples. Count relevant replies separately from product activations. Without a tracked path, do not attribute signups to an unlinked post. Set a concrete review date and a decision that would change the next action.
 
 ## The one rule
 
