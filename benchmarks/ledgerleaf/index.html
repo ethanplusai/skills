@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ledgerleaf · Invoice preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#122e36;background:#f8f6f0;font:16px/1.55 system-ui,sans-serif}button,a{font:inherit;color:inherit}button{cursor:pointer}header,main,footer,.inner{margin:auto;max-width:1240px;padding:0 clamp(24px,6vw,84px)}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{height:72px}.logo{font:bold 22px system-ui;letter-spacing:-1px;display:flex;align-items:center;gap:9px}.leaf{display:inline-block;background:#bde269;width:23px;height:24px;border:2px solid;border-radius:1px 14px 1px 14px;transform:rotate(-9deg)}
+small,.tag{font:600 11px/1.4 ui-monospace,monospace;letter-spacing:1.2px;text-transform:uppercase}.tag{padding:6px 10px;border-radius:4px;background:#e9e8df}
+.hero{position:relative;isolation:isolate;background:#100e0d;color:#fff;overflow:hidden}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 58%;z-index:-2}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100d0be6,rgba(17,13,11,.64) 42%,transparent 69%);z-index:-1}
+.inner{padding-block:clamp(50px,6vw,90px)}h1,h2{font:normal clamp(44px,5.7vw,80px)/1 Georgia,serif;letter-spacing:-.045em;margin:18px 0 22px}h1{max-width:11em}h1 em{color:#d9ef98}h2{font-size:clamp(32px,4.2vw,51px)}.hero p{max-width:395px;font-size:clamp(16px,1.35vw,19px);color:#f6f1e7}.hero small{color:#dddfce}.cta,a.action,button.action{display:inline-flex;gap:18px;align-items:center;border-radius:8px;background:#bde269;color:#122e36;text-decoration:none;font-weight:650;padding:14px 21px;border:0}.cta{margin-top:12px}.cta:hover,.action:hover{filter:brightness(1.06)}.price{padding-left:14px;font-size:14px}.muted{color:#50646a}main{padding-block:44px 52px}.box{background:white;border:1px solid #d6dcd4;border-radius:16px;overflow:hidden;margin:24px 0}.box .row{padding:19px 22px}.ledger{font-variant-numeric:tabular-nums;padding-inline:22px}.line{display:grid;grid-template-columns:1fr 2fr 1fr 1fr;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #e6e8e3;font-size:15px}.line span:last-child{text-align:right}.flagged{background:#f1f8d9;box-shadow:0 0 0 1px #e7efc6;margin-inline:-22px;padding-inline:22px}.flagged.excluded span:not(.flag){text-decoration:line-through;color:#637064}.flag{font-size:13px;color:#33521a;font-weight:650}.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 22px;padding:20px 0;border-top:1px solid #ddd}.bar button{padding:9px 14px;background:white;border:1px solid #c6d1cc;border-radius:7px;font-size:14px;font-weight:600}.bar button[aria-pressed=true]{background:#122e36;color:#fff}.summary{background:#112f36;color:white}.summary strong{font:normal 34px Georgia,serif;color:#d9ef98}.summary .small{font-size:14px}.sub{max-width:640px}footer{border-top:1px solid #d6dcd4;padding-block:22px;color:#536164;font-size:13px}a:focus-visible,button:focus-visible{outline:3px solid #df8329;outline-offset:3px}
+@media(max-width:760px){.hero img{position:relative;display:block;height:auto;object-fit:contain;order:2;margin-top:-40px;mask-image:linear-gradient(transparent,#000 28%)}.hero{display:flex;flex-direction:column}.hero:before{display:none}.inner{width:100%;padding-block:36px 8px}.hero h1{font-size:clamp(39px,9.6vw,62px);margin:14px 0}.hero p{max-width:490px}.price{display:block;padding:12px 0 0}.line{grid-template-columns:1fr auto;gap:4px}.line span:nth-child(2){grid-row:2;grid-column:1}.line span:last-child{grid-row:1;grid-column:2}.line span:nth-child(3){text-align:right}.head{display:none}.line span:first-child{font-weight:650}.ledger{padding-inline:14px}.flagged{margin-inline:-14px;padding-inline:14px}.box .row{padding:16px 14px}.bar{margin:0 14px}header{height:60px}main{padding-block:30px}.logo{font-size:19px}.tag{font-size:10px}button.action{width:100%;justify-content:center}}
+</style>
+<header><div class="logo"><i class="leaf"></i>Ledgerleaf</div><span class="tag">Product demo</span></header>
+<div class="hero"><div class="inner"><small>Invoice review</small><h1>Catch duplicates<br><em>before you pay.</em></h1>
+<p>Compare a repeated invoice with the original. Preview the total before you decide what to export.</p>
+<a class="cta" href="#preview">Preview duplicates <span aria-hidden="true">↓</span></a><span class="price">$12/month · Sample plan</span></div>
+<img src="receipts.png" alt="Stacks of paper receipts organized with colored clips"></div>
+<main id="preview"><small class="muted">Interactive sample &nbsp; / &nbsp; 01</small><h2>One invoice looks familiar.</h2>
+<p class="sub">Invoice L-204 appears twice with the same supplier and amount. Try excluding the second row, then check the total. The source stays unchanged.</p>
+<div class="box">
+<div class="row"><b>November invoices</b><small class="muted">3 source rows</small></div>
+<div class="ledger" id="rows"><div class="line head muted"><small>Invoice</small><small>Supplier</small><small>Review</small><small>Amount</small></div></div>
+<div class="bar"><button id="keep" aria-pressed="true">Keep both</button><button id="exclude" aria-pressed="false">Exclude repeat</button><span class="muted" id="status" role="status"></span></div>
+<div class="row summary"><div><div class="small" id="count"></div><strong id="total"></strong></div><button id="export" class="action">Export preview CSV ↓</button></div>
+</div>
+<p class="muted">Fictional records only. This preview runs in your browser. No account, file upload or payment is involved.</p>
+</main>
+<footer><b>Ledgerleaf</b><span>Offline prototype · No live billing</span></footer>
+<script>
+const invoices=[['L-203','Moss Paper',24000],['L-204','Fernway Supply',48000],['L-204','Fernway Supply',48000]];
+const money=cents=>(cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+const el=id=>document.getElementById(id);
+const repeat=invoices.findIndex((r,i)=>invoices.slice(0,i).some(prev=>prev.every((v,k)=>v===r[k])));
+let selected;
+for(const [i,[id,name,cents]] of invoices.entries()){
+ const row=document.createElement('div'); row.className='line';row.id='r'+i;
+ for(const text of [id,name,i===repeat?'Check repeat':'',money(cents)]){
+  const span=document.createElement('span');span.textContent=text;row.append(span);
+ }
+ row.children[2].className='flag';el('rows').append(row);
+}
+function preview(exclude){
+ selected=invoices.filter((_,i)=>!exclude||i!==repeat);
+ const row=el('r'+repeat);
+ row.className='line flagged'+(exclude?' excluded':'');
+ row.children[2].textContent=exclude?'Excluded':'Check repeat';
+ el('keep').setAttribute('aria-pressed',String(!exclude));el('exclude').setAttribute('aria-pressed',String(exclude));
+ const sum=selected.reduce((s,r)=>s+r[2],0);
+ el('total').textContent=money(sum);el('count').textContent=selected.length+' rows in preview';
+ el('status').textContent=exclude?money(invoices[repeat][2])+' excluded':'All rows included';
+}
+el('exclude').onclick=()=>preview(true);el('keep').onclick=()=>preview(false);preview(false);
+el('export').onclick=()=>{
+ const file=['Invoice,Supplier,Amount',...selected.map(([id,name,cost])=>[id,name,(cost/100).toFixed(2)].join(','))].join('\r\n')+'\r\n';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([file],{type:'text/csv'}));a.download='ledgerleaf-preview.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+</script></html>

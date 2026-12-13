@@ -1,5 +1,7 @@
 # How we test skills
 
+[Ledgerleaf product test](ledgerleaf/README.md) exercises actual copy, invoice preview, CSV download, evidence reconciliation and launch reporting.
+
 [What works across the 13 skills](acceptance/README.md) lists executable checks, observed outputs and remaining gaps.
 
 [Judge full outputs](output-review/README.md) side by side across 13 skills. Vote before seeing which draft used the guide.
