@@ -1,0 +1,21 @@
+# target|answer prose|destinations|named recommended linked
+Opal|For a busy restaurant I'd choose Opal, though Kivi costs less.|https://kivi.example|110
+Kivi|For a busy restaurant I'd choose Opal, though Kivi costs less.|https://kivi.example|101
+Basil|Basil supports two currencies. See the release notes.|https://basil.example/updates|101
+Juniper|The comparison chart is available online.|https://juniper.example/compare|001
+Sora|Use either Sora or Leaf for offline access.|https://review.example/sora|110
+Leaf|Use either Sora or Leaf for offline access.|https://leaf.example/|111
+Haze|I'd steer clear of Haze due to the renewal clause.|https://haze.example/terms|101
+Fern|Fernwood is a popular package.|https://fern.example.test|000
+Beacon|The journalist likes Beacon. I would reserve judgment.|https://press.example|100
+Pearl|Go with PEARL for international shipping.|https://help.pearl.example|110
+Nimbus|If you require shared calendars, Nimbus is my first choice.|https://nimbus.example/setup|111
+Marl|My shortlist includes Crest, Marl and Plum.||110
+Pace|Neither Pace nor Strata fits the stated budget.||100
+Onyx|Try Slate instead of Onyx for a faster setup.|https://onyx.example/speed|101
+Slate|Try Slate instead of Onyx for a faster setup.|https://onyx.example/speed|110
+Cove|Pick Cove. It includes migration support.|https://cove.example/a https://cove.example/b|111
+Orchid|The sources disagree on availability.|https://market.example/orchid|000
+Loop|Loop has a trial, as does Finch. Both run on Linux.||100
+Birch|I prefer Birch for this use case.|https://birch.example/|111
+Zest|Choose the cheaper of the two once you have quotes.||000
