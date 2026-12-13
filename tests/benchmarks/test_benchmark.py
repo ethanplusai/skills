@@ -140,3 +140,30 @@ class Benchmark(unittest.TestCase):
         self.assertEqual(len({c["question"] for c in cases}), 60)
         self.assertEqual(render(HOLDOUT), (HOLDOUT / "README.md").read_text())
         self.assertIn('holdout-20', dashboard.build(HOLDOUT, visibility=True))
+
+    def test_attribution_report(self):
+        import attribution as a
+        folder = a.DIR
+        bank = a.bank()
+        self.assertEqual(len(bank), 24)
+        rows = [json.loads(line) for line in (folder / "trials.jsonl").read_text().splitlines()]
+        data = json.loads((folder / "scores.json").read_text())
+        meta = json.loads((folder / "run.json").read_text())
+        self.assertEqual(meta["cases"], bench.digest((folder / "cases.txt").read_text()))
+        self.assertEqual(meta["revisions"], a.REVS)
+        expected = [(arm, i, rep) for arm in a.REVS for i in range(1, 25) for rep in range(1, 4)]
+        for records in (rows, data["results"]):
+            self.assertEqual([(r["arm"], r["case"], r["repeat"]) for r in records], expected)
+        for r in data["results"]:
+            self.assertEqual(r["expected"], bank[r["case"]-1][3])
+            self.assertRegex(r["actual"], r"^([01]{3}|[?]{3})$")
+        self.assertEqual(len(data["panels"]), len(expected))
+        self.assertEqual(a.report(data), (folder / "README.md").read_text())
+
+    def test_attribution_rejects_invalid_model_output(self):
+        import attribution as a
+        for raw in ["{}", "missing", '{"picks": [], "named": true}']:
+            rows = [dict(arm="revised", case=1, repeat=1, raw=raw)]
+            data = a.evaluate(rows, {"revised": lambda *_: []})
+            self.assertEqual(data["results"][0]["actual"], "???")
+            self.assertFalse(data["panels"][0]["correct"])
