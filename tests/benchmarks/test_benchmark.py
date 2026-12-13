@@ -1,0 +1,101 @@
+"""Fast, offline checks. The local model and GitHub are never contacted in CI."""
+from collections import Counter
+import copy
+import json
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "benchmarks"))
+import bench
+import score
+import route
+
+
+class Benchmark(unittest.TestCase):
+    def setUp(self):
+        self.bank = list(bench.cases(bench.HERE / "cases.txt"))
+        self.results = bench.HERE / "results"
+
+    def test_catalog_and_denominators(self):
+        names = {f.parent.name for f in (ROOT / "skills").glob("*/SKILL.md")} | {"design-taste", "anywhere"}
+        counts = Counter(c["skill"] for c in self.bank)
+        self.assertEqual(set(counts), names)
+        self.assertEqual(len(self.bank), 135)
+        self.assertEqual(counts["seobird-seo"], 40)
+        self.assertEqual(len({c["question"] for c in self.bank}), 135)
+        self.assertEqual(Counter(s for s, _, _ in route.probes()), Counter({n: 1 for n in names}))
+        self.assertLessEqual(sum(len(c["answers"][0]) == max(map(len, c["answers"])) for c in self.bank), 45)
+
+    def test_choice_key_matches_rendered_answer(self):
+        letters = Counter()
+        for case in self.bank:
+            for n in range(1, 4):
+                prompt, seed, answer = bench.trial(case, n, "")
+                self.assertEqual(prompt, bench.trial(case, n, "")[0])
+                self.assertEqual((seed, answer), bench.trial(case, n, "other condition")[1:])
+                self.assertIn(answer + ". " + case["answers"][0], prompt.splitlines())
+                self.assertNotIn(case["id"], prompt)
+                letters[answer] += 1
+        self.assertEqual(set(letters), set("ABCD"))
+
+    def test_reject_missing_duplicate_or_tampered_records(self):
+        case = self.bank[0]
+        prompt, _, correct = bench.trial(case, 1, "")
+        rows = [dict(id=case["id"], arm=a, repeat=1, prompt=bench.digest(prompt), answer="A",
+                     correct=correct, tokens=12, generated=3, ms=1) for a in bench.ARMS]
+        def validate(data):
+            return score.validate([case], data, 1, bench.HEAD)
+        validate(rows)
+        for invalid in [rows[1:], rows + rows[:1]]:
+            with self.assertRaises(ValueError):
+                validate(invalid)
+        for field, value in [("answer", "Z"), ("correct", "X"), ("prompt", "0"*64), ("ms", -1),
+                             ("tokens", 12288), ("arm", "new"), ("repeat", 2)]:
+            tampered = copy.deepcopy(rows)
+            tampered[0][field] = value
+            with self.assertRaises(ValueError):
+                validate(tampered)
+
+    def test_paired_interval(self):
+        self.assertEqual(score.interval([0.0] * 8), (0, 0))
+        self.assertEqual(score.interval([1.0] * 2), (1, 1))
+        low, high = score.interval([-1, 0, 1])
+        self.assertLess(low, 0)
+        self.assertGreater(high, 0)
+
+    def test_complete_run(self):
+        meta = json.loads((self.results / "run.json").read_text())
+        self.assertEqual(meta["candidate"], bench.HEAD)
+        self.assertEqual(meta["cases"], [c["id"] for c in self.bank])
+        self.assertEqual(meta["repeats"], 3)
+        self.assertTrue((self.results / "routing.jsonl").exists())
+        self.assertEqual(score.render(self.results), (self.results / "README.md").read_text())
+
+    def test_helper_evidence(self):
+        tools = json.loads((self.results / "tools.json").read_text())
+        self.assertEqual(len(tools), 8)
+        for test in tools.values():
+            for arm in ("published", "candidate"):
+                result = test[arm]
+                if result["status"] == "pass":
+                    self.assertIn("observed", result)
+                    self.assertEqual(result["observed"], test["expected"])
+            self.assertEqual(test["candidate"]["status"], "pass")
+
+    def test_review_fixture_arithmetic(self):
+        import csv
+        import re
+        text = (bench.HERE / "review.md").read_text()
+        before, after = [{r["Top pages"]: int(r["Clicks"]) for r in csv.DictReader(s.splitlines())}
+                         for s in re.findall(r"```csv\n(.*?)```", text, re.S)]
+        matched = sum(after[p] - before[p] for p in before.keys() & after.keys())
+        self.assertEqual((sum(before.values()), sum(after.values()), matched), (1045, 712, -349))
+
+    def test_dashboard_has_all_questions(self):
+        import dashboard
+        page = dashboard.build(self.results)
+        self.assertNotIn("/*DATA*/", page)
+        self.assertIn(self.bank[-1]["id"], page)
+        self.assertIn("Regressions", page)

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill decisions · Ethan+</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:30px 5vw 60px;max-width:1240px;background:#faf9f5;color:#1a2828;font:16px/1.5 system-ui,sans-serif}header,nav,.legend{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}header{padding-bottom:15px;border-bottom:2px solid}header b{font-size:21px;letter-spacing:-1px}small,summary span{font:13px/1.5 ui-monospace,monospace;color:#425354}h1{font:normal clamp(38px,5vw,66px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:40px 0 12px}p{max-width:760px}h2{letter-spacing:-.04em;font-size:23px;margin:28px 0 8px}nav{margin:28px 0 12px}select,input,button{font:inherit;background:white;color:inherit;border:1px solid #b7bfbd;padding:8px 13px;border-radius:6px;max-width:100%}button{cursor:pointer}button:hover{background:#f4e2d0}.legend{justify-content:flex-start;font-size:14px}.legend span:before{content:"";display:inline-block;width:11px;height:11px;background:var(--col);margin-right:6px}.bars{display:grid;gap:3px}.bars i{display:block;height:6px;background:var(--col)}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:11px 7px;border-bottom:1px solid #d5dcd8}th{font-size:13px}th:first-child,td:first-child{text-align:left;padding-left:0}td:nth-child(2){width:34%;background:linear-gradient(to right,transparent 49.8%,#dededa 50%,transparent 50.2%)}tbody tr:first-child{background:#e7efea;font-weight:650}td:last-child{font-weight:bold}.down{color:#9d3714}.up{color:#00634b}details{padding:13px 0;border-bottom:1px solid #ced5d0}summary{cursor:pointer}summary span{display:inline-block;margin-bottom:4px;margin-right:12px}details p{max-width:none;margin:11px 0;font-size:15px}footer{margin-top:38px;border-top:2px solid;padding-top:16px;font-size:14px}.scroll{overflow:auto}a{color:#005b52}label{display:flex;gap:9px;align-items:center;flex-wrap:wrap}#lead{font-size:19px}#foot{overflow-wrap:anywhere}@media(max-width:660px){body{font-size:14px;padding:20px 4vw}th,td{padding:9px 4px}td:nth-child(2),th:nth-child(2){display:none}header small{font-size:11px}#lead{font-size:16px}}
+</style>
+<header><b>Ethan+</b><small id="meta"></small></header>
+<h1>Which skills help?</h1>
+<p id="lead"></p>
+<p>Each question asks for one decision from four options. The model receives either no guide, the published guide or the candidate guide. This test measures choices. It cannot establish real-world task success.</p>
+<nav><label>Skill <select id="skill"><option value="">All skills</option></select></label>
+<div class="legend"><span style="--col:#697780">Vanilla</span><span style="--col:#c66827">Published</span><span style="--col:#00765f">Candidate</span></div></nav>
+<div class="scroll"><table><thead><tr><th>Skill</th><th>0 to 100%</th><th>Cases</th><th>Vanilla</th><th>Published</th><th>Candidate</th><th>Δ vs pub.</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p><small id="note"></small></p>
+<h2>Review the decisions</h2>
+<nav><select id="filter" aria-label="Filter cases"><option value="all">All cases</option><option value="miss">Candidate misses</option><option value="down">Regressions</option><option value="up">Improvements</option></select><input type="search" id="query" placeholder="Search cases" aria-label="Search cases"><button id="reset">Clear filters</button></nav>
+<small id="count" aria-live="polite"></small>
+<section id="list"></section>
+<footer><b>Reading the results</b><p id="foot"></p><p>Small groups are noisy. Download the scorecard for paired intervals, routing, tokens and timing. The cases are public and hand-authored. There was no independent grading of creative output.</p><a id="download" download="skill-scorecard.md">Download full scorecard (.md)</a></footer>
+<script>
+const {cases,config,report}=/*DATA*/;
+const el=id=>document.getElementById(id), arms=['vanilla','published','candidate'], colors=['#697780','#c66827','#00765f'];
+const names=[...new Set(cases.map(c=>c.skill))], n=config.repeats;
+const hits=(c,a)=>c.trials[a].filter(s=>s===c.answers[0]).length;
+const diff=c=>hits(c,'candidate')-hits(c,'published');
+const pct=x=>x.toFixed(1)+'%';
+const rates=group=>arms.map(a=>100*group.reduce((t,c)=>t+hits(c,a),0)/(n*group.length));
+const make=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
+el('download').href=URL.createObjectURL(new Blob([report],{type:'text/markdown'}));
+for(const name of names)el('skill').add(new Option(name,name));
+el('meta').textContent=config.model+'  /  '+cases.length+' cases  /  '+cases.length*n*3+' trials';
+el('foot').textContent='Published '+config.published.slice(0,7)+' · Candidate '+config.candidate.slice(0,7)+'. Each condition gets the same '+n+' shuffled presentations per case. Positive changes are percentage points in accuracy. The same result across versions may reflect identical guide text.';
+function draw(){
+ const group=cases.filter(c=>!el('skill').value||c.skill===el('skill').value);
+ const [v,p,a]=rates(group);
+ el('lead').textContent='Candidate accuracy was '+pct(a)+', compared with '+pct(p)+' for published and '+pct(v)+' without a guide.';
+ el('scores').replaceChildren();
+ for(const name of ['Overall',...(el('skill').value?[]:names)]){
+  const rows=name==='Overall'?group:group.filter(c=>c.skill===name), values=rates(rows),delta=values[2]-values[1];
+  const tr=document.createElement('tr'),bar=tr.insertCell();bar.textContent=name;
+  const b=make('div','');b.className='bars';tr.insertCell().append(b);
+  values.forEach((x,i)=>{const line=make('i','');line.style.width=x+'%';line.style.setProperty('--col',colors[i]);b.append(line)});
+  tr.insertCell().textContent=rows.length;
+  for(const x of values)tr.insertCell().textContent=pct(x);
+  const d=tr.insertCell();d.textContent=(delta>0?'+':'')+delta.toFixed(1);d.className=delta>0?'up':delta<0?'down':'';
+  el('scores').append(tr)
+ }
+ el('note').textContent=group.filter(c=>diff(c)>0).length+' improved · '+group.filter(c=>diff(c)<0).length+' declined · '+group.filter(c=>!diff(c)).length+' unchanged by case score';
+ const matches=group.filter(c=>({all:true,miss:hits(c,'candidate')<n,down:diff(c)<0,up:diff(c)>0}[el('filter').value])&&[c.id,c.topic,c.question,...c.answers].join(' ').toLowerCase().includes(el('query').value.trim().toLowerCase()));
+ el('count').textContent=matches.length+' cases · expand a question to inspect each response';
+ el('list').replaceChildren();
+ for(const c of matches.sort((a,b)=>diff(a)-diff(b)||hits(a,'candidate')-hits(b,'candidate'))){
+  const detail=make('details',''),summary=make('summary','');
+  summary.append(make('span',c.id+' · '+c.topic+' · candidate '+hits(c,'candidate')+'/'+n),document.createTextNode(c.question));
+  detail.append(summary,make('p','Expected • '+c.answers[0]));
+  for(const a of arms){const freq=new Map();for(const ans of c.trials[a])freq.set(ans,(freq.get(ans)||0)+1);detail.append(make('p',a+' · '+[...freq].map(([s,k])=>k+' × '+s).join(' / ')))}
+  el('list').append(detail)
+ }
+}
+['filter','query','skill'].forEach(id=>el(id).oninput=draw);
+el('reset').onclick=()=>{el('skill').value='';el('filter').value='all';el('query').value='';draw()};
+draw();
+</script>
+</html>

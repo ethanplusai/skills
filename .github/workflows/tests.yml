@@ -27,6 +27,7 @@ jobs:
         with:
           enable-cache: false
       - run: npm run test:skills
+      - run: python3 -m unittest discover -s tests/benchmarks
   generate-image:
     runs-on: macos-15 # Apple Silicon runner
     steps:
