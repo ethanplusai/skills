@@ -34,7 +34,7 @@ def bounds(values):
     return f"{100*low:.1f} to {100*high:.1f}"
 
 
-def validate(bank, rows, repeats, current, links=None):
+def validate(bank, rows, repeats, current, links=None, *, baseline=BASE, verify=False):
     lookup = {c["id"]: c for c in bank}
     check(len(lookup) == len(bank) > 0, "Duplicate or missing cases")
     by = defaultdict(dict)
@@ -45,12 +45,12 @@ def validate(bank, rows, repeats, current, links=None):
         check(rep not in by[key, arm], "Duplicate trial")
         c = lookup[key]
         group = (arm, c["skill"], tuple(c["ref"]))
-        if links and group not in contexts:
-            contexts[group] = guide(c, arm, current, links)
+        if (links or verify) and group not in contexts:
+            contexts[group] = guide(c, arm, current, links, baseline)
         prompt, _, correct = trial(c, rep, contexts.get(group, ""))
         check(correct == row["correct"] and row["answer"] in list(LETTERS), "Invalid grading key or response")
         check(re.fullmatch("[a-f0-9]{64}", row["prompt"]), "Invalid prompt hash")
-        if links or arm == "vanilla":
+        if links or verify or arm == "vanilla":
             check(row["prompt"] == digest(prompt), f"Prompt mismatch {key}")
         check(all(type(row[k]) is int and row[k] > 0 for k in ("tokens", "generated", "ms")), "Invalid metrics")
         check(row["tokens"] < OPTIONS["num_ctx"] - 8, "Possible truncation")

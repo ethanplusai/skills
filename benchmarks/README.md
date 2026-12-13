@@ -1,5 +1,7 @@
 # How we test skills
 
+[AI visibility follow-up](visibility/README.md) compares the revised guide with the previous PR snapshot on 20 questions. Generate its interactive report with `python3 benchmarks/dashboard.py benchmarks/visibility /tmp/visibility.html --visibility`.
+
 [Read the scorecard](results/README.md) · [Inspect the cases](cases.txt) · [Check the raw tool evidence](results/tools.json) · [Plan a field study](field-study.md)
 
 The first public run asks whether one local model chooses a better next step when given a skill. It also tests whether the description fits the request and whether the shipped search tools produce the right outputs. These are three different questions, so there is no blended score.

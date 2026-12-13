@@ -48,7 +48,7 @@ def git(repo, sha, path):
     return subprocess.check_output(["git", "-C", str(repo), "show", sha + ":" + path]).decode()
 
 
-def guide(case, arm, current=HEAD, links=None):
+def guide(case, arm, current=HEAD, links=None, baseline=BASE):
     if arm == "vanilla":
         return ""
     skill = case["skill"]
@@ -58,7 +58,7 @@ def guide(case, arm, current=HEAD, links=None):
             raise ValueError("Supply --links with pinned linked skill files")
         return (links / arm / skill / "SKILL.md").read_text()
     prefix = "skills/" + skill + "/"
-    rev = current if new else BASE
+    rev = current if new else baseline
     text = git(HERE, rev, prefix + "SKILL.md")
     for name in case["ref"]:
         if name == "first-traffic" and rev == BASE:
@@ -83,8 +83,8 @@ def api(route, body=None):
         return json.load(response)
 
 
-def run(selected, out, current, links, repeats):
-    if not re.fullmatch("[0-9a-f]{40}", current):
+def run(selected, out, current, links, repeats, baseline=BASE):
+    if not all(re.fullmatch("[0-9a-f]{40}", sha) for sha in (current, baseline)):
         raise ValueError("Pass a full Git commit ID")
     if any(c["skill"] in ("design-taste", "anywhere") for c in selected):
         from linked import linked_files
@@ -96,7 +96,7 @@ def run(selected, out, current, links, repeats):
     if model.get("remote_host") or model.get("remote_model"):
         raise ValueError("Requires an installed local model")
     meta = dict(model=MODEL, weights=model["digest"], runtime=version, options=OPTIONS,
-                published=BASE, candidate=current, design=DESIGN, anywhere=MEMORY,
+                published=baseline, candidate=current, design=DESIGN, anywhere=MEMORY,
                 repeats=repeats, cases=[c["id"] for c in selected], instruction=SETTINGS)
     out.mkdir(parents=True, exist_ok=True)
     config = out / "run.json"
@@ -119,7 +119,7 @@ def run(selected, out, current, links, repeats):
     with log.open("a", buffering=1) as f:
         for i, (key, group) in enumerate(groups.items()):
             for arm in ARMS[i % 3:] + ARMS[:i % 3]:
-                context = guide(group[0], arm, current, links)
+                context = guide(group[0], arm, current, links, baseline)
                 for case in group:
                     for rep in range(1, repeats + 1):
                         prompt, seed, correct = trial(case, rep, context)

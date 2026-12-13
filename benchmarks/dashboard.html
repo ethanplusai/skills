@@ -9,10 +9,10 @@
 <header><b>Ethan+</b><small id="meta"></small></header>
 <h1>Which skills help?</h1>
 <p id="lead"></p>
-<p>Each question asks for one decision from four options. The model receives either no guide, the published guide or the candidate guide. This test measures choices. It cannot establish real-world task success.</p>
+<p>Each question asks for one decision from four options. The model receives either no guide, the <span class="baseline">published</span> guide or the candidate guide. This test measures choices. It cannot establish real-world task success.</p>
 <nav><label>Skill <select id="skill"><option value="">All skills</option></select></label>
-<div class="legend"><span style="--col:#697780">Vanilla</span><span style="--col:#c66827">Published</span><span style="--col:#00765f">Candidate</span></div></nav>
-<div class="scroll"><table><thead><tr><th>Skill</th><th>0 to 100%</th><th>Cases</th><th>Vanilla</th><th>Published</th><th>Candidate</th><th>Δ vs pub.</th></tr></thead><tbody id="scores"></tbody></table></div>
+<div class="legend"><span style="--col:#697780">Vanilla</span><span style="--col:#c66827"><b class="baseline">Published</b></span><span style="--col:#00765f">Candidate</span></div></nav>
+<div class="scroll"><table><thead><tr><th>Skill</th><th>0 to 100%</th><th>Cases</th><th>Vanilla</th><th class="baseline">Published</th><th>Candidate</th><th>Δ (pp)</th></tr></thead><tbody id="scores"></tbody></table></div>
 <p><small id="note"></small></p>
 <h2>Review the decisions</h2>
 <nav><select id="filter" aria-label="Filter cases"><option value="all">All cases</option><option value="miss">Candidate misses</option><option value="down">Regressions</option><option value="up">Improvements</option></select><input type="search" id="query" placeholder="Search cases" aria-label="Search cases"><button id="reset">Clear filters</button></nav>
@@ -20,9 +20,19 @@
 <section id="list"></section>
 <footer><b>Reading the results</b><p id="foot"></p><p>Small groups are noisy. Download the scorecard for paired intervals, routing, tokens and timing. The cases are public and hand-authored. There was no independent grading of creative output.</p><a id="download" download="skill-scorecard.md">Download full scorecard (.md)</a></footer>
 <script>
-const {cases,config,report}=/*DATA*/;
+const {cases,config,report,visibility}=/*DATA*/;
 const el=id=>document.getElementById(id), arms=['vanilla','published','candidate'], colors=['#697780','#c66827','#00765f'];
-const names=[...new Set(cases.map(c=>c.skill))], n=config.repeats;
+const category=c=>visibility?(c.id.startsWith('visibility-')?'Additional':'Original'):c.skill;
+const names=[...new Set(cases.map(category))], n=config.repeats;
+if(visibility){
+ document.title='AI visibility · Ethan+';
+ document.querySelector('h1').textContent='AI visibility decisions';
+ document.querySelector('label').firstChild.textContent='Group ';
+ el('skill').options[0].text='All cases';
+ document.querySelector('th').textContent='Group';
+ document.querySelectorAll('.baseline').forEach(e=>e.textContent=e.textContent==='Published'?'Previous':'previous');
+ el('foot').nextElementSibling.textContent='Four original questions informed the revisions. Sixteen additional questions were fixed before editing. Download the scorecard for paired intervals and misses.';
+}
 const hits=(c,a)=>c.trials[a].filter(s=>s===c.answers[0]).length;
 const diff=c=>hits(c,'candidate')-hits(c,'published');
 const pct=x=>x.toFixed(1)+'%';
@@ -31,14 +41,14 @@ const make=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;r
 el('download').href=URL.createObjectURL(new Blob([report],{type:'text/markdown'}));
 for(const name of names)el('skill').add(new Option(name,name));
 el('meta').textContent=config.model+'  /  '+cases.length+' cases  /  '+cases.length*n*3+' trials';
-el('foot').textContent='Published '+config.published.slice(0,7)+' · Candidate '+config.candidate.slice(0,7)+'. Each condition gets the same '+n+' shuffled presentations per case. Positive changes are percentage points in accuracy. The same result across versions may reflect identical guide text.';
+el('foot').textContent=(visibility?'Previous ':'Published ')+config.published.slice(0,7)+' · Candidate '+config.candidate.slice(0,7)+'. Each condition gets the same '+n+' shuffled presentations per case. Positive changes are percentage points in accuracy. The same result across versions may reflect identical guide text.';
 function draw(){
- const group=cases.filter(c=>!el('skill').value||c.skill===el('skill').value);
+ const group=cases.filter(c=>!el('skill').value||category(c)===el('skill').value);
  const [v,p,a]=rates(group);
- el('lead').textContent='Candidate accuracy was '+pct(a)+', compared with '+pct(p)+' for published and '+pct(v)+' without a guide.';
+ el('lead').textContent='Candidate accuracy was '+pct(a)+', compared with '+pct(p)+' for the '+(visibility?'previous':'published')+' guide and '+pct(v)+' without a guide.';
  el('scores').replaceChildren();
  for(const name of ['Overall',...(el('skill').value?[]:names)]){
-  const rows=name==='Overall'?group:group.filter(c=>c.skill===name), values=rates(rows),delta=values[2]-values[1];
+  const rows=name==='Overall'?group:group.filter(c=>category(c)===name), values=rates(rows),delta=values[2]-values[1];
   const tr=document.createElement('tr'),bar=tr.insertCell();bar.textContent=name;
   const b=make('div','');b.className='bars';tr.insertCell().append(b);
   values.forEach((x,i)=>{const line=make('i','');line.style.width=x+'%';line.style.setProperty('--col',colors[i]);b.append(line)});
@@ -55,7 +65,7 @@ function draw(){
   const detail=make('details',''),summary=make('summary','');
   summary.append(make('span',c.id+' · '+c.topic+' · candidate '+hits(c,'candidate')+'/'+n),document.createTextNode(c.question));
   detail.append(summary,make('p','Expected • '+c.answers[0]));
-  for(const a of arms){const freq=new Map();for(const ans of c.trials[a])freq.set(ans,(freq.get(ans)||0)+1);detail.append(make('p',a+' · '+[...freq].map(([s,k])=>k+' × '+s).join(' / ')))}
+  for(const a of arms){const freq=new Map();for(const ans of c.trials[a])freq.set(ans,(freq.get(ans)||0)+1);detail.append(make('p',(visibility&&a==='published'?'previous':a)+' · '+[...freq].map(([s,k])=>k+' × '+s).join(' / ')))}
   el('list').append(detail)
  }
 }

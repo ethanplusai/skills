@@ -99,3 +99,13 @@ class Benchmark(unittest.TestCase):
         self.assertNotIn("/*DATA*/", page)
         self.assertIn(self.bank[-1]["id"], page)
         self.assertIn("Regressions", page)
+
+    def test_visibility_followup(self):
+        import dashboard
+        from visibility_score import FOLDER, render, visibility_cases
+        bank = visibility_cases()
+        self.assertEqual(len(bank), 20)
+        self.assertEqual(len({c["question"] for c in bank}), 20)
+        self.assertEqual([c["id"] for c in bank[:4]], [c["id"] for c in self.bank if c["topic"] == "ai-visibility"])
+        self.assertEqual(render(FOLDER), (FOLDER / "README.md").read_text())
+        self.assertIn("visibility-16", dashboard.build(FOLDER, visibility=True))

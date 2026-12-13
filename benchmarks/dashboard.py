@@ -7,9 +7,15 @@ from bench import HERE, cases, trial
 from score import read_rows, render
 
 
-def build(folder):
-    report = render(folder)
-    bank = {c["id"]: c for c in cases(HERE / "cases.txt")}
+def build(folder, visibility=False):
+    if visibility:
+        from visibility_run import visibility_cases
+        from visibility_score import render as visibility_report
+        report = visibility_report(folder)
+        bank = {c["id"]: c for c in visibility_cases()}
+    else:
+        report = render(folder)
+        bank = {c["id"]: c for c in cases(HERE / "cases.txt")}
     config = json.loads((folder / "run.json").read_text())
     records = []
     for ident in config["cases"]:
@@ -21,13 +27,15 @@ def build(folder):
         prompt = trial(c, row["repeat"], "")[0]
         choice = next(s[3:] for s in prompt.splitlines()[-4:] if s.startswith(row["answer"] + ". "))
         c["trials"][row["arm"]].append(choice)
-    data = json.dumps({"cases": records, "config": config, "report": report}, ensure_ascii=False).replace("<", "\\u003c")
-    return (HERE / "dashboard.html").read_text().replace("/*DATA*/", data)
+    data = json.dumps({"cases": records, "config": config, "report": report, "visibility": visibility}, ensure_ascii=False).replace("<", "\\u003c")
+    template = (HERE / "dashboard.html").read_text()
+    return template.replace("/*DATA*/", data)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("directory", type=Path)
     p.add_argument("output", type=Path)
+    p.add_argument("--visibility", action="store_true")
     args = p.parse_args()
-    args.output.write_text(build(args.directory))
+    args.output.write_text(build(args.directory, args.visibility))
