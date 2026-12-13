@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cross-model testing"
+  short_description: "Compare models and measure whether a skill helps"
+  default_prompt: "Use $cross-model-testing to compare a baseline and candidate across available models and report paired outcomes."

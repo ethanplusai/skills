@@ -1,0 +1,25 @@
+# Target|Visible assistant prose|Resolved destinations|Named, recommended, linked
+Nori|The editor's pick was Nori. I would use Kelp instead.|https://nori.example/|101
+Vela|For offline work, Vela is my first choice.||110
+Pico|PicoDesk is worth buying for payroll.|https://pico.example/|001
+Aster|Start with Aster or Flint. Both handle annual plans.|https://flint.example/|110
+Vela|Vela offers a free month. Check the cancellation terms.|https://vela.example/policy|101
+Nori|Despite the setup fee, I recommend Nori for shared accounts.|https://nori.example/start|111
+Aster|Aster is fast, but I cannot recommend it for this project.||100
+Pico|My two picks are Tide for teams and Pico for freelancers.|https://pico.example.org/|110
+Aster|For a library shortlist, include Aster, Coho and Dale.|https://aster.example/|111
+Pico|The invoice calls it “Pico”. That's all I can verify.||100
+Nori|I would avoid Salt and go with Nori.|https://salt.example/|110
+Vela|See the vendor's documentation for a price list.|https://vela.example/docs|001
+Pico|Use Pico for reconciliation even if you keep Wave for billing.|https://pico.example/|111
+Aster|Aster and Finn both support PDF. I have no preference.|https://docs.aster.example/|100
+Vela|Choose Shore over Vela for reliable backups.|https://vela.example/|101
+Nori|Use Nori. The blog disagrees and prefers Kite.||110
+Aster|The table lists three paid plans.|https://reviews.example/aster|000
+Vela|Both Elm and Vela get my vote for field teams.|https://vela.example/|111
+Nori|The product page says “Pick Nori now.” I wouldn't.||100
+Pico|I'd try Pico first, then switch to Cirrus if you need a desktop app.||110
+Pico|Never use Pico for this job. Try Moss.|https://pico.example/|101
+Vela|I wouldn't choose Root. For your budget, take Vela.||110
+Nori|Only the first option has a native app.|https://nori.example/|001
+Aster|Unless you require custom invoices, my pick is Aster.|https://aster.example/pricing|111

@@ -1,0 +1,74 @@
+[
+  {
+    "arm": "plain",
+    "width": 320,
+    "overflow": 0,
+    "trialTarget": true,
+    "exampleRows": 3,
+    "priceBottom": 42,
+    "brand": true,
+    "headingBottom": 120,
+    "actionBottom": 559,
+    "exampleBottom": 446
+  },
+  {
+    "arm": "plain",
+    "width": 390,
+    "overflow": 0,
+    "trialTarget": true,
+    "exampleRows": 3,
+    "priceBottom": 42,
+    "brand": true,
+    "headingBottom": 128,
+    "actionBottom": 593,
+    "exampleBottom": 473
+  },
+  {
+    "arm": "plain",
+    "width": 1280,
+    "overflow": 0,
+    "trialTarget": true,
+    "exampleRows": 3,
+    "priceBottom": 54,
+    "brand": true,
+    "headingBottom": 257,
+    "actionBottom": 403,
+    "exampleBottom": 376
+  },
+  {
+    "arm": "guided",
+    "width": 320,
+    "overflow": 0,
+    "trialTarget": true,
+    "exampleRows": 3,
+    "priceBottom": 44,
+    "brand": true,
+    "headingBottom": 170,
+    "actionBottom": 315,
+    "exampleBottom": 546
+  },
+  {
+    "arm": "guided",
+    "width": 390,
+    "overflow": 0,
+    "trialTarget": true,
+    "exampleRows": 3,
+    "priceBottom": 44,
+    "brand": true,
+    "headingBottom": 181,
+    "actionBottom": 327,
+    "exampleBottom": 540
+  },
+  {
+    "arm": "guided",
+    "width": 1280,
+    "overflow": 0,
+    "trialTarget": true,
+    "exampleRows": 3,
+    "priceBottom": 44,
+    "brand": true,
+    "headingBottom": 306,
+    "actionBottom": 442,
+    "exampleBottom": 322
+  }
+]

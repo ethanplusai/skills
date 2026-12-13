@@ -21,11 +21,13 @@ class Benchmark(unittest.TestCase):
     def test_catalog_and_denominators(self):
         names = {f.parent.name for f in (ROOT / "skills").glob("*/SKILL.md")} | {"design-taste", "anywhere"}
         counts = Counter(c["skill"] for c in self.bank)
-        self.assertEqual(set(counts), names)
+        # The initial snapshot predates the separately tested cross-model pilot.
+        self.assertEqual(names, set(counts) | {"cross-model-testing"})
+        self.assertNotIn("cross-model-testing", counts)
         self.assertEqual(len(self.bank), 135)
         self.assertEqual(counts["seobird-seo"], 40)
         self.assertEqual(len({c["question"] for c in self.bank}), 135)
-        self.assertEqual(Counter(s for s, _, _ in route.probes()), Counter({n: 1 for n in names}))
+        self.assertEqual(Counter(s for s, _, _ in route.probes()), Counter({n: 1 for n in counts}))
         self.assertLessEqual(sum(len(c["answers"][0]) == max(map(len, c["answers"])) for c in self.bank), 45)
 
     def test_choice_key_matches_rendered_answer(self):

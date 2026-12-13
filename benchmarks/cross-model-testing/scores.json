@@ -1,0 +1,70 @@
+{
+  "qwen3:8b": {
+    "planned_per_arm": 12,
+    "gains": [
+      [
+        "5",
+        1
+      ]
+    ],
+    "regressions": [],
+    "unpaired": [],
+    "baseline": {
+      "counts": {
+        "pass": 11,
+        "fail": 1
+      },
+      "pass_rate": 0.9166666666666666,
+      "completion": 1.0
+    },
+    "candidate": {
+      "counts": {
+        "pass": 12
+      },
+      "pass_rate": 1.0,
+      "completion": 1.0
+    }
+  },
+  "sweaterdog/andy-4:micro-q8_0": {
+    "planned_per_arm": 12,
+    "gains": [],
+    "regressions": [],
+    "unpaired": [],
+    "baseline": {
+      "counts": {
+        "fail": 8,
+        "pass": 4
+      },
+      "pass_rate": 0.3333333333333333,
+      "completion": 1.0
+    },
+    "candidate": {
+      "counts": {
+        "fail": 8,
+        "pass": 4
+      },
+      "pass_rate": 0.3333333333333333,
+      "completion": 1.0
+    }
+  },
+  "claude-opus-5-5": {
+    "planned_per_arm": 12,
+    "gains": [],
+    "regressions": [],
+    "unpaired": [],
+    "baseline": {
+      "counts": {
+        "pass": 12
+      },
+      "pass_rate": 1.0,
+      "completion": 1.0
+    },
+    "candidate": {
+      "counts": {
+        "pass": 12
+      },
+      "pass_rate": 1.0,
+      "completion": 1.0
+    }
+  }
+}

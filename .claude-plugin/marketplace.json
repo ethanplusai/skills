@@ -86,6 +86,16 @@
       ]
     },
     {
+      "name": "cross-model-testing",
+      "description": "Compare prompts, skills and tool workflows across models with paired baselines and replayable results.",
+      "category": "development",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/cross-model-testing"
+      ]
+    },
+    {
       "name": "conductor",
       "description": "Let one coding-agent session see, read, steer and start your other Claude Code and Codex sessions.",
       "category": "development",

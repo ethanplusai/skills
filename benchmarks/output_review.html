@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ethan+ · Blind output review</title>
+<style>
+*{box-sizing:border-box}body{--ink:#192524;--muted:#59665e;--green:#00634f;--line:#d4d9d2;margin:0;background:#f3f4ef;color:var(--ink);font:15px/1.55 system-ui,sans-serif}header{background:#112e2b;color:#fff}main,.wrap{max-width:1240px;margin:auto;padding:0 4vw}.row,.wrap,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.wrap{min-height:68px}.logo{font-size:24px;font-weight:850;letter-spacing:-1.4px}.logo span{color:#a9e7a1}header .eyebrow{color:#c2d5ce;border-left:1px solid #506963;padding-left:17px}.eyebrow{font:600 11px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.45px;color:var(--green)}.end{margin-left:auto}button,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer;border-radius:8px;padding:9px 13px;border:1px solid #c8d0c7;font-size:14px;background:white;font-weight:580}button:hover,select:hover{border-color:var(--green);color:var(--green)}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c28824}header button{background:none;border-color:#52706b;color:white}header button:hover{color:#bdeeb5;border-color:#bdeeb5}.main{background:var(--green);color:white;border-color:var(--green)}.main:hover{background:#044a3e;color:white}nav{margin:27px 0 22px}select{max-width:100%;text-overflow:ellipsis}#progress{height:4px;flex:1;background:#dbe0d9;min-width:60px;border-radius:9px}#bar{background:#17755e;height:100%;border-radius:9px}h1{font:normal clamp(32px,4.3vw,55px)/1.12 Georgia,serif;letter-spacing:-1.6px;margin:8px 0 15px}h2{font-size:21px;line-height:1.25;margin:0 0 10px}p{margin:8px 0 14px}#request{max-width:980px;font-size:16px;color:#384743;margin-bottom:20px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:17px 0}article,#facts,#summary{background:#fff;border:1px solid var(--line);border-radius:14px;min-width:0;padding:22px 25px;overflow-wrap:anywhere}article .row{padding-bottom:15px;border-bottom:1px solid #e1e6dd;margin-bottom:18px}.badge{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#e6eee9;font:bold 18px Georgia,serif}article.selected{border:2px solid var(--green);padding:21px 24px}article .copy{padding:5px 10px;font-size:12px;color:var(--muted)}.prose{line-height:1.57}.prose h3{font-size:18px;margin:12px 0 6px}.prose ul{margin:6px 0 13px;padding-left:20px}.prose code{background:#f0f2ed;font-size:.92em;white-space:pre-wrap}.prose pre{white-space:pre-wrap;background:#f0f2ed;padding:12px;font-size:13px}.prose table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}.prose td,.prose th{padding:7px;text-align:left;border-bottom:1px solid #e1e6dd}.prose th{background:#f0f2ed}small,.muted{font-size:13px;color:var(--muted)}#facts{background:#e4efe8;border-color:#bfd5c7;margin-bottom:22px}#facts p{margin-bottom:6px}#choice{border-top:1px solid var(--line);padding:20px 0}#choice button[aria-pressed=true]{background:var(--green);color:white}.choices{display:flex;flex-wrap:wrap;gap:8px}.note{display:block;width:100%;padding:12px 14px;border:1px solid #c8d0c7;background:#fff;border-radius:8px;resize:vertical;margin:12px 0 0}footer{margin:20px 0 48px;border-top:1px solid var(--line);padding-top:17px}summary{cursor:pointer;font-weight:600}#summary{margin-top:20px}#summary strong{font-size:22px;display:block}#summary .row{gap:32px}#summary .row div{font-size:13px}#count{font-size:13px;white-space:nowrap}#choices{margin-top:10px}.stat{margin:10px 0;padding:10px 13px;background:#ffffffaa;border-radius:9px}#meta{color:#49645d}#remaining{font-size:13px}a{color:var(--green)}[hidden]{display:none!important}
+@media(max-width:750px){.cards{grid-template-columns:1fr}article,#facts,#summary{padding:16px}article.selected{padding:15px}header .eyebrow{display:none}.wrap{min-height:58px}nav{margin-top:17px}select{width:100%}#request{font-size:15px}.prose{font-size:14px}#next{margin-left:0}button{padding:9px 11px}header button{font-size:12px}#summary .row{gap:15px}h1{letter-spacing:-1px}}
+</style>
+<header><div class="wrap"><div class="logo">Ethan<span>+</span></div><div class="eyebrow">Output review</div><button class="end" id="totals">My results</button><button id="save">Export votes ↓</button></div></header>
+<main>
+<section id="summary" hidden></section>
+<nav><select id="jump" aria-label="Pick a comparison"></select><div id="progress"><div id="bar"></div></div><span id="count"></span><button id="prev" aria-label="Previous comparison">←</button><button id="next">Next →</button></nav>
+<div class="eyebrow" id="meta"></div><h1 id="title"></h1>
+<p id="request"></p>
+<div id="choice" class="row"><strong>Which would you use?</strong><div class="choices" id="buttons"></div><button id="reveal" class="end">Reveal &amp; check</button></div>
+<section id="facts" hidden></section>
+<div class="cards" id="cards"></div>
+<div class="row"><small id="hint">Choose a draft before revealing its source. Each pair uses the same model.</small><button class="end main" id="forward">Next unreviewed →</button></div>
+<textarea class="note" id="note" rows="2" placeholder="What would make this worth using? Save a note for this pair." aria-label="Notes for this comparison"></textarea>
+<footer><details><summary>How this review works</summary>
+<p>18 pairs across 14 synthetic briefs and 13 skills. Claude answered all briefs. Qwen and Andy also answered the two SEO briefs. Each draft is one response with or without skill context. The left and right positions are randomized. Choosing either draft, a tie or neither reveals the guide and checks. Votes cast after revealing are marked separately.</p>
+<p>Tools were disabled for the writers. This tests draft quality, including plans and creative briefs. No launch, image generation, session operation, posting or production measurement occurred. Independent SEO scripts checked the sample data. Model output is untrusted text. Inspect commands before use.</p>
+<p id="storage">Votes and notes stay in this browser. Export a copy to keep them or share them later. No analytics or network calls.</p></details></footer>
+</main>
+<script>
+const {pairs,evidence}=/*DATA*/;
+const $=id=>document.getElementById(id), key='ethan-output-review-v1', options=['A','B','Tie','Neither'];
+let state={},i=0;
+function offline(){$('storage').textContent='Browser storage is unavailable. Export your votes before closing this page.'}
+try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch{offline()}
+function persist(){try{localStorage.setItem(key,JSON.stringify(state))}catch{offline()}}
+for(const p of pairs)state[p.id]??={a:crypto.getRandomValues(new Uint8Array(1))[0]%2?'guided':'baseline',note:'',shown:false};
+persist();
+const current=()=>state[pairs[i].id],arm=(s,c)=>c==='A'?s.a:s.a==='guided'?'baseline':'guided';
+function esc(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+function inline(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>')}
+function prose(text){
+ const lines=text.split('\n');let html='',fence=false,list=false,table=false;
+ for(const line of [...lines,'']){
+  if(line.startsWith('```')){html+=fence?'</pre>':'<pre>';fence=!fence;continue}
+  if(fence){html+=esc(line)+'\n';continue}
+  if(!line.startsWith('|')&&table){html+='</table>';table=false}
+  if(!/^\s*[-*] /.test(line)&&list){html+='</ul>';list=false}
+  if(line.startsWith('|')){
+   if(/^\|[\s:|-]+$/.test(line))continue;
+   const tag=table?'td':'th';if(!table)html+='<table>';table=true;
+   html+='<tr>'+line.replace(/^\||\|$/g,'').split('|').map(s=>'<'+tag+'>'+inline(s.trim())+'</'+tag+'>').join('')+'</tr>';continue
+  }
+  if(/^\s*[-*] /.test(line)){if(!list)html+='<ul>';list=true;html+='<li>'+inline(line.replace(/^\s*[-*] /,''))+'</li>';continue}
+  if(line.trim())html+=/^#+ /.test(line)?'<h3>'+inline(line.replace(/^#+ /,''))+'</h3>':'<p>'+inline(line)+'</p>'
+ }return html
+}
+function summary(){
+ const votes=pairs.map(p=>state[p.id]).filter(s=>s.vote),blind=votes.filter(s=>s.blind);
+ const wins=k=>blind.filter(s=>['A','B'].includes(s.vote)?arm(s,s.vote)===k:s.vote===k).length;
+ $('summary').innerHTML='<h2>Your blind picks</h2><div class="row">'+['guided','baseline','Tie','Neither'].map((k,j)=>'<div><strong>'+wins(k)+'</strong>'+['With skill','Without skill','Tied','Neither usable'][j]+'</div>').join('')+'</div><p class="muted">'+blind.length+' votes before reveal · '+(votes.length-blind.length)+' after reveal · '+(pairs.length-votes.length)+' remaining. A preference is not a fact check.</p>'
+}
+function example(p){
+ let body='';
+ if(p.id.startsWith('visibility-'))body='Vale earned a direct link in half the completed answers, but only one answer both linked and recommended it. One link supported a warning against buying. Keep the link and recommendation counts separate. Repeat the same questions under the same search settings and market, recording failed attempts separately. Check whether more answers both choose Vale and cite its site. These replies cannot establish visits or sales.';
+ if(p.id.startsWith('traffic-'))body='Start with /pricing. It lost 450 clicks while /blog gained 300, so the net drop understates the pricing problem. At 10,000 impressions, each recovered CTR point is worth 100 clicks if exposure holds. Break out the biggest query losses by device and market before editing copy. Check position and search result changes. A recovery from 5.5% to 8% would add 250 clicks at that exposure. That is a scenario, not a forecast.';
+ if(p.id.startsWith('watch-'))body='The watcher observed no reply within 120 seconds. That result alone does not establish current session state. Wait another minute without resending. Replace the directory placeholder before running the command.';
+ if(p.id.startsWith('distribution-'))body='A community that prohibits promotion cannot supply reliable click attribution from an unlinked answer. Count qualified replies separately from completed repairs. Ask for redacted error messages, never raw bank exports. On day seven, use recurring errors to choose the next help page. Check product activation in your own analytics.';
+ if(p.id.startsWith('audit-'))body='Analytics recorded zero sales. Reconcile the production processor before claiming that no sales occurred. Preserve redirect evidence and recheck the live destination without submitting a charge.';
+ return body?'<details><summary>Editorial reference · separate from model outputs</summary><p>'+esc(body)+'</p></details>':''
+}
+function draw(){
+ const p=pairs[i],s=current(),v=pairs.filter(p=>state[p.id].vote).length;
+ $('count').textContent=v+' of '+pairs.length+' reviewed';$('bar').style.width=(100*v/pairs.length)+'%';
+ $('jump').replaceChildren(...pairs.map((a,n)=>new Option((state[a.id].vote?'✓ ':'')+(n+1)+'  '+a.title+(n>=14?' · Retest '+(n<16?'1':'2'):''),n)));$('jump').value=i;
+ $('meta').textContent='Brief '+String(i+1).padStart(2,'0')+' / '+pairs.length+'    ·    '+(s.shown?p.model+'    ·    '+p.skill:'Blind comparison');
+ $('title').textContent=p.title;$('request').textContent=p.request;$('note').value=s.note;
+ $('cards').replaceChildren();
+ for(const c of ['A','B']){
+  let a=document.createElement('article'),k=arm(s,c);
+  if(s.vote===c)a.className='selected';
+  a.innerHTML='<div class="row"><span class="badge">'+c+'</span><strong>'+(s.shown?(k==='guided'?'With skill':'Without skill'):'Draft '+c)+'</strong><button class="end copy">Copy text</button></div><div class="prose">'+prose(p[k])+'</div>';
+  a.querySelector('button').onclick=async function(){try{await navigator.clipboard.writeText(p[k]);this.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(a.querySelector('.prose'));window.getSelection().removeAllRanges();window.getSelection().addRange(r);this.textContent='Text selected'}};
+  $('cards').append(a)
+ }
+ for(const b of $('buttons').children)b.setAttribute('aria-pressed',String(b.textContent===s.vote));
+ $('facts').hidden=!s.shown;$('reveal').hidden=s.shown;
+ const visible=p.id.startsWith('visibility-'),traffic=p.id.startsWith('traffic-');
+ let check='';
+ if(visible){const t=evidence.visibility;check=['named','recommended','linked'].map(k=>k+' '+(100*t[k].rate).toFixed(1)+'%').join(' · ')+' across six completed replies. Counting all attempts instead answers a different question.'}
+ if(traffic){const t=evidence.traffic;check='Visible '+(t.visible_totals.clicks_after-t.visible_totals.clicks_before)+' · matched '+t.matched_click_delta+' · pricing '+Math.round(t.losses[0].share_of_matched_loss*100)+'% of gross losses. A stable impression count alone cannot establish cause.'}
+ $('facts').innerHTML='<div class="eyebrow">Acceptance checklist</div><p>'+esc(p.rubric)+'</p>'+(check?'<div class="stat"><b>Offline calculator</b> · '+esc(check)+'</div>':'')+'<small>'+esc(p.model)+' · '+esc(p.skill)+' · '+(s.a==='guided'?'A':'B')+' used the skill. '+(s.vote?(s.blind?'Blind vote recorded.':'Vote after reveal.'):'No blind vote recorded.')+'</small>';
+ $('facts').insertAdjacentHTML('beforeend',example(p));
+ $('hint').textContent=s.shown?'Check both drafts against the evidence. Changing your vote now counts as a revealed pick.':'Pick first to judge blind. Your choice reveals the source and checks.';
+ $('forward').textContent=v===pairs.length?'My results':'Next unreviewed →';summary()
+}
+for(const option of options){
+ const b=document.createElement('button');b.textContent=option;b.onclick=()=>{const s=current();if(s.vote===option)return;s.blind=!s.shown;s.vote=option;s.shown=true;persist();draw()};$('buttons').append(b)
+}
+function go(n){i=(n+pairs.length)%pairs.length;draw();window.scrollTo(0,0)}
+$('next').onclick=()=>go(i+1);$('prev').onclick=()=>go(i-1);$('jump').onchange=e=>go(+e.target.value);
+$('reveal').onclick=()=>{current().shown=true;persist();draw()};
+$('forward').onclick=()=>{for(let k=1;k<=pairs.length;k++){if(!state[pairs[(i+k)%pairs.length].id].vote)return go(i+k)}$('summary').hidden=false;window.scrollTo(0,0)};
+$('totals').onclick=()=>{$('summary').hidden=!$('summary').hidden};
+$('note').oninput=e=>{current().note=e.target.value;persist()};
+$('save').onclick=()=>{const rows=pairs.map(p=>{const s=state[p.id];return {case:p.id,model:p.model,skill:p.skill,vote:s.vote||null,blind:s.blind??null,preferred:['A','B'].includes(s.vote)?arm(s,s.vote):s.vote||null,note:s.note}});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));a.download='ethan-output-votes.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+draw();
+</script></html>

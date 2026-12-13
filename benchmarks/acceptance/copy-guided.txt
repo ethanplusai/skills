@@ -1,0 +1,3 @@
+Find duplicate invoices without sending them anywhere.
+Ledgerleaf checks your invoices on your own computer and highlights possible duplicates. Nothing changes until you confirm.
+Preview duplicates

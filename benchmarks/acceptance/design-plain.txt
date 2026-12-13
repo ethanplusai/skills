@@ -1,0 +1,339 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerleaf: Catch duplicate invoices before you pay them</title>
+<style>
+  :root {
+    --navy: #122e36;
+    --paper: #f8f6f0;
+    --accent: #bde269;
+    --gutter: 24px;
+    --line: rgba(18, 46, 54, 0.16);
+    --muted: rgba(18, 46, 54, 0.72);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--navy);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+  a { color: inherit; }
+  a:focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 3px;
+  }
+
+  /* Header */
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-mark {
+    width: 14px;
+    height: 14px;
+    border-radius: 0 50% 0 50%;
+    background: var(--accent);
+    border: 2px solid var(--navy);
+    flex: none;
+  }
+  .price {
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .price strong { font-size: 18px; }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-top: 4px;
+    padding-bottom: 40px;
+  }
+  .hero > * { min-width: 0; }
+  h1 {
+    margin: 0;
+    font-size: clamp(24px, 7vw, 48px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+  .lede {
+    margin: 8px 0 0;
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 46ch;
+  }
+  .cta {
+    display: inline-block;
+    margin-top: 16px;
+    background: var(--navy);
+    color: var(--paper);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    border: 2px solid var(--navy);
+    box-shadow: 0 0 0 0 var(--accent);
+  }
+  .cta:hover { background: var(--accent); color: var(--navy); }
+  .cta-desktop { display: none; }
+
+  /* Example */
+  .example {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .panel-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 0 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .panel-label span:last-child {
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    padding: 7px 10px;
+    font-size: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .row:first-child { border-top: 0; }
+  .inv { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .vendor { color: var(--muted); flex: 1 1 auto; min-width: 0; }
+  .amt { font-variant-numeric: tabular-nums; font-weight: 600; margin-left: auto; }
+  .row.dup { background: rgba(189, 226, 105, 0.28); }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: var(--navy);
+    color: var(--accent);
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+  .arrow {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .arrow span {
+    display: inline-block;
+    background: var(--accent);
+    padding: 2px 12px;
+    border-radius: 999px;
+  }
+  .row.kept { background: rgba(189, 226, 105, 0.18); }
+
+  /* Sections */
+  section.band {
+    padding: 48px 0;
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    margin: 0 0 12px;
+    font-size: clamp(22px, 5vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .steps {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .steps li {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    min-width: 0;
+  }
+  .steps b { display: block; margin-bottom: 4px; }
+  .steps p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  #trial {
+    background: var(--navy);
+    color: var(--paper);
+    padding: 56px 0;
+  }
+  #trial h2 { color: var(--paper); }
+  #trial p { margin: 0 0 8px; max-width: 52ch; }
+  .plan {
+    margin-top: 20px;
+    display: inline-block;
+    max-width: 100%;
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 18px 22px;
+  }
+  .plan .big {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .plan ul { margin: 12px 0 0; padding-left: 20px; }
+
+  footer {
+    padding: 24px 0 32px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Small phones */
+  @media (max-width: 340px) {
+    :root { --gutter: 16px; }
+    .row { font-size: 13px; padding: 6px 8px; }
+    .example { padding: 10px; }
+  }
+
+  /* Desktop */
+  @media (min-width: 860px) {
+    .top { padding-top: 28px; padding-bottom: 28px; }
+    .hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 48px;
+      align-items: center;
+      padding-top: 32px;
+      padding-bottom: 72px;
+    }
+    .lede { font-size: 18px; margin-top: 16px; }
+    .cta-desktop { display: inline-block; margin-top: 24px; }
+    .cta-mobile { display: none; }
+    .example { padding: 20px; }
+    .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    section.band { padding: 72px 0; }
+    #trial { padding: 80px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Ledgerleaf</div>
+  <div class="price"><strong>$12</strong> per month</div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Stop paying the same invoice twice.</h1>
+      <p class="lede">Ledgerleaf spots duplicate bills in your payables and keeps just one.</p>
+      <a class="cta cta-desktop" href="#trial">Start free trial</a>
+    </div>
+
+    <div class="example" aria-label="Duplicate invoice example">
+      <div>
+        <p class="panel-label"><span>Before</span><span>3 invoices</span></p>
+        <ul class="rows">
+          <li class="row dup"><span class="inv">L-204</span><span class="vendor">Fernway Supply</span><span class="amt">$840.00</span></li>
+          <li class="row dup"><span class="inv">L-204</span><span class="vendor">Fernway Supply</span><span class="tag">Duplicate</span><span class="amt">$840.00</span></li>
+          <li class="row"><span class="inv">L-198</span><span class="vendor">Oakline Print</span><span class="amt">$215.50</span></li>
+        </ul>
+      </div>
+      <div class="arrow"><span>&darr; Ledgerleaf removes 1 duplicate</span></div>
+      <div>
+        <p class="panel-label"><span>After</span><span>2 invoices</span></p>
+        <ul class="rows">
+          <li class="row kept"><span class="inv">L-204</span><span class="vendor">Fernway Supply</span><span class="amt">$840.00</span></li>
+          <li class="row"><span class="inv">L-198</span><span class="vendor">Oakline Print</span><span class="amt">$215.50</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta-mobile">
+      <a class="cta" href="#trial" style="margin-top:0">Start free trial</a>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>How Ledgerleaf keeps your books clean</h2>
+      <ol class="steps">
+        <li><b>1. Bring in your bills</b><p>Add the invoices waiting in your payables queue.</p></li>
+        <li><b>2. Duplicates get flagged</b><p>Matching invoice numbers, vendors and amounts are marked clearly.</p></li>
+        <li><b>3. Keep one, pay once</b><p>Only a single copy stays in the list you pay from.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="trial">
+    <div class="wrap">
+      <h2>Start your free trial</h2>
+      <p>Try Ledgerleaf on your own invoices. When the trial ends, keep going on one simple plan.</p>
+      <div class="plan">
+        <div class="big">$12</div>
+        <div>per month</div>
+        <ul>
+          <li>Duplicate invoice detection</li>
+          <li>Clear before and after review</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Ledgerleaf</footer>
+
+</body>
+</html>
+```

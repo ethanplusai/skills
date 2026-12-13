@@ -1,5 +1,19 @@
 # How we test skills
 
+[Latest AI visibility comparison](visibility-evidence/README.md) shows where three models credited the wrong brand across 24 synthetic answers. [Ledgerleaf redesign](ledgerleaf-design-taste/README.md) tests the DesignTaste workflow and actual CSV downloads.
+
+For replays that use historical commits, fetch the PR histories after cloning. Squash merges keep the final files but omit intermediate revisions.
+
+```sh
+git fetch origin refs/pull/2/head refs/pull/3/head refs/pull/4/head
+```
+
+[Ledgerleaf product test](ledgerleaf/README.md) exercises actual copy, invoice preview, CSV download, evidence reconciliation and launch reporting.
+
+[What works across the 13 skills](acceptance/README.md) lists executable checks, observed outputs and remaining gaps.
+
+[Judge full outputs](output-review/README.md) side by side across 13 skills. Vote before seeing which draft used the guide.
+
 [Three-model advice comparison](visibility-models/README.md) reports 288 decisions across Claude, Qwen and Andy. It includes no-guide controls for the advice step, brand rate errors and an exploratory review queue.
 
 [Transcript scoring](visibility-workflow/README.md) compares the two original workflows. [Target-specific follow-up](visibility-workflow/focused.md) reports 80% on 20 fresh decisions with three repetitions.

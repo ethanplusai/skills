@@ -1,0 +1,5 @@
+# A second advice panel
+
+Freeze before inference. Score once on 24 new synthetic decisions, 12 recommendations. Same author as the proposed workflow. No private holdout or independent adjudication. Target at least 22/24 exact triples for each model. A missing or malformed response fails its batch. An absent or invented quote fails its decision. Check exact quote presence only, then inspect the semantic errors separately.
+
+Compare the current primary question on groups of four with a combined intervention. In unambiguous literal mode skip absent names, remove links from the recommendation prompt, and request a verbatim phrase before the verdict. Run the same calculator on both. Retain original IDs and links for scoring. Never infer advice from URL ownership. Alternate which arm runs first between groups. Score all attempts including failures. Record per-model time, false picks, misses and invalid answers. Separate the model-only subset from absent names. No pooling across providers. The earlier 32-case benchmark has different inputs and batch sizes.

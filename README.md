@@ -4,7 +4,7 @@ The skills I use to get better work out of AI agents, all in one place. They wor
 
 ## Benchmarks
 
-[See scores and failures for all 12 skills](benchmarks/results/README.md) or [reproduce the benchmark](benchmarks/README.md). The first run compares 135 decision cases with no guide, the published guide and the candidate guide. It also checks skill descriptions and runs eight SEO and traffic tool scenarios against pinned commits.
+[See the original 12-skill scorecard](benchmarks/results/README.md) or [reproduce the benchmark](benchmarks/README.md). [Cross-model testing](benchmarks/cross-model-testing/README.md) has a separate pilot. The first run compares 135 decision cases with no guide, the published guide and the candidate guide. It also checks skill descriptions and runs eight SEO and traffic tool scenarios against pinned commits.
 
 ## Install
 
@@ -27,9 +27,10 @@ In Claude Code, add the catalog once, then install plugins by name:
 ```sh
 /plugin marketplace add ethanplusai/skills
 /plugin install design-taste@ethanplus
+/plugin install cross-model-testing@ethanplus
 ```
 
-The plugins are `design-taste`, `on-brand`, `website-launch`, `seo`, `generate-image`, `memory` and `conductor`. Each one installs only its own skills.
+The plugins are `design-taste`, `on-brand`, `website-launch`, `seo`, `generate-image`, `memory`, `cross-model-testing` and `conductor`. Each one installs only its own skills.
 
 ## The skills
 
@@ -72,6 +73,7 @@ These three share one engine, so install them together. See [the website-launch 
 
 | Skill | What it does |
 | --- | --- |
+| `cross-model-testing` | Compare model or skill changes against a baseline. Score paired attempts offline and inspect regressions, missing trials and failures. |
 | `conductor` | Lets one coding-agent session see, read, steer and start your other Claude Code and Codex sessions. |
 | `conductor-worktree` | Starts a new agent on its own git worktree and branch. |
 | `conductor-digest` | A one-screen summary of every agent session on your machine. |

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ledgerleaf · Duplicate invoice review</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122e36;--paper:#f8f6f0;--lime:#bde269;--line:#122e3629;--muted:#546568;--mono:ui-monospace,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header,main,footer{width:min(86%,1200px);margin:auto}
+header,footer,.logo,nav,.actions,.row,.caption,.vendor,.amount{display:flex;align-items:center}
+header,footer,.row,.caption,.amount{justify-content:space-between}
+header{height:84px;border-bottom:1px solid var(--line)}
+.logo{font:bold 22px system-ui;letter-spacing:-1px;gap:9px}
+.leaf{background:var(--lime);width:23px;height:24px;border:2px solid;border-radius:1px 14px 1px 14px;transform:rotate(-9deg)}
+nav{gap:32px;font-size:14px;font-weight:550}
+button,a{color:inherit;font:inherit;cursor:pointer}
+a{text-underline-offset:5px}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+button{border:0;border-radius:8px;display:inline-flex;justify-content:center;align-items:center;background:var(--ink);color:white;gap:12px;padding:13px 20px;font-size:15px;font-weight:650;transition:background .2s,transform .2s}
+button:hover{background:#244a50;transform:translateY(-2px)}
+:focus-visible{outline:3px solid #006e80;outline-offset:4px}
+.hero{display:grid;grid-template-columns:49% 51%;align-items:center;padding:clamp(48px,6vw,96px) 0}
+small,.micro{font:600 11px/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+small{display:flex;gap:10px;align-items:center}
+small:before{content:"";width:26px;height:2px;background:currentColor}
+h1,h2,p{margin:0}
+h1{font:400 clamp(60px,7.25vw,103px)/.96 Georgia,serif;letter-spacing:-.068em;margin:26px 0}
+em{font-weight:400;letter-spacing:-.065em}
+.intro p{max-width:385px;width:91%;color:var(--muted);font-size:clamp(17px,1.33vw,20px);letter-spacing:-.02em}
+.actions{gap:20px;margin-top:34px;flex-wrap:wrap}
+#toggle{background:var(--lime);color:var(--ink);padding:17px 22px;font-size:16px}
+#toggle:hover{background:#aed454}
+#toggle svg{width:19px;height:19px}
+.actions>span{font-size:14px;color:var(--muted)}
+.scene{position:relative;isolation:isolate;container-type:inline-size;aspect-ratio:1.19}
+.scene:before{content:"";position:absolute;inset:-7% -4%;background:radial-gradient(#70816c55 .75px,transparent 1px) center/14px 14px,radial-gradient(ellipse,#d9e4bc88,transparent 68%);mask-image:radial-gradient(ellipse,#000 44%,transparent 71%)}
+.slip{position:absolute;width:52%;top:7%;left:3%;transform:rotate(-10deg);font:2.25cqw/1.4 var(--mono);color:#273e36;filter:drop-shadow(0 1px 1px #27221130) drop-shadow(0 3cqw 2.4cqw #483f2929);transition:transform .45s ease,opacity .4s}
+.sheet{position:relative;background:linear-gradient(95deg,#fffef9,#fff 46%,#fbfaf6 70%,#fff);padding:5cqw 4cqw 4cqw;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);border-top:1px solid #eeeae1}
+.sheet:after{position:absolute;inset:0;content:"";background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='a'%3E%3CfeTurbulence baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23a)' opacity='.12' d='M0 0h140v140H0z'/%3E%3C/svg%3E");pointer-events:none}
+.slip:after{content:"";display:block;height:1.6cqw;background:linear-gradient(135deg,#fdfcf8 50%,transparent 51%) 0 0/2cqw 2cqw,linear-gradient(225deg,#fdfcf8 50%,transparent 51%) 0 0/2cqw 2cqw}
+.vendor{gap:1.5cqw;font:600 4.3cqw/1 Georgia;letter-spacing:-.06em;color:#204732}
+.vendor svg{width:6cqw;height:8cqw}
+.vendor span{display:block;font:600 1.65cqw/1.7 system-ui;letter-spacing:.44em}
+.amount{padding:1.4cqw 0}
+.number{border-block:1px solid;padding:2cqw 0;margin:3.8cqw 0 1.5cqw;font-size:2.65cqw}
+mark{color:inherit;background:linear-gradient(177deg,transparent 13%,#d9f49a 16% 84%,transparent 87%);padding:0 .7cqw}
+.sum{border-top:1px dashed;margin-top:1.6cqw;padding:3cqw 0;font-weight:bold;font-size:2.8cqw}
+.sum{justify-content:flex-start;gap:3cqw;font-size:3.3cqw}.number{justify-content:flex-start;gap:5cqw;font-size:3cqw}.bars{height:5cqw;width:48%;background:repeating-linear-gradient(90deg,#273e36 0 .3cqw,transparent .3cqw .7cqw,#273e36 .7cqw 1.4cqw,transparent 1.4cqw 2cqw,#273e36 2cqw 2.2cqw,transparent 2.2cqw 2.6cqw)}
+#second{left:46%;top:18%;transform:rotate(9deg)}
+#second .sheet{background:linear-gradient(100deg,#faf9f4,white 24%,#fdfcf7 78%,#fff)}
+#second:before{content:"";position:absolute;z-index:1;right:6cqw;top:-2cqw;width:3cqw;height:11cqw;border:.52cqw solid #919588;border-radius:3cqw;box-shadow:.3cqw .45cqw .55cqw #29250c40,inset .2cqw .25cqw .3cqw #29250c40;transform:rotate(7deg)}
+.stamp{position:absolute;bottom:6%;right:4%;padding:.5cqw 1.6cqw;border:.55cqw double;border-radius:.7cqw;transform:rotate(-15deg);color:#ae402e;background:#fffdf6de;font:800 3.6cqw/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.clean #second{transform:translate(0,-6%) rotate(12deg);opacity:.72}
+.clean #first{transform:translate(3%,3%) rotate(-5deg);z-index:2}
+.clean .stamp{color:#204732}
+#review{border-top:1px solid var(--ink);padding:30px 0 54px;scroll-margin-top:12px}
+h2{font:400 clamp(32px,3.2vw,48px)/1.12 Georgia;letter-spacing:-.05em}
+#total{font:500 clamp(32px,3.2vw,48px)/1.12 system-ui;letter-spacing:-.06em}
+.caption{color:var(--muted);margin-top:8px;font-size:14px;gap:12px}
+table{width:100%;border-collapse:collapse;margin:26px 0 20px;text-align:left;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:16px 8px}
+th{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+td:last-child,th:last-child{text-align:right}
+tbody tr:last-child{background:#e9efd9}
+.clean tbody tr:last-child{background:transparent;color:var(--muted)}
+.clean td:last-child.excluded{text-decoration:line-through}
+footer{border-top:1px solid var(--line);padding:28px 0 45px;font-size:14px;color:var(--muted)}
+@media(max-width:950px){header,main,footer{width:90%}.actions{gap:12px}#toggle{padding:14px}.hero{grid-template-columns:47% 53%}}
+@media(max-width:760px){
+header{height:65px}.logo{font-size:19px}nav{gap:14px;font-size:13px}.hero{display:flex;flex-direction:column;text-align:center;padding:34px 0 22px}
+small,.actions{justify-content:center}small:before{display:none}h1{font-size:clamp(54px,14vw,76px);margin:14px 0 16px}
+.intro p{margin:auto;width:100%;max-width:350px;font-size:16px}.actions{margin-top:19px;gap:14px}
+.scene{width:min(92%,430px);margin:18px auto 0}
+#review{padding:20px 0 32px}.caption{font-size:12px}table{font-size:13px}td,th{padding:12px 4px}th{font-size:10px}
+footer{font-size:12px}.row a{font-size:14px}
+}
+@media(max-width:440px){nav a:first-child{display:none}.actions>span{font-size:13px}.scene{width:97%}h2,#total{font-size:28px}td,th{padding-inline:2px}td:nth-child(2){max-width:76px}}
+@media(max-width:365px){.actions{gap:8px}#toggle{font-size:14px;padding:13px 10px}h2,#total{font-size:24px}td{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header><div class="logo"><i class="leaf"></i>Ledgerleaf</div><nav><a href="#review">Review invoices</a><a href="#plan">Pricing</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div class="intro">
+<small>Invoice review</small>
+<h1 id="title">One invoice.<br><em>Two entries.</em></h1>
+<p id="description">Two $480 charges from Fernway Supply. Remove one from your export.</p>
+<div class="actions"><button id="toggle" aria-controls="review"><span id="label" >Exclude repeat</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button><span id="delta" role="status">$1,200 → $720</span></div>
+</div>
+<div class="scene" role="img" aria-label="Two matching Fernway Supply invoices numbered L-204 for $480 each">
+<div class="slip" id="first"><div class="sheet">
+<div class="vendor"><svg viewBox="0 0 48 64" fill="currentColor" aria-hidden="true"><path d="M5 63Q16 23 42 2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M10 49Q-1 43 3 23Q14 35 10 49M11 48Q22 30 42 35Q28 49 11 48M16 35Q8 21 16 11Q21 23 16 35M19 33Q29 19 46 23Q32 34 19 33M24 22Q19 10 28 3Q30 13 24 22M28 20Q35 10 47 12Q40 20 28 20M32 13Q35 2 46 0Q41 10 32 13"/></svg><div>Fernway<span>SUPPLY</span></div></div>
+<div class="amount number">INVOICE <mark>L-204</mark></div>
+<div class="amount">Planters × 12 <b>$360.00</b></div>
+<div class="amount">Soil × 6 <b>$120.00</b></div>
+<div class="amount sum">TOTAL <span>$480.00</span></div><div class="bars"></div>
+</div></div>
+</div>
+</section>
+<section id="review" aria-label="Sample export">
+<div class="row"><h2>Export preview</h2><output id="total">$1,200.00</output></div>
+<div class="caption"><span id="count">3 rows · Sample data</span><span id="note">Includes one possible repeat</span></div>
+<table><thead><tr><th>Invoice</th><th>Supplier</th><th>Status</th><th>Amount</th></tr></thead><tbody></tbody></table>
+<div class="row"><a href="#toggle" id="back">Review match ↑</a><button id="export">Download CSV ↓</button></div>
+</section>
+</main>
+<footer id="plan"><strong>Sample plan · $12/month</strong><span>No files uploaded</span></footer>
+<script>
+const get=id=>document.getElementById(id);
+const second=get('first').cloneNode(true);
+second.id='second';
+second.querySelector('.sheet').insertAdjacentHTML('beforeend','<strong class="stamp">Duplicate</strong>');
+get('first').after(second);
+const source=[['L-203','Moss Paper',240],['L-204','Fernway Supply',480],['L-204','Fernway Supply',480]];
+const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+const originalCopy=get('description').textContent;
+let excluded=false;
+function rows(){return source.slice(0,excluded?2:3)}
+function render(){
+ document.body.classList.toggle('clean',excluded);
+ get('description').textContent=excluded?'One $480 charge stays in the CSV. Both original entries stay in view.':originalCopy;
+ get('label').textContent=excluded?'Keep both':'Exclude repeat';
+ get('delta').textContent=excluded?'$720 · $480 excluded':'$1,200 → $720';
+ get('note').textContent=excluded?'Original entries unchanged':'Includes one possible repeat';
+ get('count').textContent=rows().length+' rows · Sample data';
+ get('total').textContent=money.format(rows().reduce((sum,row)=>sum+row[2],0));
+ second.querySelector('.stamp').textContent=excluded?'Excluded':'Duplicate';
+ const body=document.querySelector('tbody');
+ body.replaceChildren();
+ source.forEach(([ref,name,value],i)=>{
+  const tr=body.insertRow();
+  for(const item of [ref,name,i===2?(excluded?'Excluded':'Repeat'):'Included',money.format(value)])tr.insertCell().textContent=item;
+  if(i===2)tr.lastChild.className='excluded';
+ });
+}
+get('toggle').onclick=()=>{excluded=!excluded;render()};
+get('export').onclick=()=>{
+ const csv='Invoice,Supplier,Amount\r\n'+rows().map(([id,name,value])=>[id,name,value.toFixed(2)].join(',')+'\r\n').join('');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+ a.download='ledgerleaf.csv';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+render();
+</script>
+</html>

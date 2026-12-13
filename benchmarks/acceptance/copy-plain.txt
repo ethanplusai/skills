@@ -1,0 +1,3 @@
+Spot duplicate invoices before they cost you.
+Ledgerleaf checks your invoices offline, on your own computer, and shows you a read-only preview. Nothing changes until you confirm. $12/month.
+See the preview
