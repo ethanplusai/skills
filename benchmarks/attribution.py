@@ -12,12 +12,12 @@ PREFIX = "skills/seobird-seo/"
 OPTIONS_V4 = dict(OPTIONS, num_predict=96)
 
 
-def bank():
-    return [line.split("|") for line in (DIR / "cases.txt").read_text().splitlines()
+def bank(file="cases.txt"):
+    return [line.split("|") for line in (DIR / file).read_text().splitlines()
             if line and not line.startswith("#")]
 
 
-def jobs():
+def jobs(file="cases.txt"):
     for arm, sha in REVS.items():
         guide = "\n".join(git(HERE, sha, PREFIX + path) for path in
                           ["SKILL.md", "references/ai-visibility.md"])
@@ -29,7 +29,7 @@ def jobs():
                     "brand names from the prose. Include competitors. Use [] for no positive advice.")
             fields = {"picks": {"type": "array", "items": {"type": "string"}}}
         schema = dict(type="object", properties=fields, required=list(fields), additionalProperties=False)
-        for i, (target, prose, links, _) in enumerate(bank(), 1):
+        for i, (target, prose, links, _) in enumerate(bank(file), 1):
             evidence = dict(target=target, answer=prose, links=links.split())
             prompt = "\n\n".join([guide, task, json.dumps(evidence, ensure_ascii=False)])
             for rep in range(1, 4):
@@ -82,11 +82,11 @@ def expected_group(base, keys):
     return group
 
 
-def evaluate(rows, calculators):
+def evaluate(rows, calculators, file="cases.txt"):
     from collections import defaultdict
     groups = defaultdict(list)
     results = []
-    cases = bank()
+    cases = bank(file)
     for row in rows:
         arm, i, rep = row["arm"], row["case"], row["repeat"]
         target, answer, links, key = cases[i-1]
@@ -100,7 +100,7 @@ def evaluate(rows, calculators):
             if not isinstance(fields, dict) or set(fields) != required:
                 raise ValueError("Wrong response shape")
             item.update(fields)
-            if arm == "revised":
+            if arm != "previous":
                 item["answer"] = answer
             group, = calculators[arm]([json.dumps(item)], *args)
             actual = "".join(str(group[k]["count"]) for k in FLAGS)

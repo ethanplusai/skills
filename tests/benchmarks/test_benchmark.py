@@ -167,3 +167,15 @@ class Benchmark(unittest.TestCase):
             data = a.evaluate(rows, {"revised": lambda *_: []})
             self.assertEqual(data["results"][0]["actual"], "???")
             self.assertFalse(data["panels"][0]["correct"])
+
+    def test_focused_decisions(self):
+        import attribution as a
+        data = json.loads((a.DIR / "focused-scores.json").read_text())
+        for name, file, size, hits in [("focused", "cases.txt", 72, 63), ("fresh", "fresh.txt", 60, 48)]:
+            cases = a.bank(file)
+            rows = data[name]["results"]
+            self.assertEqual(len(rows), size)
+            self.assertEqual(sum(r["expected"] == r["actual"] for r in rows), hits)
+            self.assertEqual(sum(p["correct"] for p in data[name]["panels"]), hits)
+            for row in rows:
+                self.assertEqual(row["expected"], cases[row["case"]-1][-1])
