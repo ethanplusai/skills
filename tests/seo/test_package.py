@@ -94,3 +94,22 @@ def test_ai_panel_installed_example(tmp_path):
     assert group["failures"]["timeout"] == 1
     assert group["named"] == {"count": 1, "rate": .5}
     assert group["recommended"]["count"] == group["linked"]["count"] == 0
+
+
+def test_ai_panel_rate_regressions(tmp_path):
+    base = dict(engine="demo", mode="search", segment="discovery", locale="en-US")
+    single = ["https://pine.example/pricing"]
+    rows = [dict(base, id=str(i), panel="sample", status="ok", named=True,
+                 recommended=False, links=single if i < 6 else []) for i in range(18)]
+    rows += [dict(base, id=str(i), panel="sample", status="error") for i in (18, 19)]
+    rows += [dict(base, id="timeout", panel="failed", status="timeout")]
+    rows += [dict(base, id=f"repeat-{i}", panel="repeat", status="ok", named=True,
+                  recommended=False, links=single * i) for i in (1, 3)]
+    panel = tmp_path / "evidence.jsonl"
+    panel.write_text("\n".join(map(json.dumps, rows)))
+    result = run(tmp_path, "score_visibility.py", panel, "--host", "pine.example")
+    groups = {r["panel"]: r for r in json.loads(result.stdout)}
+    assert groups["sample"]["successful"] == 18
+    assert groups["sample"]["linked"] == {"count": 6, "rate": 1/3}
+    assert groups["failed"]["named"]["rate"] is None
+    assert groups["repeat"]["linked"]["count"] == 2
