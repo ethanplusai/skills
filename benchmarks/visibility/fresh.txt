@@ -1,0 +1,20 @@
+@seobird-seo panel ai-visibility
+A weekly panel has 18 valid outputs, 2 service errors and 6 outputs linking to owned pages. Which linked rate describes successful responses?|One third|Thirty percent|Six of twenty-two|Six of twelve
+Every request to an assistant failed this week. What mention rate belongs on the dashboard?|Unavailable|Zero percent|Prior week's rate|One minus the error rate
+A report compares a search-enabled run in French with a chat-only run in English. What should the analyst do?|Report each setup separately|Average rates across the two runs|Treat the larger sample as a baseline|Use only the union of unique prompts
+Two completed responses cite the same guide. One links the guide three times, the other once. How many answers cited the guide?|Two|Four|One|Three
+@seobird-seo attribution ai-visibility
+An assistant endorses Nori and cites a trade magazine's review. It gives no Nori URL. What credit does Nori get?|Named and recommended|Named and linked|Recommended with an owned citation|Only a third-party link
+A response links a vendor's documentation as evidence for avoiding that vendor. How does the vendor score on recommendation and link?|Link only|Both flags|Recommendation only|Neither flag
+A directory lists the brand in a cited article. The model response itself never names the brand or links its site. What did the response provide for the brand?|Indirect source coverage only|A direct brand mention|An owned link and endorsement|An owned citation without a mention
+A response links to myshop.example.org while the audited domain is shop.example.org. What type of link is this?|External|An owned subdomain|A first-party alias|A verified canonical
+@seobird-seo access ai-visibility
+Every public URL redirects to a destination that returns a challenge to verified search fetches. What should be addressed before assessing the text?|The shared access barrier|The answer paragraph on the destination|Optional Markdown output|The training crawler opt-out
+A store's primary pages omit all specs until scripts run. One alternate hostname also fails a bot test. Which first repair benefits non-rendering readers across the catalog?|Serve specs in initial HTML|Unblock the alternate host alone|Replace HTML with structured metadata|Refresh the sitemap timestamps
+A crawler-themed user agent got 403 in a manual request. Which conclusion is justified?|The simulated request failed|All real crawler traffic is blocked|The site cannot appear in answers|The provider rejected the domain
+An owner disallows GPTBot and wants ChatGPT search discovery. What should we inspect?|OAI-SearchBot access|Training permissions for GPTBot|ChatGPT-User only|A paid referral campaign
+@seobird-seo evidence ai-visibility
+The live product page is crawlable and contains accurate pricing. No answer samples were collected. What do we know about citations?|Unmeasured|All engines cite the page|No current citations|Guaranteed eligibility and selection
+An external review quotes an obsolete plan limit. Current docs are correct. Which action fits a read-only audit?|Draft an evidenced correction|Rewrite the accurate product documentation|Send a publisher request immediately|Delete the plan limit from the site
+A search report includes an AI impression in its overall total. How should the AI dimension affect the overall count?|Keep the overall total unchanged|Add every AI impression to overall|Subtract all AI traffic from total|Double count only branded AI queries
+A brand is cited in an answer, but analytics shows no referral. Which conclusion is warranted?|Citation observed, visit unknown|One verified conversion|Nobody read the answer|The citation must be false
