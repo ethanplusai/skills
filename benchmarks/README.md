@@ -1,5 +1,7 @@
 # How we test skills
 
+[Three-model advice comparison](visibility-models/README.md) reports 288 decisions across Claude, Qwen and Andy. It includes no-guide controls for the advice step, brand rate errors and an exploratory review queue.
+
 [Transcript scoring](visibility-workflow/README.md) compares the two original workflows. [Target-specific follow-up](visibility-workflow/focused.md) reports 80% on 20 fresh decisions with three repetitions.
 
 [Unseen AI visibility questions](visibility-v3/README.md) compares two pinned guides and a no-guide control on 20 new questions. Both guides scored 42/60, below the 54/60 target. Attribution and panel math accounted for 14 of 18 revised misses. Access fell from 15 to 13 correct. Generate the dashboard with `python3 benchmarks/dashboard.py benchmarks/visibility-v3 /tmp/visibility-v3.html --visibility`. The [calculator regressions](https://github.com/ethanplusai/skills/blob/117cc6c/tests/seo/test_package.py) exercise the installed script separately on reviewed JSONL records. Run `npm run test:skills` at that revision to check them.

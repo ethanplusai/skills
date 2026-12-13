@@ -31,6 +31,16 @@ Each brand has eight answers and one timeout. One wrong decision shifts the rate
 | claude-opus-5-5 | previous | 50.0% | 50.0% | 50.0% | 50.0% |
 | claude-opus-5-5 | revised | 50.0% | 50.0% | 50.0% | 50.0% |
 
+## Exploratory second review
+
+After seeing the results we tested a review rule using the same outputs. Flag any disagreement or invalid result between previous and revised. The [skill](https://github.com/ethanplusai/skills/tree/874d66e) retains the previous question first. A shared error still needs human review. No human corrections are counted.
+
+| Model | Flagged for review | Previous errors caught | Errors outside queue |
+| --- | ---: | ---: | ---: |
+| qwen3:8b | 6/32 | 3 of 4 | 1 |
+| sweaterdog/andy-4:micro-q8_0 | 15/32 | 9 of 15 | 6 |
+| claude-opus-5-5 | 0/32 | 0 of 0 | 0 |
+
 ## Interpretation and replay
 
 A decision requires correct mention, positive advice and owned link. Invalid decisions include picks absent from the prose. The two local models use Ollama with constrained JSON. Claude Code uses the authenticated default model with tools disabled and its own sampling defaults. Compare conditions within each model. The same author wrote cases and instructions. This isolates one classification step and does not measure live search visibility or general SEO performance.

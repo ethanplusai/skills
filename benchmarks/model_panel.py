@@ -2,7 +2,6 @@
 import argparse
 import json
 from pathlib import Path
-import runpy
 import subprocess
 import tempfile
 

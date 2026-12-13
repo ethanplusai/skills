@@ -111,6 +111,17 @@ def render(data):
                          f"{actual.count('???')} | {', '.join(wrong) or 'None'} |")
             cells = ["Withheld" if v is None else f"{v:.1%}" for v in (record["rates"][n] for n in names)]
             rates.append(f"| {label} | {arm} | " + " | ".join(cells)+" |")
+    rates += ["", "## Exploratory second review", "",
+              "After seeing the results we tested a review rule using the same outputs. "
+              "Flag any disagreement or invalid result between previous and revised. The [skill](https://github.com/ethanplusai/skills/tree/874d66e) retains the previous question first. "
+              "A shared error still needs human review. No human corrections are counted.", "",
+              "| Model | Flagged for review | Previous errors caught | Errors outside queue |",
+              "| --- | ---: | ---: | ---: |"]
+    for model, label in MODELS.items():
+        left, right = (data[model][arm]["triples"] for arm in ARMS[1:])
+        queue = {i for i, (a,b) in enumerate(zip(left,right)) if a != b or a == "???"}
+        errors = {i for i, (a,b) in enumerate(zip(left,truth)) if a != b}
+        rates.append(f"| {label} | {len(queue)}/32 | {len(queue & errors)} of {len(errors)} | {len(errors - queue)} |")
     lines += rates + ["", "## Interpretation and replay", "",
              "A decision requires correct mention, positive advice and owned link. Invalid decisions include picks absent from the prose. "
              "The two local models use Ollama with constrained JSON. Claude Code uses the authenticated default model with tools disabled and its own sampling defaults. "

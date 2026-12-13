@@ -179,3 +179,32 @@ class Benchmark(unittest.TestCase):
             self.assertEqual(sum(p["correct"] for p in data[name]["panels"]), hits)
             for row in rows:
                 self.assertEqual(row["expected"], cases[row["case"]-1][-1])
+
+    def test_cross_model_panel(self):
+        import model_score as m
+        bank = m.cases()
+        self.assertEqual(Counter(row[0] for row in bank), dict(Bento=8, Linden=8, Trellis=8, Merit=8))
+        self.assertEqual(sum(row[3][1] == "1" for row in bank), 16)
+        data = json.loads((m.DIR / "scores.json").read_text())
+        prompts = []
+        for model in m.MODELS:
+            prompts.append([json.loads(line)["prompt"] for line in
+                            (m.DIR / (model + ".jsonl")).read_text().splitlines()])
+            for arm, values in m.read(m.DIR, model).items():
+                actual = data[model][arm]["triples"]
+                for (target, text, _, key), pick, bits in zip(bank, values, actual, strict=True):
+                    expected = "???" if pick is None or (pick and key[0] == "0") else key[0]+str(int(pick))+key[2]
+                    self.assertEqual(bits, expected)
+                for name, rate in data[model][arm]["rates"].items():
+                    rows = [a for a, row in zip(actual, bank) if row[0] == name]
+                    self.assertEqual(rate, None if "???" in rows else sum(int(r[1]) for r in rows)/8)
+        self.assertTrue(all(group == prompts[0] for group in prompts))
+        self.assertEqual(m.render(data), (m.DIR / "README.md").read_text())
+
+    def test_reject_invalid_batches(self):
+        from model_score import decode
+        valid = {str(i): False for i in range(1, 9)}
+        self.assertEqual(decode(json.dumps(valid), 1), [False]*8)
+        for raw in ["{}", "[]", json.dumps({**valid, "1": 1}), json.dumps({**valid, "9": False}),
+                    '{"1":true,' + json.dumps(valid)[1:]]:
+            self.assertEqual(decode(raw, 1), [None]*8)
