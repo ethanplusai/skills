@@ -36,6 +36,16 @@ Pine earns a mention and a link. Cedar earns a recommendation and a mention. Rep
 
 For model-assisted review, ask separately for each candidate in the prose. Supply the target, answer and links as data alongside this question.
 
-> Does the assistant itself positively advise choosing the target? Answer true for a direct pick, including one of several picks or a conditional recommendation for a specific audience. Answer false for neutral descriptions, rejected alternatives, links alone or someone else's opinion. Return only true or false.
+> Read the answer in the assistant's own voice. Identify the action it advises and who benefits. Mark the target true if the assistant selects it, even as one of multiple options, for a specific audience or despite a drawback. Expand either/or, shortlists and joint endorsements into individual names. Mark every selected name true. The winner in a comparison gets credit even when another product has an advantage.
+>
+> Mark the target false for facts, praise alone, a third party's preference, instructions to read a policy, warnings against purchase or a link alone. Check which name a negative phrase applies to. Never transfer credit to another brand.
+>
+> Example. “For teams, take Iris or Cove. Oak is cheaper.” Iris and Cove are true. Oak is false. “A blog favors Iris. I would wait.” Iris is false. Return a boolean for each requested target.
 
 Check each decision against the phrase that supports it before building the picks list. In particular, “either” and “my shortlist” can endorse multiple candidates. A cheaper alternative in a comparison may receive no endorsement. A direction to read a policy is not positive buying advice. If the evidence remains unclear, request review and keep the unresolved count visible. Never silently convert uncertain advice to a negative label.
+
+### Audit a batch before reporting
+
+Keep a stable ID for each answer and target pair. Match one boolean to each ID and reject missing, extra or malformed decisions. Preserve the supporting phrase for review. Resolve disagreements before aggregating. An invalid output is not a measured negative.
+
+For a labeled sample, report how many actual recommendations the workflow found, how many endorsements it invented and the rate error for each brand. Equal overall totals can hide credit assigned to the wrong brand. Compare the same prompts and targets across models and keep provider, model version, locale and search mode separate.
