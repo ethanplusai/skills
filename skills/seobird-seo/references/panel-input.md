@@ -34,7 +34,15 @@ Pine earns a mention and a link. Cedar earns a recommendation and a mention. Rep
 
 ### Review advice one brand at a time
 
-For model-assisted review, ask separately for each candidate in the prose. Supply the target, answer and links as data alongside this question.
+For unambiguous text mode, start with the same input rows as above but omit picks. Supply every verified alias. Keep the original file private.
+
+```sh
+python3 "<skill folder>/scripts/score_visibility.py" raw.jsonl --brand Pine --host pine.example --prepare-review
+```
+
+Review each returned item separately. Only target names and visible prose accompany the ID. Keep links for the final calculator. Inspect absent IDs for missing aliases or implied references before assigning empty picks. If names are ambiguous, use manual review instead. Failed IDs remain failures. No provisional rates are released.
+
+Ask the question below in a fresh context with one answer. Preserve the actual supporting words alongside each ID for human review. A model can quote a phrase correctly and still attribute the opinion to the wrong speaker. If it returns anything except a boolean, set that item aside for review. Never treat an object containing false as a positive result.
 
 > Does the assistant itself positively advise choosing the target? Answer true for a direct pick, including one of several picks or a conditional recommendation for a specific audience. Answer false for neutral descriptions, rejected alternatives, links alone or someone else's opinion. Return only true or false.
 

@@ -144,6 +144,36 @@ def reviewed_score(primary, secondary, hosts, brands, include_ids):
     return result
 
 
+def prepare_review(lines, hosts, brands):
+    """Separate explicit names from advice without publishing provisional rates."""
+    if not brands:
+        raise ValueError("review preparation requires --brand")
+    aliases = {normalize(name) for name in brands}
+    queue = {"review": [], "absent": [], "failed": []}
+
+    def validated_rows():
+        for number, line in enumerate(lines, 1):
+            if not line.strip():
+                continue
+            row = json.loads(line, object_pairs_hook=unique_fields)
+            if not isinstance(row, dict) or "picks" in row or MANUAL.intersection(row):
+                raise ValueError(f"line {number}: expected unreviewed answer data")
+            if row.get("status") == "ok":
+                row["picks"] = []
+            yield json.dumps(row)
+            # The shared scorer has now validated this row, including ID and links.
+            uid = row["id"].strip()
+            if row["status"] != "ok":
+                queue["failed"].append(uid)
+            elif signals(row, aliases)[0]:
+                queue["review"].append(dict(id=uid, target=brands, answer=row["answer"]))
+            else:
+                queue["absent"].append(uid)
+
+    score(validated_rows(), hosts, brands)
+    return queue
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("panel", type=Path)
@@ -154,10 +184,16 @@ if __name__ == "__main__":
                         help="include matching and failed answer IDs for local reconciliation")
     parser.add_argument("--review-against", type=Path,
                         help="withhold rates if a second review disagrees for this target")
+    parser.add_argument("--prepare-review", action="store_true",
+                        help="queue explicit brand matches for review without links or rates")
     args = parser.parse_args()
     try:
         with args.panel.open(encoding="utf-8-sig") as lines:
-            if args.review_against:
+            if args.prepare_review:
+                if args.review_against or args.include_ids:
+                    raise ValueError("prepare reviews separately from scoring")
+                result = prepare_review(lines, args.host, args.brand)
+            elif args.review_against:
                 if args.panel.samefile(args.review_against):
                     raise ValueError("use a separate review file")
                 with args.review_against.open(encoding="utf-8-sig") as other:

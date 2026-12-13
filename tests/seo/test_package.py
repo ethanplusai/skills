@@ -173,3 +173,24 @@ def test_secondary_review_holds_rates_on_disagreement(tmp_path):
     b.write_text(raw)
     verified, = json.loads(run(tmp_path, "score_visibility.py", *args).stdout)
     assert verified["recommended"]["rate"] == 0
+
+
+def test_prepare_advice_queue(tmp_path):
+    base = dict(panel="demo", engine="local", mode="offline", locale="en-US", segment="discovery")
+    rows = [dict(base, id=str(i), status="ok", answer=text, links=["https://pine.example"])
+            for i,text in enumerate(["Pinewood is good.", "Do not use PINE.", "Try Fir Tree."])]
+    rows.append(dict(base, id="3", status="timeout"))
+    path = tmp_path/"raw.jsonl"
+    path.write_text("\n".join(map(json.dumps,rows)))
+    args = ("score_visibility.py", path, "--host", "pine.example", "--prepare-review")
+    run(tmp_path, *args, success=False)
+    args += ("--brand", "Pine", "--brand", "Fir Tree")
+    result = run(tmp_path, *args)
+    assert json.loads(result.stdout) == {
+        "absent": ["0"], "failed": ["3"],
+        "review": [dict(id=str(i),target=["Pine","Fir Tree"],answer=rows[i]["answer"]) for i in (1,2)]}
+    run(tmp_path, *args, "--review-against", path, success=False)
+    for bad in [rows[0], dict(rows[0], id="4", picks=[]),
+                dict(rows[0], id="4", links=["bad"]), dict(rows[3], id="4", answer="Pine")]:
+        path.write_text("\n".join(map(json.dumps,rows+[bad])))
+        assert not run(tmp_path, *args, success=False).stdout
