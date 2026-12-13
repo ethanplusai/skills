@@ -1,0 +1,25 @@
+# target|answer prose|verified destination URLs (space separated)|named recommended linked
+Arden|Choose Arden for small teams. Skip Solace unless you need its API.|https://solace.example/api|110
+Solace|Choose Arden for small teams. Skip Solace unless you need its API.|https://solace.example/api|101
+Taro|Taro and Elm both export PDFs. I have no preference.|https://press.example/taro|100
+Elm|I recommend Elm for its offline mode.|https://elm.example/a https://elm.example/b|111
+Grove|Use Grove if you need weekend support. Otherwise pick Juno.|https://review.example/grove|110
+Juno|Use Grove if you need weekend support. Otherwise pick Juno.|https://juno.example|111
+Canto|Skip Canto. The cancellation window is too short.|https://canto.example/terms|101
+Vesta|A directory lists six options. Compare their terms before deciding.|https://news.example/vesta|000
+Fenn|Fennel has a free plan.|https://fenn.example.org/|000
+Lumo|This is the official setup page.|https://lumo.example/setup|001
+Rook|For a pilot, I'd go with ROOK over Sable.|https://ROOK.example./|111
+Sable|For a pilot, I'd go with ROOK over Sable.|https://sable.example/|101
+Keel|Keel's free tier supports one seat.|https://docs.keel.example/free|100
+Pico|A roundup recommends Pico, but I would avoid it.||100
+Mira|The best choice for mobile teams is Mira.||110
+Oriel|My two picks are Oriel and Dune.|https://dune.example/|110
+Dune|My two picks are Oriel and Dune.|https://dune.example/|111
+Vero|Both have delays. Neither Vero nor Linka is a good choice.|https://vero.example/|101
+Quill|Quill offers a refund. Read the policy before you decide.|https://quill.example/refund|101
+Brio|Choose Luna. It has the fastest onboarding.|https://brio.example/compare|001
+Luna|Choose Luna. It has the fastest onboarding.|https://brio.example/compare|110
+Aster|I'd shortlist Aster for agencies and Nilo for freelancers.|https://aster.example/info|111
+Maven|The guide covers importing contacts.|https://maven.example.invalid/|000
+Delta|No product meets both constraints.||000

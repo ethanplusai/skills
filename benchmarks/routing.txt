@@ -1,0 +1,13 @@
+# Skill | in scope | neighboring request that should stay out of scope
+seobird-seo|Diagnose the loss of organic landing clicks in my Search Console exports.|Analyze a loss of paid newsletter opens from these campaign exports.
+pre-launch|Check our repo and production build for launch blockers before we switch domains.|Review this deployed site's live HTTP responses without access to its repo.
+launch-audit|Crawl our staging URL for broken navigation and redirect gaps before cutover.|Review a local build script for style without visiting a website.
+post-launch|DNS switched this morning. Check propagation and compare production against the baseline.|Check a local feature branch for blockers before deployment.
+on-brand|Rewrite these onboarding emails to follow our existing brand guide.|Count the lines in a supplied brand guide without editing it.
+design-taste|Use these three reference sites to redesign the first screen of a new product.|List the HTTP status codes of these three sites without design recommendations.
+generate-image|Create an original editorial image for my article on ceramics.|Calculate the aspect ratio of a 1200 by 630 image.
+anywhere|Save our chosen deployment region and the reason to Anywhere for tomorrow.|Explain what the English word anywhere means in this sentence.
+conductor|List the running Codex and Claude coding sessions and show the last turns of one.|List open pull requests from GitHub and their CI results.
+conductor-digest|Give me a morning summary of my coding sessions with anything waiting on me first.|Summarize yesterday's sales meetings by client.
+conductor-watch|Wait for the coding session I just messaged to answer and return its reply.|Send a note to that session and return immediately without waiting.
+conductor-worktree|Start a new coding session in a separate git worktree for an isolated experiment.|Report the current branch name and do not create anything.

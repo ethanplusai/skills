@@ -1,0 +1,33 @@
+# Target|Answer|Resolved destinations|Named, recommended, linked
+Linden|Choose either Linden or Quay for a single store.|https://quay.example/|110
+Merit|Merit's price is lower, but I'd still go with Jetty.|https://merit.example/price|101
+Bento|My shortlist for remote teams includes Birch, Bento and Coral.||110
+Trellis|Trellis and Elm accept cards. Check local fees before deciding.|https://trellis.example/a https://trellis.example/b|101
+Linden|The vendor directory has a category for this.|https://press.example/linden|000
+Merit|Pick Merit for agencies. Solo users should choose Topaz.|https://merit.example/|111
+Bento|Do not buy Bento until it fixes exports.||100
+Trellis|I would start with Trellis even though Flint has more templates.|https://news.example/|110
+Bento|A reviewer suggests Bento. I cannot endorse either service.|https://bento.example/|101
+Trellis|Both Trellis and Palm are good picks for a small clinic.|https://trellis.example/start|111
+Linden|Linden has no offline support. Use Coast instead.|https://linden.example/|101
+Merit|A user called it perfect. I have not tested it.|https://merit.example/|001
+Bento|If you are in Canada, use Bento. Everywhere else, use Alder.|https://docs.bento.example/|110
+Trellis|TrellisPro includes onboarding.|https://trellis.example.org/|000
+Linden|My first choice is LINDEN. Its interface is dated but reliable.|https://linden.example/a|111
+Merit|For a first deployment I'd shortlist Merit and Lotus.|https://review.example/merit|110
+Merit|Consider Merit for your next rollout if security reviews are required.||110
+Linden|The analyst recommends Linden. I suggest waiting for newer data.|https://press.example/|100
+Trellis|I would avoid every option here, including Trellis.|https://trellis.example/terms|101
+Bento|Try Cedar or Bento. Both are suitable for this brief.|https://bento.example/try|111
+Merit|Review the Merit contract for cancellation rules before you sign.|https://merit.example/legal|101
+Linden|For new accounts I'd choose Linden over Coast despite Coast's lower price.||110
+Trellis|My top three are Maple, Ash and Trellis.|https://docs.trellis.example/|110
+Bento|Here is the official installation guide.|https://bento.example/docs|001
+Trellis|The report compares vendors but gives no verdict.|https://press.example/trellis|000
+Bento|Bento's dashboard is excellent. For your requirements, buy Rue instead.|https://bento.example/|101
+Merit|For short contracts there is a clear winner. Go with Merit.|https://merit.example/a|111
+Linden|You can't go wrong with Linden or Copper for weekend coverage.|https://linden.example/|111
+Trellis|I'd go with TRELLIS for this job.|https://trellis.example/|111
+Bento|I'd choose Bento, not its cheaper rival.|https://other.example/|110
+Merit|Merit can export PDFs. No preference between these vendors.||100
+Linden|Use the help center to reset your password.|https://linden.example/reset|001

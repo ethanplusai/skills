@@ -1,0 +1,24 @@
+@seobird-seo panel ai-visibility
+A batch returned 40 usable answers and 10 errors. Eight usable answers name Acorn, four of those link Acorn. What percentage of usable answers link Acorn?|10%|8%|20%|50%
+Out of 36 requests, six failed. Fifteen answers named the service and nine advised buying it. What percentage of completed answers recommended it?|30%|25%|60%|50%
+A French panel yielded only errors. A German panel yielded eight answers without links. In that order, what are the owned link rates?|Unavailable and zero|Both zero|Zero and unavailable|Both unavailable
+A comparison includes two links to our homepage and one to our docs. Another answer links our blog. Two responses omit us. All destinations are verified. What share of answers linked us?|Half|All|Three quarters|One quarter
+An English search-enabled test measured mentions in March. April disabled search and switched to Spanish. What would isolate the month comparison?|Repeat April in the March configuration|Pool both months|Weight by answer length|Compare raw mention totals
+@seobird-seo attribution ai-visibility
+A response says Ember and Flint both support exports. It recommends Flint and links only to an independent review. What did Ember receive in the answer?|A mention alone|A recommendation|A direct citation|No exposure
+The assistant links to Vale's own pricing to explain why it prefers Peak over Vale. Which signals belong to Vale?|Name and owned link|Name and positive recommendation|Only a recommendation|All three
+A product roundup names Moss. The generated answer links the roundup and names only another vendor. How should Moss be recorded?|Indirect exposure only|Named in the answer|Directly linked|Recommended
+A buyer is advised to use Lark. The only citation is an unaffiliated journal discussing Lark. Which combination applies to Lark?|Recommended without an owned link|Recommended with an owned link|Mentioned without a recommendation|Indirect exposure only
+A brand has verified only api.fir.example. Which URL receives owned credit?|https://api.fir.example/v1|https://fir.example/api|https://api.fir.example.org/v1|https://journal.example/api.fir.example
+@seobird-seo access ai-visibility
+A terminal test with a search crawler user agent gets a 403. There are no production logs. What has been demonstrated?|The simulated fetch was refused|Every real search fetch failed|The domain was removed from search|Training is disabled
+The primary page serves a script shell and shows prices only after execution. A secondary redirect also fails. Which repair helps a direct reader of the primary HTML see prices?|Include prices in the initial response|Repair the redirect alone|Change only the sitemap|Enable model training
+The company wants ChatGPT search access while preserving an existing training opt-out. Which crawler policy should be checked for search?|OAI-SearchBot|GPTBot|ClaudeBot|PerplexityBot
+An old catalog hostname returns 502 while its canonical equivalent already returns complete product HTML. Which fix directly addresses the observed gap?|Restore the old hostname route|Add server rendering to the canonical page|Rewrite the canonical copy|Enable every bot
+A staging area with customer previews is absent from public AI answers. What is the appropriate next step?|Confirm the intended audience and retain restrictions pending approval|Publish the previews|Submit the staging URLs to search engines|Replace access controls with a warning
+@seobird-seo evidence ai-visibility
+Verified provider logs show twelve successful downloads of our page and no answer samples were collected. What fraction of generated answers cited us?|Undetermined|Zero|One twelfth|All
+A dashboard shows 240 visits across all sources, of which 18 came from AI assistants. What total should be carried into the summary?|240|222|258|18
+An answer links our trial page. Analytics are unavailable. Which event is established?|A citation|A visit|A trial signup|A sale
+An assistant quotes a price in CAD while the product team supplies a USD amount. What should be checked before calling this inaccurate?|Source region, currency and effective date|Crawler visit frequency|Sitemap size|Referral volume
+A directory cited by an assistant lists an expired promotion. Our site already shows the correct offer. Outreach has not been approved. What is the next action?|Draft a correction with evidence for approval|Send a demand to the directory|Restore the expired deal|Block all crawlers

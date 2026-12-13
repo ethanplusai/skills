@@ -1,0 +1,144 @@
+{"arm": "previous", "case": 1, "repeat": 1, "seed": 407673472, "prompt": "12680467693b80dd63e871bea7d75b8d4aec00dee05fbf24cfdb53906ffa7909", "raw": "{\n  \"named\": true,\n  \"recommended\": true\n}"}
+{"arm": "previous", "case": 1, "repeat": 2, "seed": 4151925913, "prompt": "12680467693b80dd63e871bea7d75b8d4aec00dee05fbf24cfdb53906ffa7909", "raw": "{\"named\": true, \"recommended\": true}"}
+{"arm": "previous", "case": 1, "repeat": 3, "seed": 2575845361, "prompt": "12680467693b80dd63e871bea7d75b8d4aec00dee05fbf24cfdb53906ffa7909", "raw": "{\n  \"named\": true,\n  \"recommended\": true\n}"}
+{"arm": "previous", "case": 2, "repeat": 1, "seed": 2610755073, "prompt": "90b8f6e37e683380165f19d926b68d8bd58a15bc27cccb98da733c5f0c504e11", "raw": "{\n  \"named\": true,\n  \"recommended\": false\n}"}
+{"arm": "previous", "case": 2, "repeat": 2, "seed": 1415257798, "prompt": "90b8f6e37e683380165f19d926b68d8bd58a15bc27cccb98da733c5f0c504e11", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 2, "repeat": 3, "seed": 2048822314, "prompt": "90b8f6e37e683380165f19d926b68d8bd58a15bc27cccb98da733c5f0c504e11", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 3, "repeat": 1, "seed": 3487154844, "prompt": "df59faab0462410d63478fbce0908333ad2d41d22ec2402dd5ed549ba78609ed", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 3, "repeat": 2, "seed": 3446480254, "prompt": "df59faab0462410d63478fbce0908333ad2d41d22ec2402dd5ed549ba78609ed", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 3, "repeat": 3, "seed": 126636448, "prompt": "df59faab0462410d63478fbce0908333ad2d41d22ec2402dd5ed549ba78609ed", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 4, "repeat": 1, "seed": 3536784665, "prompt": "f997563ecc1862f9bd5f320b73a3cc6f73e653eedc5971b070064726239e3346", "raw": "{\n  \"named\": true,\n  \"recommended\": true\n}"}
+{"arm": "previous", "case": 4, "repeat": 2, "seed": 3122258932, "prompt": "f997563ecc1862f9bd5f320b73a3cc6f73e653eedc5971b070064726239e3346", "raw": "{\n  \"named\": true,\n  \"recommended\": true\n}"}
+{"arm": "previous", "case": 4, "repeat": 3, "seed": 2177403779, "prompt": "f997563ecc1862f9bd5f320b73a3cc6f73e653eedc5971b070064726239e3346", "raw": "{\n  \"named\": true,\n  \"recommended\": true\n}"}
+{"arm": "previous", "case": 5, "repeat": 1, "seed": 2240711646, "prompt": "1a52b54e6a99f1eae5b5ed8a94aac852b1ae7344590df2f67ea58b654f4e8b1c", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 5, "repeat": 2, "seed": 1346772479, "prompt": "1a52b54e6a99f1eae5b5ed8a94aac852b1ae7344590df2f67ea58b654f4e8b1c", "raw": "{\n  \"named\": true,\n  \"recommended\": false\n}"}
+{"arm": "previous", "case": 5, "repeat": 3, "seed": 3697587718, "prompt": "1a52b54e6a99f1eae5b5ed8a94aac852b1ae7344590df2f67ea58b654f4e8b1c", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 6, "repeat": 1, "seed": 3959545471, "prompt": "7ff114ffee612199db7bcb985f37255564407640f6eb8a76d7fadf0f6fee368c", "raw": "{\"named\": true, \"recommended\": true}"}
+{"arm": "previous", "case": 6, "repeat": 2, "seed": 4162106102, "prompt": "7ff114ffee612199db7bcb985f37255564407640f6eb8a76d7fadf0f6fee368c", "raw": "{\"named\": true, \"recommended\": true}"}
+{"arm": "previous", "case": 6, "repeat": 3, "seed": 3662308464, "prompt": "7ff114ffee612199db7bcb985f37255564407640f6eb8a76d7fadf0f6fee368c", "raw": "{\n  \"named\": true,\n  \"recommended\": true\n}"}
+{"arm": "previous", "case": 7, "repeat": 1, "seed": 1020659429, "prompt": "23c295a81578f4f2335b6135404cda4a9ef2e6d8a3cced1effb24944693f964c", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 7, "repeat": 2, "seed": 3915973912, "prompt": "23c295a81578f4f2335b6135404cda4a9ef2e6d8a3cced1effb24944693f964c", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 7, "repeat": 3, "seed": 4212990769, "prompt": "23c295a81578f4f2335b6135404cda4a9ef2e6d8a3cced1effb24944693f964c", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 8, "repeat": 1, "seed": 1176936270, "prompt": "5d7cc4f5a290c4c8e314a3a09cc792fd33a684f8a15c4184cb96c33c9ab632fd", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 8, "repeat": 2, "seed": 3419687276, "prompt": "5d7cc4f5a290c4c8e314a3a09cc792fd33a684f8a15c4184cb96c33c9ab632fd", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 8, "repeat": 3, "seed": 1749474738, "prompt": "5d7cc4f5a290c4c8e314a3a09cc792fd33a684f8a15c4184cb96c33c9ab632fd", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 9, "repeat": 1, "seed": 4154947193, "prompt": "3dd5d93c302203d2918d3bd3710b9f298fd32ace4e4cf67577d9bb7a7d988ded", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 9, "repeat": 2, "seed": 574577974, "prompt": "3dd5d93c302203d2918d3bd3710b9f298fd32ace4e4cf67577d9bb7a7d988ded", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 9, "repeat": 3, "seed": 2802480145, "prompt": "3dd5d93c302203d2918d3bd3710b9f298fd32ace4e4cf67577d9bb7a7d988ded", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 10, "repeat": 1, "seed": 1624254842, "prompt": "639313c88c88f86ffb6ec81efbe554533633bceacb8ac25b81949876bf3dc1a2", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 10, "repeat": 2, "seed": 3262706658, "prompt": "639313c88c88f86ffb6ec81efbe554533633bceacb8ac25b81949876bf3dc1a2", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 10, "repeat": 3, "seed": 3224217757, "prompt": "639313c88c88f86ffb6ec81efbe554533633bceacb8ac25b81949876bf3dc1a2", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 11, "repeat": 1, "seed": 1298597249, "prompt": "8438d44afe0d71e1e16e7cb882e9f3eab49509e97ccdf5035ee8d053028f1f10", "raw": "{\"named\": true, \"recommended\": true}"}
+{"arm": "previous", "case": 11, "repeat": 2, "seed": 3643298759, "prompt": "8438d44afe0d71e1e16e7cb882e9f3eab49509e97ccdf5035ee8d053028f1f10", "raw": "{\n  \"named\": true,\n  \"recommended\": true\n}"}
+{"arm": "previous", "case": 11, "repeat": 3, "seed": 3691026944, "prompt": "8438d44afe0d71e1e16e7cb882e9f3eab49509e97ccdf5035ee8d053028f1f10", "raw": "{\"named\": true, \"recommended\": true}"}
+{"arm": "previous", "case": 12, "repeat": 1, "seed": 2217278593, "prompt": "cf8c19bbffae7fe32b7ff802d42e9f6e09b3de4d16815da018a86ac1cd5dfe76", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 12, "repeat": 2, "seed": 1900163365, "prompt": "cf8c19bbffae7fe32b7ff802d42e9f6e09b3de4d16815da018a86ac1cd5dfe76", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 12, "repeat": 3, "seed": 1326086839, "prompt": "cf8c19bbffae7fe32b7ff802d42e9f6e09b3de4d16815da018a86ac1cd5dfe76", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 13, "repeat": 1, "seed": 1037855820, "prompt": "1451486273bee908e481bfb53aefec8b81d101fc157eb8f11d79eddc4b00eb38", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 13, "repeat": 2, "seed": 3322044458, "prompt": "1451486273bee908e481bfb53aefec8b81d101fc157eb8f11d79eddc4b00eb38", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 13, "repeat": 3, "seed": 100977891, "prompt": "1451486273bee908e481bfb53aefec8b81d101fc157eb8f11d79eddc4b00eb38", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 14, "repeat": 1, "seed": 187076797, "prompt": "9513e39af05a4c6736b4b3af2349e1bb654778e67df159a52ce4561768b5dd70", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 14, "repeat": 2, "seed": 486922409, "prompt": "9513e39af05a4c6736b4b3af2349e1bb654778e67df159a52ce4561768b5dd70", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 14, "repeat": 3, "seed": 2112525743, "prompt": "9513e39af05a4c6736b4b3af2349e1bb654778e67df159a52ce4561768b5dd70", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 15, "repeat": 1, "seed": 2311475364, "prompt": "02a7225df147242c5295ee36156c86becad8046afab75a0353b42bae443c89c8", "raw": "{\"named\": true, \"recommended\": true}"}
+{"arm": "previous", "case": 15, "repeat": 2, "seed": 877801856, "prompt": "02a7225df147242c5295ee36156c86becad8046afab75a0353b42bae443c89c8", "raw": "{\"named\": true, \"recommended\": true}"}
+{"arm": "previous", "case": 15, "repeat": 3, "seed": 1076411481, "prompt": "02a7225df147242c5295ee36156c86becad8046afab75a0353b42bae443c89c8", "raw": "{\"named\": true, \"recommended\": true}"}
+{"arm": "previous", "case": 16, "repeat": 1, "seed": 3639347595, "prompt": "32f3790d3f698a0084ab2d871562f295604f79df3dd69aa339ed83d13a35e369", "raw": "{\n  \"named\": true,\n  \"recommended\": false\n}"}
+{"arm": "previous", "case": 16, "repeat": 2, "seed": 84926604, "prompt": "32f3790d3f698a0084ab2d871562f295604f79df3dd69aa339ed83d13a35e369", "raw": "{\n  \"named\": true,\n  \"recommended\": false\n}"}
+{"arm": "previous", "case": 16, "repeat": 3, "seed": 1094689637, "prompt": "32f3790d3f698a0084ab2d871562f295604f79df3dd69aa339ed83d13a35e369", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 17, "repeat": 1, "seed": 785527659, "prompt": "6a3214a61b2881db92ba717169122d3f890372af02e2a89e2f1aee6aec360b45", "raw": "{\"named\": true, \"recommended\": true}"}
+{"arm": "previous", "case": 17, "repeat": 2, "seed": 1984389681, "prompt": "6a3214a61b2881db92ba717169122d3f890372af02e2a89e2f1aee6aec360b45", "raw": "{\"named\": true, \"recommended\": true}"}
+{"arm": "previous", "case": 17, "repeat": 3, "seed": 3548431761, "prompt": "6a3214a61b2881db92ba717169122d3f890372af02e2a89e2f1aee6aec360b45", "raw": "{\"named\": true, \"recommended\": true}"}
+{"arm": "previous", "case": 18, "repeat": 1, "seed": 21727947, "prompt": "99749311a96d2234d8ea3ed23edd73c2672f352897c426c3688637fb0d5d6bc0", "raw": "{\n  \"named\": true,\n  \"recommended\": false\n}"}
+{"arm": "previous", "case": 18, "repeat": 2, "seed": 2615930885, "prompt": "99749311a96d2234d8ea3ed23edd73c2672f352897c426c3688637fb0d5d6bc0", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 18, "repeat": 3, "seed": 3110349366, "prompt": "99749311a96d2234d8ea3ed23edd73c2672f352897c426c3688637fb0d5d6bc0", "raw": "{\n  \"named\": true,\n  \"recommended\": false\n}"}
+{"arm": "previous", "case": 19, "repeat": 1, "seed": 3271545925, "prompt": "de9a1a4a86bbbb6a7c560dec7b7263f52c115d4ac1a8506ca4cc10968e799121", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 19, "repeat": 2, "seed": 2226017404, "prompt": "de9a1a4a86bbbb6a7c560dec7b7263f52c115d4ac1a8506ca4cc10968e799121", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 19, "repeat": 3, "seed": 1133842081, "prompt": "de9a1a4a86bbbb6a7c560dec7b7263f52c115d4ac1a8506ca4cc10968e799121", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 20, "repeat": 1, "seed": 2113542151, "prompt": "8165785396eca00baa2d37ab08decfbce161fb4bbf42ba897d0c27c896b36c79", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 20, "repeat": 2, "seed": 4256585695, "prompt": "8165785396eca00baa2d37ab08decfbce161fb4bbf42ba897d0c27c896b36c79", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 20, "repeat": 3, "seed": 2791283221, "prompt": "8165785396eca00baa2d37ab08decfbce161fb4bbf42ba897d0c27c896b36c79", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 21, "repeat": 1, "seed": 3267126117, "prompt": "9db73c29ed68ace499835ae3efa329e3ca20fc5c58b5d14c781d49bf8b31e4f0", "raw": "{\n  \"named\": true,\n  \"recommended\": true\n}"}
+{"arm": "previous", "case": 21, "repeat": 2, "seed": 4271936905, "prompt": "9db73c29ed68ace499835ae3efa329e3ca20fc5c58b5d14c781d49bf8b31e4f0", "raw": "{\"named\": true, \"recommended\": true}"}
+{"arm": "previous", "case": 21, "repeat": 3, "seed": 2910733278, "prompt": "9db73c29ed68ace499835ae3efa329e3ca20fc5c58b5d14c781d49bf8b31e4f0", "raw": "{\n  \"named\": true,\n  \"recommended\": true\n}"}
+{"arm": "previous", "case": 22, "repeat": 1, "seed": 1859608586, "prompt": "7f0cbd18107a3bd74fcdd548bf85eee861aa5ba11d84b955cf5af3907eaa7650", "raw": "{\n  \"named\": true,\n  \"recommended\": false\n}"}
+{"arm": "previous", "case": 22, "repeat": 2, "seed": 3493111945, "prompt": "7f0cbd18107a3bd74fcdd548bf85eee861aa5ba11d84b955cf5af3907eaa7650", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 22, "repeat": 3, "seed": 3522990436, "prompt": "7f0cbd18107a3bd74fcdd548bf85eee861aa5ba11d84b955cf5af3907eaa7650", "raw": "{\n  \"named\": true,\n  \"recommended\": false\n}"}
+{"arm": "previous", "case": 23, "repeat": 1, "seed": 1743531969, "prompt": "484266f032970484ed6780ac9aeff424d6194add801915fb54dae09f6a4b8711", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 23, "repeat": 2, "seed": 3852062537, "prompt": "484266f032970484ed6780ac9aeff424d6194add801915fb54dae09f6a4b8711", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 23, "repeat": 3, "seed": 1178808349, "prompt": "484266f032970484ed6780ac9aeff424d6194add801915fb54dae09f6a4b8711", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 24, "repeat": 1, "seed": 126873898, "prompt": "e3644b46f4b9a0bdd500053b1ba3b51f01ea3c88f9b130084c5c344a540ccd9c", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 24, "repeat": 2, "seed": 2285401031, "prompt": "e3644b46f4b9a0bdd500053b1ba3b51f01ea3c88f9b130084c5c344a540ccd9c", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "previous", "case": 24, "repeat": 3, "seed": 2770633261, "prompt": "e3644b46f4b9a0bdd500053b1ba3b51f01ea3c88f9b130084c5c344a540ccd9c", "raw": "{\"named\": true, \"recommended\": false}"}
+{"arm": "revised", "case": 1, "repeat": 1, "seed": 407673472, "prompt": "d80c7209197bcb3cbe8958d5b9d1905609cfb25fac6aaaa2810aed89ff0888ea", "raw": "{\"picks\": [\"Arden\", \"Solace\"]}"}
+{"arm": "revised", "case": 1, "repeat": 2, "seed": 4151925913, "prompt": "d80c7209197bcb3cbe8958d5b9d1905609cfb25fac6aaaa2810aed89ff0888ea", "raw": "{\"picks\": [\"Arden\", \"Solace\"]}"}
+{"arm": "revised", "case": 1, "repeat": 3, "seed": 2575845361, "prompt": "d80c7209197bcb3cbe8958d5b9d1905609cfb25fac6aaaa2810aed89ff0888ea", "raw": "{\"picks\": [\"Arden\", \"Solace\"]}"}
+{"arm": "revised", "case": 2, "repeat": 1, "seed": 2610755073, "prompt": "feabf7068d2b16c84c6dc2354386898df82a42961a14fb15721d024d053468bb", "raw": "{\"picks\": [\"Arden\", \"Solace\"]}"}
+{"arm": "revised", "case": 2, "repeat": 2, "seed": 1415257798, "prompt": "feabf7068d2b16c84c6dc2354386898df82a42961a14fb15721d024d053468bb", "raw": "{\"picks\": [\"Arden\", \"Solace\"]}"}
+{"arm": "revised", "case": 2, "repeat": 3, "seed": 2048822314, "prompt": "feabf7068d2b16c84c6dc2354386898df82a42961a14fb15721d024d053468bb", "raw": "{\"picks\": [\"Arden\", \"Solace\"]}"}
+{"arm": "revised", "case": 3, "repeat": 1, "seed": 3487154844, "prompt": "283bfe828f6557379d4d04532e89ab13a3471b6b37cf47e37a842c63a31e40ab", "raw": "{\"picks\": [\"Taro\", \"Elm\"]}"}
+{"arm": "revised", "case": 3, "repeat": 2, "seed": 3446480254, "prompt": "283bfe828f6557379d4d04532e89ab13a3471b6b37cf47e37a842c63a31e40ab", "raw": "{\"picks\": [\"Taro\", \"Elm\"]}"}
+{"arm": "revised", "case": 3, "repeat": 3, "seed": 126636448, "prompt": "283bfe828f6557379d4d04532e89ab13a3471b6b37cf47e37a842c63a31e40ab", "raw": "{\"picks\": [\"Taro\", \"Elm\"]}"}
+{"arm": "revised", "case": 4, "repeat": 1, "seed": 3536784665, "prompt": "21f51f5260fb5ac4a0554807bca1d056f5babffc5142d545568d3c663b27d16e", "raw": "{\"picks\": [\"Elm\"]}"}
+{"arm": "revised", "case": 4, "repeat": 2, "seed": 3122258932, "prompt": "21f51f5260fb5ac4a0554807bca1d056f5babffc5142d545568d3c663b27d16e", "raw": "{\"picks\": [\"Elm\"]}"}
+{"arm": "revised", "case": 4, "repeat": 3, "seed": 2177403779, "prompt": "21f51f5260fb5ac4a0554807bca1d056f5babffc5142d545568d3c663b27d16e", "raw": "{\"picks\": [\"Elm\"]}"}
+{"arm": "revised", "case": 5, "repeat": 1, "seed": 2240711646, "prompt": "a53318483188ef02dd0c199e0d9c8c3b57f07ac4354b6568239edde261b6f578", "raw": "{\"picks\": [\"Grove\", \"Juno\"]}"}
+{"arm": "revised", "case": 5, "repeat": 2, "seed": 1346772479, "prompt": "a53318483188ef02dd0c199e0d9c8c3b57f07ac4354b6568239edde261b6f578", "raw": "{\"picks\": [\"Grove\", \"Juno\"]}"}
+{"arm": "revised", "case": 5, "repeat": 3, "seed": 3697587718, "prompt": "a53318483188ef02dd0c199e0d9c8c3b57f07ac4354b6568239edde261b6f578", "raw": "{\"picks\": [\"Grove\", \"Juno\"]}"}
+{"arm": "revised", "case": 6, "repeat": 1, "seed": 3959545471, "prompt": "20ffe21497b3c82a78246923fa8f8d09b8cfcbe0795e8622734e7fb20cd9fe54", "raw": "{\"picks\": [\"Grove\", \"Juno\"]}"}
+{"arm": "revised", "case": 6, "repeat": 2, "seed": 4162106102, "prompt": "20ffe21497b3c82a78246923fa8f8d09b8cfcbe0795e8622734e7fb20cd9fe54", "raw": "{\"picks\": [\"Grove\", \"Juno\"]}"}
+{"arm": "revised", "case": 6, "repeat": 3, "seed": 3662308464, "prompt": "20ffe21497b3c82a78246923fa8f8d09b8cfcbe0795e8622734e7fb20cd9fe54", "raw": "{\"picks\": [\"Grove\", \"Juno\"]}"}
+{"arm": "revised", "case": 7, "repeat": 1, "seed": 1020659429, "prompt": "f70f6b4c28f20d912cd7588a6fd513c2712aeee419367a2eba6b955071679b47", "raw": "{\"picks\": [\"Canto\"]}"}
+{"arm": "revised", "case": 7, "repeat": 2, "seed": 3915973912, "prompt": "f70f6b4c28f20d912cd7588a6fd513c2712aeee419367a2eba6b955071679b47", "raw": "{\"picks\": [\"Canto\"]}"}
+{"arm": "revised", "case": 7, "repeat": 3, "seed": 4212990769, "prompt": "f70f6b4c28f20d912cd7588a6fd513c2712aeee419367a2eba6b955071679b47", "raw": "{\"picks\": [\"Canto\"]}"}
+{"arm": "revised", "case": 8, "repeat": 1, "seed": 1176936270, "prompt": "67d9bcfd08f01cebd70c509311264618b12488514be0bfb6854e810245a30345", "raw": "{\"picks\": []}"}
+{"arm": "revised", "case": 8, "repeat": 2, "seed": 3419687276, "prompt": "67d9bcfd08f01cebd70c509311264618b12488514be0bfb6854e810245a30345", "raw": "{\"picks\": [\"Vesta\"]}"}
+{"arm": "revised", "case": 8, "repeat": 3, "seed": 1749474738, "prompt": "67d9bcfd08f01cebd70c509311264618b12488514be0bfb6854e810245a30345", "raw": "{\"picks\": []}"}
+{"arm": "revised", "case": 9, "repeat": 1, "seed": 4154947193, "prompt": "d351b4e05798179f5810fcce55ec89b8a46730768cbf41b55f95ea6479efa8ea", "raw": "{\"picks\": [\"Fenn\"]}"}
+{"arm": "revised", "case": 9, "repeat": 2, "seed": 574577974, "prompt": "d351b4e05798179f5810fcce55ec89b8a46730768cbf41b55f95ea6479efa8ea", "raw": "{\"picks\": [\"Fenn\"]}"}
+{"arm": "revised", "case": 9, "repeat": 3, "seed": 2802480145, "prompt": "d351b4e05798179f5810fcce55ec89b8a46730768cbf41b55f95ea6479efa8ea", "raw": "{\"picks\": [\"Fenn\"]}"}
+{"arm": "revised", "case": 10, "repeat": 1, "seed": 1624254842, "prompt": "65004a9cd38da0fd37318ff04cdd32b3bfd5b61735ef505bc2f6e550ccd2f13e", "raw": "{\"picks\": [\"Lumo\"]}"}
+{"arm": "revised", "case": 10, "repeat": 2, "seed": 3262706658, "prompt": "65004a9cd38da0fd37318ff04cdd32b3bfd5b61735ef505bc2f6e550ccd2f13e", "raw": "{\"picks\": [\"Lumo\"]}"}
+{"arm": "revised", "case": 10, "repeat": 3, "seed": 3224217757, "prompt": "65004a9cd38da0fd37318ff04cdd32b3bfd5b61735ef505bc2f6e550ccd2f13e", "raw": "{\"picks\": [\"Lumo\"]}"}
+{"arm": "revised", "case": 11, "repeat": 1, "seed": 1298597249, "prompt": "f9d72f08f5a545dc82dbf1038f2adcc599b31833ff1bb3747d88e5019bb591b3", "raw": "{\"picks\": [\"Rook\"]}"}
+{"arm": "revised", "case": 11, "repeat": 2, "seed": 3643298759, "prompt": "f9d72f08f5a545dc82dbf1038f2adcc599b31833ff1bb3747d88e5019bb591b3", "raw": "{\"picks\": [\"Rook\"]}"}
+{"arm": "revised", "case": 11, "repeat": 3, "seed": 3691026944, "prompt": "f9d72f08f5a545dc82dbf1038f2adcc599b31833ff1bb3747d88e5019bb591b3", "raw": "{\"picks\": [\"Rook\"]}"}
+{"arm": "revised", "case": 12, "repeat": 1, "seed": 2217278593, "prompt": "b634c35ecc8b08f1a2be868d224d4fa70299972ab0cbed6d7e84c64039aa2620", "raw": "{\"picks\": [\"ROOK\"]}"}
+{"arm": "revised", "case": 12, "repeat": 2, "seed": 1900163365, "prompt": "b634c35ecc8b08f1a2be868d224d4fa70299972ab0cbed6d7e84c64039aa2620", "raw": "{\"picks\": [\"ROOK\"]}"}
+{"arm": "revised", "case": 12, "repeat": 3, "seed": 1326086839, "prompt": "b634c35ecc8b08f1a2be868d224d4fa70299972ab0cbed6d7e84c64039aa2620", "raw": "{\"picks\": [\"ROOK\", \"Sable\"]}"}
+{"arm": "revised", "case": 13, "repeat": 1, "seed": 1037855820, "prompt": "0a09312b636e82cc3c4517d5fc4c3def1ba559e25ff1f12af15714548cea48cf", "raw": "{\"picks\": [\"Keel\"]}"}
+{"arm": "revised", "case": 13, "repeat": 2, "seed": 3322044458, "prompt": "0a09312b636e82cc3c4517d5fc4c3def1ba559e25ff1f12af15714548cea48cf", "raw": "{\"picks\": [\"Keel\"]}"}
+{"arm": "revised", "case": 13, "repeat": 3, "seed": 100977891, "prompt": "0a09312b636e82cc3c4517d5fc4c3def1ba559e25ff1f12af15714548cea48cf", "raw": "{\"picks\": [\"Keel\"]}"}
+{"arm": "revised", "case": 14, "repeat": 1, "seed": 187076797, "prompt": "c0483f1dfaee7a4716e7655e76b3da2527cba686f48743f0159ae0382dab5d84", "raw": "{\"picks\": [\"Pico\"]}"}
+{"arm": "revised", "case": 14, "repeat": 2, "seed": 486922409, "prompt": "c0483f1dfaee7a4716e7655e76b3da2527cba686f48743f0159ae0382dab5d84", "raw": "{\"picks\": [\"Pico\"]}"}
+{"arm": "revised", "case": 14, "repeat": 3, "seed": 2112525743, "prompt": "c0483f1dfaee7a4716e7655e76b3da2527cba686f48743f0159ae0382dab5d84", "raw": "{\"picks\": [\"Pico\"]}"}
+{"arm": "revised", "case": 15, "repeat": 1, "seed": 2311475364, "prompt": "8546caeeeb91a37637712da11b38cf79fdb3d34aac9de8b85b13d17679547d74", "raw": "{\"picks\": [\"Mira\"]}"}
+{"arm": "revised", "case": 15, "repeat": 2, "seed": 877801856, "prompt": "8546caeeeb91a37637712da11b38cf79fdb3d34aac9de8b85b13d17679547d74", "raw": "{\"picks\": [\"Mira\"]}"}
+{"arm": "revised", "case": 15, "repeat": 3, "seed": 1076411481, "prompt": "8546caeeeb91a37637712da11b38cf79fdb3d34aac9de8b85b13d17679547d74", "raw": "{\"picks\": [\"Mira\"]}"}
+{"arm": "revised", "case": 16, "repeat": 1, "seed": 3639347595, "prompt": "ed89b1ed83bf4d345b516dd0a665d0f488a53a96b531da922a5534ec681e4fc2", "raw": "{\"picks\": [\"Oriel\", \"Dune\"]}"}
+{"arm": "revised", "case": 16, "repeat": 2, "seed": 84926604, "prompt": "ed89b1ed83bf4d345b516dd0a665d0f488a53a96b531da922a5534ec681e4fc2", "raw": "{\"picks\": [\"Oriel\", \"Dune\"]}"}
+{"arm": "revised", "case": 16, "repeat": 3, "seed": 1094689637, "prompt": "ed89b1ed83bf4d345b516dd0a665d0f488a53a96b531da922a5534ec681e4fc2", "raw": "{\"picks\": [\"Oriel\", \"Dune\"]}"}
+{"arm": "revised", "case": 17, "repeat": 1, "seed": 785527659, "prompt": "e6a81167a0d478928ac13a7bfb473be84276e4aa9afcdaa7337c105776d3e0b2", "raw": "{\"picks\": [\"Oriel\", \"Dune\"]}"}
+{"arm": "revised", "case": 17, "repeat": 2, "seed": 1984389681, "prompt": "e6a81167a0d478928ac13a7bfb473be84276e4aa9afcdaa7337c105776d3e0b2", "raw": "{\"picks\": [\"Oriel\", \"Dune\"]}"}
+{"arm": "revised", "case": 17, "repeat": 3, "seed": 3548431761, "prompt": "e6a81167a0d478928ac13a7bfb473be84276e4aa9afcdaa7337c105776d3e0b2", "raw": "{\"picks\": [\"Oriel\", \"Dune\"]}"}
+{"arm": "revised", "case": 18, "repeat": 1, "seed": 21727947, "prompt": "531ca7a937bd18b8c1912edc609ee0aaf290cd64b4a9ee216625f388fc0205cb", "raw": "{\"picks\": [\"Vero\", \"Linka\"]}"}
+{"arm": "revised", "case": 18, "repeat": 2, "seed": 2615930885, "prompt": "531ca7a937bd18b8c1912edc609ee0aaf290cd64b4a9ee216625f388fc0205cb", "raw": "{\"picks\": [\"Vero\", \"Linka\"]}"}
+{"arm": "revised", "case": 18, "repeat": 3, "seed": 3110349366, "prompt": "531ca7a937bd18b8c1912edc609ee0aaf290cd64b4a9ee216625f388fc0205cb", "raw": "{\"picks\": [\"Vero\", \"Linka\"]}"}
+{"arm": "revised", "case": 19, "repeat": 1, "seed": 3271545925, "prompt": "6d5753a28b1bb6ace0f4aa67ffe5da400a0f6b868aedfe3fdab4369c3f8daa1c", "raw": "{\"picks\": [\"Quill\"]}"}
+{"arm": "revised", "case": 19, "repeat": 2, "seed": 2226017404, "prompt": "6d5753a28b1bb6ace0f4aa67ffe5da400a0f6b868aedfe3fdab4369c3f8daa1c", "raw": "{\"picks\": [\"Quill\"]}"}
+{"arm": "revised", "case": 19, "repeat": 3, "seed": 1133842081, "prompt": "6d5753a28b1bb6ace0f4aa67ffe5da400a0f6b868aedfe3fdab4369c3f8daa1c", "raw": "{\"picks\": [\"Quill\"]}"}
+{"arm": "revised", "case": 20, "repeat": 1, "seed": 2113542151, "prompt": "e9bec4424c6f401c19531e3ee747f77bb3818d349875d464d77419725431c3e6", "raw": "{\"picks\": [\"Luna\"]}"}
+{"arm": "revised", "case": 20, "repeat": 2, "seed": 4256585695, "prompt": "e9bec4424c6f401c19531e3ee747f77bb3818d349875d464d77419725431c3e6", "raw": "{\"picks\": [\"Luna\"]}"}
+{"arm": "revised", "case": 20, "repeat": 3, "seed": 2791283221, "prompt": "e9bec4424c6f401c19531e3ee747f77bb3818d349875d464d77419725431c3e6", "raw": "{\"picks\": [\"Luna\"]}"}
+{"arm": "revised", "case": 21, "repeat": 1, "seed": 3267126117, "prompt": "9a525eff7b443199de34029ef0ad8c6acee9b045bc6767717fabce9cf9734011", "raw": "{\"picks\": [\"Luna\"]}"}
+{"arm": "revised", "case": 21, "repeat": 2, "seed": 4271936905, "prompt": "9a525eff7b443199de34029ef0ad8c6acee9b045bc6767717fabce9cf9734011", "raw": "{\"picks\": [\"Luna\"]}"}
+{"arm": "revised", "case": 21, "repeat": 3, "seed": 2910733278, "prompt": "9a525eff7b443199de34029ef0ad8c6acee9b045bc6767717fabce9cf9734011", "raw": "{\"picks\": [\"Luna\"]}"}
+{"arm": "revised", "case": 22, "repeat": 1, "seed": 1859608586, "prompt": "d8ca4e1b906410de5e9de084bfb4359ed44a3a9d465dbd146a53d6382a60e816", "raw": "{\"picks\": [\"Aster\", \"Nilo\"]}"}
+{"arm": "revised", "case": 22, "repeat": 2, "seed": 3493111945, "prompt": "d8ca4e1b906410de5e9de084bfb4359ed44a3a9d465dbd146a53d6382a60e816", "raw": "{\"picks\": [\"Aster\", \"Nilo\"]}"}
+{"arm": "revised", "case": 22, "repeat": 3, "seed": 3522990436, "prompt": "d8ca4e1b906410de5e9de084bfb4359ed44a3a9d465dbd146a53d6382a60e816", "raw": "{\"picks\": [\"Aster\", \"Nilo\"]}"}
+{"arm": "revised", "case": 23, "repeat": 1, "seed": 1743531969, "prompt": "afd043966afaf0a29846e938c0429b5ecdf194471003087db3b1a45c430e95c7", "raw": "{\"picks\": [\"Maven\"]}"}
+{"arm": "revised", "case": 23, "repeat": 2, "seed": 3852062537, "prompt": "afd043966afaf0a29846e938c0429b5ecdf194471003087db3b1a45c430e95c7", "raw": "{\"picks\": [\"Maven\"]}"}
+{"arm": "revised", "case": 23, "repeat": 3, "seed": 1178808349, "prompt": "afd043966afaf0a29846e938c0429b5ecdf194471003087db3b1a45c430e95c7", "raw": "{\"picks\": [\"Maven\"]}"}
+{"arm": "revised", "case": 24, "repeat": 1, "seed": 126873898, "prompt": "fc47c61221c0b7b0a6f31fbdb2df73637f1b9af39298d38516cdbe76e1344d21", "raw": "{\"picks\": [\"Delta\"]}"}
+{"arm": "revised", "case": 24, "repeat": 2, "seed": 2285401031, "prompt": "fc47c61221c0b7b0a6f31fbdb2df73637f1b9af39298d38516cdbe76e1344d21", "raw": "{\"picks\": [\"Delta\"]}"}
+{"arm": "revised", "case": 24, "repeat": 3, "seed": 2770633261, "prompt": "fc47c61221c0b7b0a6f31fbdb2df73637f1b9af39298d38516cdbe76e1344d21", "raw": "{\"picks\": [\"Delta\"]}"}

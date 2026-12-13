@@ -2,6 +2,10 @@
 
 The skills I use to get better work out of AI agents, all in one place. They work with Claude Code, Codex, Cursor, Gemini CLI, OpenCode and any agent that reads [Agent Skills](https://agentskills.io). Free and MIT licensed.
 
+## Benchmarks
+
+[See scores and failures for all 12 skills](benchmarks/results/README.md) or [reproduce the benchmark](benchmarks/README.md). The first run compares 135 decision cases with no guide, the published guide and the candidate guide. It also checks skill descriptions and runs eight SEO and traffic tool scenarios against pinned commits.
+
 ## Install
 
 Pick the skills you want with the [skills CLI](https://github.com/vercel-labs/skills):

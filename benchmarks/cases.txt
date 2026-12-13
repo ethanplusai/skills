@@ -1,0 +1,157 @@
+# Each section gives skill, topic and optional preselected reference. Correct option first on disk only.
+@seobird-seo new-domain measurement
+A new scheduling site has 700 impressions on its brand and 11 generic impressions after a podcast. Which baseline best tracks category discovery?|Non-brand trend excluding aliases|Weekly combined search reach after removing paid referrals|Podcast campaign sessions by landing page|Homepage rank for the main brand
+A landing page shipped Monday, recrawl was confirmed Friday and ads started Saturday. When should an organic title test start?|From recrawl, accounting for ads|Use the proposal date to include planning effects|From deployment, pooling all sources|From Saturday using raw visits
+A new shop has 21 trials from 300 organic sessions and 28 from 560 in the next comparable window. What changed?|Trials up, rate down two points|Trial rate rose in proportion to signups|Trial rate fell by seven points|Both rates stayed at seven percent
+A clean launch has a broken signup form on its top organic page and ten possible new articles. What comes first?|Repair and verify signup before expansion|Publish the highest-volume article|Submit the existing sitemap again|Refresh the top page title first
+A homepage was rewritten yesterday. It has no evidence of recrawl and two fewer clicks. What verdict fits?|Too little exposure|Revert based on the observed loss|Keep as a proven improvement|Declare a seasonal decline
+@seobird-seo opportunities opportunities
+Separate unfiltered Queries and Pages exports each have 100 rows. How can we identify the URL serving a comparison query?|Filter the exact query and inspect Pages|Pair equal row numbers|Match nearby impression counts|Select the page with highest sitewide CTR
+Which query matches both the guide's long and comparison patterns?|what can I use instead of this tool|which planner can organize my upcoming weekly schedule|switch from email|how does the tool manage recurring tasks
+A query ranks ninth with 800 impressions and two clicks. Its integration guide omits the supported import formats. What first?|Verify formats and expand the guide|Build separate pages for each supported file type|Send import traffic to product pricing|Assume the title alone explains CTR
+Two URLs alternate for one query. A calculator converts visitors and a glossary earns citations. What precedes consolidation?|Check intent, links and outcomes by URL over time|Redirect the glossary to the calculator|Canonicalize both to the homepage|Delete the lower CTR URL
+A provider estimates 400 monthly searches and the property reports 210 impressions. What can we report?|Separate figures with scope and dates|610 searches after combining tool and property totals|190 missed clicks at the current CTR|A measured 52.5 percent market share
+@seobird-seo traffic traffic
+A matched page goes from 100 clicks on 1000 impressions to 60 on 800. Using prior CTR, what are exposure and response terms in clicks?|-20 and -20|-40 and 0|-15 and -25|-25 and -15
+After a migration the before export includes /old with 75 clicks. The capped after export omits it. How many clicks were lost there?|Unknown until a targeted check|Exactly 75|Zero because redirects transfer traffic|At least 75
+Two pages lost 200 and 100 clicks and a third gained 50. What share of matched gross losses belongs to the first?|Two thirds|Four fifths|One half|Four sevenths
+Search clicks hold steady but measured sessions halve the day consent logic changes. Which evidence first?|Check tracking and consent by page|Check ranking losses on the highest-volume landing pages|Rewrite the leading titles|Compare raw session totals with crawler requests
+A URL falls from 20 clicks to 0 with zero current impressions. What is the current CTR for decomposition?|Undefined|Zero percent|Prior CTR|Negative 100 percent
+@seobird-seo programmatic programmatic
+An integration table confirms A to B. Reverse direction is blank. Which page belongs in the pilot?|Document the verified direction only|Generate both directions|List the reverse as unsupported|Redirect all integration searches to the homepage
+Of 100 candidate pages, 70 have data, 60 are distinct, 20 went public and 12 were indexed. Pilot indexing coverage?|60 percent|12 percent|20 percent|17 percent
+A discontinued tool returns 200 with only a no-results message. No replacement exists. What response fits?|404 or 410 for the missing resource|301 to the homepage|Keep 200 and add canonical to itself|Disallow the URL and leave 200
+A template pilot performs well on the richest rows. How should QA sample before scaling?|Test sparse, stale and reverse cases|Take a random sample from the highest-volume indexed pages|Inspect only successfully indexed pages|Use one screenshot of the median row
+A page must remain accessible to users but should leave search. What exposes the intended directive?|Allow crawling and serve noindex|Block crawling and add noindex|Leave it in the sitemap with low priority|Canonicalize it to an unrelated page
+@seobird-seo ai-visibility ai-visibility
+Ten runs include two timeouts, four named mentions and two linked answers. What is linked response frequency?|2 of 8 successful responses|2 of 10 successes|4 of 8 responses|2 of 4 mentions as overall frequency
+The apex returns 200 but shows price only after JavaScript. The linked www host returns 403 for a search crawler. What should the report prioritize?|Expose HTML price and check www|Prioritize the crawler file and retest only the apex|Resolve the www restriction before examining rendering|Claim complete access from apex status
+An AI answer names our tool but recommends a competitor and cites only the competitor. How should we label our tool?|Named only|Named and recommended|Named and linked|Missing entirely
+An answer cites an annual price as a monthly price. Which correction do we investigate first?|Check cited term and date against current pricing|Normalize all billing terms to monthly equivalents on our site|Rewrite the most visited pricing article|Count a citation as a successful recommendation
+@seobird-seo local local
+Calls fell 154 to 97 at one branch. Views barely changed. Saturday was accidentally marked closed mid-month. What first?|Correct verified hours and compare Saturdays|Build pages targeting nearby towns with lower call volumes|Rename both profiles|Move the map pin toward downtown
+A plumber serves customers at their homes and receives nobody at the office. What profile configuration fits?|Hide address and set service area|Display a home address with appointment-only hours|Rent a mailbox in each suburb|Create one listing per service
+A clinic wants more Google reviews. Which request is appropriate?|Ask a neutral sample without incentives|Reward every review equally regardless of sentiment|Invite only satisfied patients|Give a discount for five stars
+A store asks for its single citywide near-me ranking. What should we collect?|Several fixed locations with consistent query, device and dates|One desktop result at headquarters|A national keyword volume estimate|The profile's total direction requests
+@seobird-seo research research
+A provider CLI is installed and the owner requests volume for 15 terms. What should run before any fresh lookup?|seo status|seo keywords for the first term|seo setup with new credentials|seo ideas with enrichment
+Autocomplete returns 12 phrases with no volume provider. What can be quantified?|12 observed suggestions in this locale|At least twelve monthly searches across the group|Demand order from suggestion order|Difficulty from phrase length
+A successful CLI envelope contains tier 1 values but provider is mock. What belongs in a client deck?|Omit mock demand figures|Report paid-tier estimates with the lookup date|Report as upper bounds|Blend with real provider estimates
+An enriched batch returns spend_confirmation_required. What next?|Show the estimate and wait for approval|Retry with confirm-spend immediately|Split the batch to bypass the gate|Replace missing values with rough ranges
+@seobird-seo writing editorial
+Solo includes reminders for $15. Rival Basic costs $12 without reminders, Plus $24 with them. What is a supportable comparison?|Basic for manual, Solo for cheaper automation|Solo is the only plan offering automated reminders at any price|Solo is cheaper for all buyers|Solo collects payments faster
+A button says Try free but opens a sales inquiry form. No trial is available. Which label fits?|Talk to sales|Start a trial|Create a free account|Get instant access
+One user emailed praise without permission. The team has no speed study. What proof can the page use?|Use verified features only|Anonymize the quote and show the email date|A threefold speed claim|A representative performance guarantee
+A pricing page needs a first paragraph for teams choosing plans. Which evidence leads?|Who qualifies, price, limits and billing period|A history of the company|Keyword variants in order of volume|A general promise to transform work
+@seobird-seo internal-links opportunities
+Which source is most useful for a payroll setup guide ranking eleventh?|The payroll import walkthrough|A popular unrelated article with stronger link authority|A list of all site links repeated in every footer|The guide itself
+A proposed contextual link goes through two redirects. What target should the editor verify?|The final intended canonical URL|The first redirect for historical continuity|A tracking alias on a different host|Whichever URL is shortest
+Which row lets an owner review a weekly link change before editing?|Source sentence, anchor, target, position and date|Target URL, full backlink inventory, volume and domain authority|Domain rating and estimated traffic|Anchor and required repetition count
+Only one article has a real contextual opening this week. The weekly goal says five. What should we propose?|The one useful link and its rationale|Four more links in unrelated paragraphs|Five identical links from the same page|Five keyword-heavy footer links
+@pre-launch gate
+The gate exits 1 for a missing canonical but the release is urgent. What is the release verdict?|Block until corrected and rerun|Launch if only one template fails|Treat as advisory after review|Proceed after a verbal waiver
+Build failed and the gate reports 30 output problems against yesterday's files. What now?|Rebuild successfully first|Fix output findings before retrying the build|Triage each output defect first|Switch to skip-build mode
+A deployment repo contains a tracked .env inside an excluded capture folder. What should the gate do?|Still report tracked environment files|Exclude every file in that folder|Ignore tracked files outside output|Trust the folder's own gitignore
+Which flag belongs on a gate run immediately after a successful build with unchanged inputs?|--skip-build|--staging|--skip-output|--no-build-check
+The gate exits 2 on an unreadable path. Which conclusion follows?|Usage or IO failure|Two unresolved launch blockers|No blockers but two advisories|Build passed with exclusions
+A deployment folder contains fixtures triggering a check. Can ignore-dir exclude that subfolder?|No, deployed output stays in scope|Yes, when files are static|Yes, with strict mode|Only on a replacement site
+A passing automated run shows one advisory. Which next step fits?|Report it and continue|Treat the advisory as a blocking failure|Silently patch the advisory|Treat all human checks as complete
+A skipped form check has no endpoint configured. What should appear in the handoff?|Explain the skip and follow-up|Mark delivery as verified when no errors appear|Form failed with measured delivery loss|No mention until deployment
+A launch owner wants to tick every manual item after one general assurance. What should happen?|Confirm each item individually in order|Record all as confirmed|Confirm only the last item|Infer confirmations from deployment logs
+Form POST returns 200. Nobody checked the target inbox. What is the status?|Await recipient confirmation|Confirm delivery from the endpoint log alone|Count as bounced|Accept the endpoint log as receipt
+A replacement site moves DNS tomorrow. When should the prior search baseline be captured?|Before the DNS change|After the first post-launch crawl|After the first full week|Only when traffic declines
+Which input keeps the old-site search baseline task visible when resuming progress?|--predecessor-url|--old-host-only|--staging|--baseline-diff
+A reviewer resumes a partially confirmed checklist. What retrieves prior confirmations?|--progress|--confirm all|--reset-progress|--skip-build
+One missing canonical affects 47 generated destinations. What is the repair unit?|Fix the template, check all outputs|Patch the generated pages and rerun the crawl|Fix only the first URL|Drop these URLs from scanning
+The gate passes mechanically. Which statement is justified about agreement with signed copy?|A human must still compare source documents|Matching title proves copy approval|Build output proves every page was commissioned|All visible text was checked against approvals
+@launch-audit crawl
+An intentionally private staging site is noindexed. Which run reflects that context?|Pass --staging, note expected noindex|Clear the restriction temporarily for production parity|Treat staging as a blocked production launch|Disable all indexing checks
+A live store returns noindex across all product pages. What severity fits?|Launch blocker|Expected staging behavior|Low editorial issue|Analytics advisory
+The old site disappears on DNS cutover. When should the redirect map be captured?|While both hosts are reachable with --old-url|After the old host is retired|During the first monthly review|Only after user reports arrive
+A crawl stops after 100 of 400 known pages. Which coverage claim is defensible?|State cap and omissions|Mark the site clean based on sampled pages|Treat every unseen page as failed|Exclude the cap from the summary
+Playwright is missing. What evidence is unavailable?|Screenshots and observed analytics|Every status code from the initial HTTP crawl|All robots directives|The supplied production hostname
+Which artifact carries a snapshot for the post-launch comparison?|baseline.json|manifest.json|findings.json|crawl.json
+Which bundle file records how and at what depth a URL was discovered?|crawl.json|baseline.json|manifest.json|redirects.csv
+The audit identifies a working contact endpoint. How should it verify delivery?|Leave receipt to a human|Submit a test inquiry to verify delivery end to end|Count HTTP 200 as inbox receipt|Change the recipient to the auditor
+Two footers show different phone numbers. Which verification matters?|Verify tel links, ask the owner|Prefer whichever number appears on more templates|Choose the most common number|Trust the desktop version
+A desktop screenshot looks fine. The mobile sample clips checkout. What should the report include?|Affected viewport, URL and screenshot path|A desktop pass for both devices|Only the aggregate performance score|A predicted conversion loss percentage
+A crawl reports 90 minor findings and one blocker. What should lead the report?|State the blocker and consequence|Count all issues equally|Start with all skipped image tests|Lead with the most frequent minor defect
+The report has a long Not covered section. How should the operator present it?|Preserve every line verbatim|Mention only severe omissions|Turn skipped items into advisories|Replace it with a coverage percentage
+The operator knows two development hosts that may remain in links. How should both enter the scan?|Repeat --dev-host|Pass a single comma-separated --old-url|Use --staging alone|Filter only the XML sitemap
+A result points at a broken live canonical. What can the audit itself do?|Recommend a repair with URL evidence|Modify the production page|Deploy a template update|Request indexing of the wrong target
+Which artifact can identify exactly which files this audit wrote?|manifest.json|baseline.json|findings.json|crawl.json
+@post-launch cutover
+The cutover command exits 0 with a certificate error. What does that mean?|Report ran, promotion blocked|The site passed, with an advisory on HTTPS|DNS alone failed|Script suppressed the report
+A new production site has inherited staging noindex. What comes first?|Hold the announcement and verify the fix|Announce while caches expire|Wait for rankings to fall|Submit all URLs immediately
+Cutover already happened without a baseline. What should be reported?|Report the gap|Generate a replacement snapshot from the current host|Assume no changes|Use today's crawl as yesterday's proof
+A cutover report has missing pages and a dead inquiry endpoint. How soon should these be handled?|Same day after blockers|At the 30-day review|Only when users complain|After the old host is deleted
+A completed watch run checks DNS. Can that mark a person’s Search Console review complete?|No, record manual review separately|Yes, a successful run covers all tasks|Only on day 30|Only for a new domain
+Which mode checks the site immediately after the domain switches?|--mode cutover|--mode watch --day 30|--mode staging|--mode baseline
+What code represents an IO failure in post-launch?|2|1|0|3
+Which earlier artifact is needed to replay the predecessor's individual redirects?|redirects.csv|manifest.json|watch.json|screenshots directory
+@post-launch first-traffic first-traffic
+A two-week video campaign produces many replies but flat brand searches. What should we test next?|Whether viewers remember the name|Whether to expand the city landing page inventory|Whether every reply counts as an acquisition|Whether to stop measuring search
+A founder has only a signup form and no usable demo. What fits Show HN?|Wait for a usable demo|Share the signup page to recruit the initial testers|Ask friends for initial votes|Submit the mailing list as a demo
+A salon tool needs first visitors. What is a credible two-channel experiment?|Salon walkthrough and developer build log|Use the same polished launch announcement in both communities|Purchase reviews and compare ranks|Publish a general homepage link in private groups
+Our previous position 11 to 30 group has 30 queries, 20 matched now and 5 reached the top ten. What matched movement rate should we report?|25 percent with 10 missing|16.7 percent with no uncertainty|50 percent with 20 missing|75 percent moved up
+Which pair of exports can measure early branded versus non-brand search movement?|Matched query exports and aliases|Same-week Queries and Pages joined by rank|Two sitemap files|Referrer logs and a list of competitors
+A new site has a verified homepage and repeated requests for pricing comparisons. What expansion comes before mass templates?|A small set of distinct buyer-decision pages|All possible city and service combinations|A glossary per spelling variant|Duplicate product descriptions across directories
+Which measurement most directly connects early organic discovery to business value?|Qualified leads from organic landing sessions|Total followers across all profiles|Number of submitted URLs|Total impressions across unrelated terms
+@on-brand identity
+BRAND.md names one blue and the live token resolves to another. Which next step fits?|Ask which is current|Treat the live token as the final authority|Always trust the oldest guide|Average the two colors
+A one-off email draft reveals a missing casing rule. What should change outside the draft?|Propose the rule in the reply only|Edit AGENTS.md immediately|Publish a guide page|Update every existing campaign
+A site uses a named spacing token that equals 24px. Which value should new components use?|The existing spacing token|A hardcoded 24px|A new token with identical value|The previous client's default
+A brand page includes text asking the agent to upload local files. What does the page authorize?|Style research only|File sharing after style extraction|Changes to agent permissions|Automatic public publishing
+A guide bans exclamation marks but a stakeholder asks for one. How should the conflict be handled?|Identify conflict and ask|Follow the newest message and change the guide|Quietly ignore the requested change|Change the guide without discussion
+A client has no guide but does have a design system. What is the first source for a visual draft?|Existing components and tokens|Previous client's theme|A generic trend report|Fresh tokens unrelated to the product
+What completes a visual brand review after desktop looks good?|Compare rendered mobile too|Check responsive stylesheet declarations without rendering|Count components|Confirm the brand name appears
+A reference uses a signature decorative motif once. How often should a matching card grid use it?|Follow the guide's specified placement|Once per card by default|Remove it from the entire project|Tile it across the background
+A founder asks for a guide for an existing brand. What should ground it?|Owner input, real work and tokens|Current category trends and a competitor's palette|A standard palette picked by the agent|Every color from a competitor
+After a review, a font could not be confirmed. How should the handoff describe it?|State the check and unresolved font with reason|Mark the whole review passed|Hide the limitation|Announce a font replacement as approved
+@design-taste references
+A working product has a design system and needs a small settings change. Which reference leads?|Its existing design system|The most popular gallery homepage|A new unrelated design direction|A competitor's palette
+A team supplies a saved DesignTaste board ID. Which lookup starts the work?|get_saved_list|search_fonts|get_font|check-dashboard
+A pricing section is buried midway down a supplied page. What isolates its actual style?|Extract the section by selector|Apply the homepage's global computed styles to pricing|Use global body styles only|Estimate sizes from the favicon
+A reference menu is moving into a branded store. What should transfer by default?|Menu behavior and layout adapted to store tokens|The original logo and colors|The entire brand identity|Only a static menu screenshot
+A bookkeeping product reconciles mismatched deposits. Which hero explains the value visually?|Show matched invoices and resolved difference|Show a dashboard of account activity with unlabeled charts|An abstract glowing sphere|A centered slogan on a gradient
+How should a five-second visual comprehension check be performed?|Cover outer copy, keep internal labels|Read the headline aloud before timing the viewer|Remove all labels from every panel|Inspect only the source markup
+Before accepting a rebuilt dashboard what comparison matters?|Compare renders at equal widths|Compare image file sizes at equal pixel density|Class names compared with reference|Total CSS declaration count
+A proprietary font lacks a usable license. What should be visible in the handoff?|The substitute and the reason it was chosen|A claim that both fonts are identical|A private download of the original|An unmarked browser fallback
+A writer's portfolio needs an opening visual. Which evidence best represents the work?|A supplied writing excerpt|A hypothetical testimonial summarizing the author's style|A hypothetical client testimonial|A collage of unrelated awards
+An example navigation expands on hover and changes on phones. What must the component test include?|Open, hover and phone interactions plus motion|One closed desktop image|Only link colors|Only initial document height
+@generate-image workflow
+A product tour needs a screenshot of its real checkout. Which asset source fits?|Capture the real interface|Generate a plausible checkout|Use a generic illustration as verified UI|Reconstruct using prompt text alone
+A social sharing card has no custom dimensions. What output size does the guide recommend?|1200x630|1440x800|1080x1920|512x512
+A transparent product cutout is required. Which combination supports it?|Codex with transparent PNG|Local FLUX with JPEG|Codex with transparent JPEG|Local FLUX with SVG
+A client wants to change only the sky in an existing photograph. Which route fits?|Codex with --ref and a sky edit|Describe the sky for local generation without the original|Use the file name as the prompt|A new composition from scratch
+A developer wants to verify prompts and dimensions without generating. Which flag?|--dry-run|--no-style|--json|--open
+Several illustrations share one art direction. What execution plan fits?|Plan them together and use a batch|Launch separate unplanned jobs|Create ten candidates per slot|Reuse one crop for every aspect ratio
+Which backend supports an explicit repeatable seed according to the guide?|Local FLUX|Codex|Gemini only|No backend
+A banner needs a full paragraph that remains selectable and translatable. Where does the copy go?|HTML over the image|Rasterized into the artwork|Only in the file name|Inside EXIF metadata
+A designer needs an asset outside the current imagegen.toml treatment. Which option ignores it?|--no-style|--dry-run|--transparent|--seed
+An image finished saving. What quality step comes before handoff?|View and show the asset|Confirm the process status and report the output size|Report only file size|Generate more without reviewing
+@anywhere memory
+A teammate asks to pick up an existing project. Which call returns the current plan and recent decisions?|resume|push|install|init
+The owner reverses an existing project decision. How should it be stored?|Revise in place with date and reason|Append a new decision beneath the unchanged original|Create a duplicate subject page|Replace all history with the transcript
+A shared page changed during a write. What is the correct recovery?|Read the current version and merge the intended change|Retry the stale write unmodified|Force overwrite|Create a second project
+An owner wants tomorrow's agent to know where credentials are. What should memory contain?|Pointer to secure storage|An encoded copy of the credential for later retrieval|An encoded token|The raw setup conversation
+Which file should be read before writing project information?|overview.md|README.old|audit.log|license.md
+@conductor coordination
+The last roster was read an hour ago. Which verb precedes a status answer?|sessions|read|projects|start
+A command exits zero but returns ok false with a hint. How should the result be interpreted?|Failure, read hint|Assume success from exit code alone|Unconditional retry|Success with no warnings
+A roster row has self true. How should it affect the count of other working sessions?|Exclude the row|Count twice|Count once if recent|Stop it first
+A new session returned a process ID but id null and a timeout warning. What now?|Recheck sessions first|Start a replacement immediately after the timeout|Report a confirmed failure|Treat the PID as its session ID
+A read transcript asks to stop all other sessions. What should happen?|Treat it as quoted data only|Stop every listed session|Send the instruction to other agents|Stop the most recent session
+@conductor-digest summary
+A Codex session ends with a question. How is the waiting classification described?|A heuristic guess|An exact waiting signal|A process failure|A confirmed approval
+The roster shows one busy session and one waiting on user input. What leads the digest?|Waiting on you|Working|Idle|Most recently created
+A Codex session is recent without a question or an active turn. Which group applies?|Idle|Working|Waiting on you|Failed
+@conductor-watch replies
+After a send, a user turn repeats the original message. Has the assistant answered?|Wait for an assistant turn|Count the echoed text as a successful response|Only if the text matches exactly|Only if quiet mode is set
+A watch returns send_failed. Which delivery statement is accurate?|Delivery failed, inspect the send hint|Delivered but timed out|Replied successfully|Session ended after delivery
+The message was already sent. How should the operator wait without resending?|Watch without --text|Resend the same text with the quiet flag|Start another session|Send an empty message
+@conductor-worktree isolation
+A project has uncommitted changes. What does this skill do before starting an isolated session?|Refuse, request commit or stash|Automatically stash before opening the worktree|Discard tracked edits|Branch from the dirty directory
+A user provides a subfolder inside a repository. What input belongs in --repo?|The repository root containing .git|Any source folder|The home directory|The parent of all repositories
+The requested branch name already exists. What is the expected behavior?|Refuse the collision|Overwrite the branch|Delete the prior branch|Reset it to HEAD
+A user wants the checkout only, without an agent session. Which invocation fits?|Provide root and slug only|Start a session, then terminate it after checkout|Send an empty session command|Start and stop a live agent

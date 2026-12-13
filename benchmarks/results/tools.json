@@ -1,0 +1,143 @@
+{
+  "Exposure and response": {
+    "expected": [
+      -40,
+      -20,
+      -20
+    ],
+    "published": {
+      "status": "pass",
+      "observed": [
+        -40,
+        -20.0,
+        -20.0
+      ]
+    },
+    "candidate": {
+      "status": "pass",
+      "observed": [
+        -40,
+        -20.0,
+        -20.0
+      ]
+    }
+  },
+  "Missing rows stay unknown": {
+    "expected": [
+      -1,
+      [
+        "/a"
+      ]
+    ],
+    "published": {
+      "status": "pass",
+      "observed": [
+        -1,
+        [
+          "/a"
+        ]
+      ]
+    },
+    "candidate": {
+      "status": "pass",
+      "observed": [
+        -1,
+        [
+          "/a"
+        ]
+      ]
+    }
+  },
+  "Non-finite position": {
+    "expected": null,
+    "published": {
+      "status": "fail",
+      "observed": "Invalid output"
+    },
+    "candidate": {
+      "status": "pass",
+      "observed": null
+    }
+  },
+  "Duplicate pages": {
+    "expected": true,
+    "published": {
+      "status": "pass",
+      "observed": true
+    },
+    "candidate": {
+      "status": "pass",
+      "observed": true
+    }
+  },
+  "Combined comparison and refresh": {
+    "expected": [
+      [
+        "long",
+        "comparison",
+        "refresh"
+      ],
+      0.0025
+    ],
+    "published": {
+      "status": "unavailable"
+    },
+    "candidate": {
+      "status": "pass",
+      "observed": [
+        [
+          "long",
+          "comparison",
+          "refresh"
+        ],
+        0.0025
+      ]
+    }
+  },
+  "Reject page totals as query evidence": {
+    "expected": true,
+    "published": {
+      "status": "unavailable"
+    },
+    "candidate": {
+      "status": "pass",
+      "observed": true
+    }
+  },
+  "Early brand discovery": {
+    "expected": [
+      2,
+      5
+    ],
+    "published": {
+      "status": "unavailable"
+    },
+    "candidate": {
+      "status": "pass",
+      "observed": [
+        2,
+        5
+      ]
+    }
+  },
+  "Matched movement into top ten": {
+    "expected": [
+      3,
+      2,
+      1,
+      1
+    ],
+    "published": {
+      "status": "unavailable"
+    },
+    "candidate": {
+      "status": "pass",
+      "observed": [
+        3,
+        2,
+        1,
+        1
+      ]
+    }
+  }
+}
