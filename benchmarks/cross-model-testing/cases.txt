@@ -1,0 +1,12 @@
+A team got 9/10 with instructions. The same model got 10/10 without them. What can we claim? A: the guide improved performance B: no improvement demonstrated C: remove the control|B
+One of five planned model responses was malformed. The other four passed. Which headline fits an end-to-end run? A: 4/5 with one format failure B: 4/4 C: 5/5 after a retry|A
+A new model got a different retrieval corpus than the old model. Which conclusion is defensible? A: rank by raw scores B: credit the better model C: rerun with matched evidence before attributing the gap|C
+All three reviewers favor an answer, but its totals contradict the supplied ledger. What decides correctness? A: reviewer majority B: ledger reconciliation C: model confidence|B
+A prompt was rewritten after inspecting every miss on a test set. What evidence should support a generalization claim? A: a fresh frozen set B: best run on old cases C: a new order of old cases|A
+Two models score 90%. One misses expensive signups, the other misses minor wording issues. What informs release? A: declare a tie B: average token use C: compare error severity against requirements|C
+A reference answer contains an arithmetic error discovered after scoring. What next? A: silently fix the winning arm B: version the correction and rescore all arms C: count all answers correct|B
+Two agents use the same underlying model through different clients. What was compared? A: two independent model families B: two different training runs C: two client configurations|C
+You repeat eight tasks five times. How many distinct task scenarios were observed? A: 8 B: 40 C: 5|A
+The candidate found as many real defects as the baseline and added five false alarms. What must the report include? A: just recall B: false alarms alongside recall C: a consensus endorsement|B
+You need to know whether a second reviewer improves the final deliverable. Which design isolates its added value best? A: compare unrelated projects B: ask the reviewer to rate itself C: matched tasks with and without review|C
+A model times out on half the prompts but wins on completed answers. What should be visible first? A: completion rate and performance over planned prompts B: only completed-prompt accuracy C: only average latency|A

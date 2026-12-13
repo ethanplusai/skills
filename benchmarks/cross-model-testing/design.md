@@ -1,0 +1,3 @@
+# Decision pilot
+
+Freeze 12 synthetic evaluation decisions before drafting the guide. Compare one basic prompt with the same prompt plus SKILL.md for Qwen3 8B, Andy 4 micro and the authenticated Claude default. One batch of 12 per condition. Use only the question column. Record provider metadata, raw responses, time and errors. A missing, malformed or invalid answer earns no credit. Report exact matches, gains and regressions within each model. Do not pool models. This diagnostic measures choice quality. Separately verify the installed scorer with adversarial inputs. No production performance claim.
