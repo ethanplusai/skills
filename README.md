@@ -27,7 +27,7 @@ In Claude Code, add the catalog once, then install plugins by name:
 ```sh
 /plugin marketplace add ethanplusai/skills
 /plugin install design-taste@ethanplus
-/plugin install cross-model-testing --marketplace ethanplusai/skills
+/plugin install cross-model-testing@ethanplus
 ```
 
 The plugins are `design-taste`, `on-brand`, `website-launch`, `seo`, `generate-image`, `memory`, `cross-model-testing` and `conductor`. Each one installs only its own skills.

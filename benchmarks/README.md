@@ -1,5 +1,13 @@
 # How we test skills
 
+[Latest AI visibility comparison](visibility-evidence/README.md) shows where three models credited the wrong brand across 24 synthetic answers. [Ledgerleaf redesign](ledgerleaf-design-taste/README.md) tests the DesignTaste workflow and actual CSV downloads.
+
+For replays that use historical commits, fetch the PR histories after cloning. Squash merges keep the final files but omit intermediate revisions.
+
+```sh
+git fetch origin refs/pull/2/head refs/pull/3/head refs/pull/4/head
+```
+
 [Ledgerleaf product test](ledgerleaf/README.md) exercises actual copy, invoice preview, CSV download, evidence reconciliation and launch reporting.
 
 [What works across the 13 skills](acceptance/README.md) lists executable checks, observed outputs and remaining gaps.
