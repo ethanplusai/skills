@@ -43,7 +43,7 @@ def jobs():
             yield dict(arm=arm, start=start+1, prompt=digest(SYSTEM + "\n" + prompt)), prompt, schema
 
 
-def collect(provider, folder):
+def collect(provider, folder, tasks=jobs, timing=False):
     model = MODELS[provider]
     if provider == "claude":
         meta = dict(provider="Claude Code", model=model,
@@ -56,7 +56,9 @@ def collect(provider, folder):
                     weights=m["digest"], options=OPTIONS)
     folder.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp, (folder / (provider+".jsonl")).open("x") as out:
-        for key, prompt, schema in jobs():
+        import time
+        for key, prompt, schema in tasks():
+            start = time.monotonic()
             if provider == "claude":
                 cmd = ["claude", "-p", "--output-format", "json", "--tools", "",
                        "--disable-slash-commands", "--strict-mcp-config", "--no-session-persistence",
@@ -71,6 +73,8 @@ def collect(provider, folder):
                 if provider == "qwen":
                     body["think"] = False
                 raw = api("generate", body)["response"]
+            if timing:
+                key["elapsed_ms"] = round(1000*(time.monotonic()-start))
             print(json.dumps(dict(key, raw=raw, meta=meta)), file=out, flush=True)
 
 
