@@ -1,5 +1,7 @@
 # How we test skills
 
+[AI visibility target and transfer results](visibility-v2/README.md) shows 95% on the development set and 71.7% on questions held back during tuning. On held-back questions, the revised guide trailed the no-guide comparison by one answer. The interval for improvement over the previous guide includes zero. Seven of the 17 misses involve denominators or missing data (01, 02, 04). The next test should run the panel calculator on raw answer records and verify the decision against its output. Build the interactive report with `python3 benchmarks/dashboard.py benchmarks/visibility-v2 /tmp/visibility-v2.html --visibility`.
+
 [AI visibility follow-up](visibility/README.md) compares the revised guide with the previous PR snapshot on 20 questions. Generate its interactive report with `python3 benchmarks/dashboard.py benchmarks/visibility /tmp/visibility.html --visibility`.
 
 [Read the scorecard](results/README.md) · [Inspect the cases](cases.txt) · [Check the raw tool evidence](results/tools.json) · [Plan a field study](field-study.md)

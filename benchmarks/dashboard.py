@@ -8,15 +8,18 @@ from score import read_rows, render
 
 
 def build(folder, visibility=False):
+    config = json.loads((folder / "run.json").read_text())
     if visibility:
-        from visibility_run import visibility_cases
+        from visibility_run import LATEST, transfer_cases, visibility_cases
         from visibility_score import render as visibility_report
         report = visibility_report(folder)
-        bank = {c["id"]: c for c in visibility_cases()}
+        items = visibility_cases()
+        if config["candidate"] == LATEST:
+            items.extend(transfer_cases())
+        bank = {c["id"]: c for c in items}
     else:
         report = render(folder)
         bank = {c["id"]: c for c in cases(HERE / "cases.txt")}
-    config = json.loads((folder / "run.json").read_text())
     records = []
     for ident in config["cases"]:
         c = bank[ident]

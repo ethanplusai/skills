@@ -109,3 +109,22 @@ class Benchmark(unittest.TestCase):
         self.assertEqual([c["id"] for c in bank[:4]], [c["id"] for c in self.bank if c["topic"] == "ai-visibility"])
         self.assertEqual(render(FOLDER), (FOLDER / "README.md").read_text())
         self.assertIn("visibility-16", dashboard.build(FOLDER, visibility=True))
+
+    def test_visibility_transfer(self):
+        import dashboard
+        from visibility_run import FOLLOWUP, FOLDER, visibility_cases, transfer_cases
+        from visibility_score import render
+        bank = visibility_cases() + transfer_cases()
+        self.assertEqual((len(visibility_cases()), len(transfer_cases())), (20, 20))
+        self.assertEqual(len({c["question"] for c in bank}), 40)
+        self.assertEqual(render(FOLLOWUP), (FOLLOWUP / "README.md").read_text())
+        page = dashboard.build(FOLLOWUP, visibility=True)
+        self.assertIn('transfer-20', page)
+        # Identical questions, prompts and grading keys on the old-guide comparisons.
+        previous = {(r["id"], r["repeat"]): (r["prompt"], r["correct"])
+                    for r in score.read_rows(FOLDER / "trials.jsonl") if r["arm"] == "candidate"}
+        rerun = {(r["id"], r["repeat"]): (r["prompt"], r["correct"])
+                 for r in score.read_rows(FOLLOWUP / "trials.jsonl")
+                 if r["arm"] == "published" and not r["id"].startswith("transfer-")}
+        self.assertEqual(len(previous), 60)
+        self.assertEqual(previous, rerun)
