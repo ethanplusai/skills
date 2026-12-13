@@ -9,13 +9,13 @@ import tempfile
 from output_review import DIR, HERE, SEO, MODELS, briefs, git, jobs
 
 
-def evidence():
+def evidence(rev=SEO, trace=False):
     with tempfile.TemporaryDirectory() as temp:
         root = Path(temp)
 
         def call(script, *args):
             src = root / script
-            src.write_text(git(HERE, SEO, "skills/seobird-seo/scripts/"+script))
+            src.write_text(git(HERE, rev, "skills/seobird-seo/scripts/"+script))
             return json.loads(subprocess.check_output([sys.executable, src, *args], cwd=root, text=True))
 
         header = "Page,Clicks,Impressions\n"
@@ -36,7 +36,7 @@ def evidence():
                      links=["https://"+v for v in links]) for i,(a,p,links) in enumerate(evidence,1)]
         rows.extend(dict(base, id=str(i), status="timeout") for i in [7,8])
         (root/"answers.jsonl").write_text("\n".join(map(json.dumps, rows)))
-        visibility, = call("score_visibility.py","answers.jsonl","--host","vale.example","--brand","Vale")
+        visibility, = call("score_visibility.py","answers.jsonl","--host","vale.example","--brand","Vale", *(["--include-ids"] if trace else []))
         return dict(visibility=visibility, traffic=traffic)
 
 

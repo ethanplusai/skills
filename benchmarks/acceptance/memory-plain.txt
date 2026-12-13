@@ -1,0 +1,13 @@
+```markdown
+# Handoff: Ledgerleaf Billing
+
+**Current decision (May 6):** Monthly billing only, at $12/month.
+
+**Superseded:** The May 2 lifetime-plan proposal was not adopted. Do not build on it.
+
+**Next step:** Sam will test the invoice preview on Friday.
+
+**Open question:** Tax treatment is unknown. It has not been decided or confirmed. Do not assume how tax applies to the $12 price.
+
+**Sources:** This note was built only from the May 2 plan and the May 6 decision. No other sources were available.
+```

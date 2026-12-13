@@ -1,0 +1,15 @@
+# Ledgerleaf handoff
+
+## Decisions
+- **May 6:** Monthly billing only, at $12/month. This is approved.
+- **Superseded:** The May 2 plan proposed a lifetime plan. The May 6 decision replaced it. Do not offer a lifetime plan.
+
+## Next
+1. **Sam, Friday:** Test the invoice preview.
+
+## Open questions
+- How should tax be handled? Unknown. Nobody has decided this yet.
+
+## Notes
+- The source gave dates without a year. The exact Friday date was also not given.
+- No other source is available. Anything not listed above is unconfirmed.

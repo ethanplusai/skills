@@ -12,12 +12,12 @@ PILOT = ROOT / "benchmarks/cross-model-testing"
 
 
 class CrossModel(unittest.TestCase):
-    def run_cli(self, plan, trials, expected=0):
+    def run_cli(self, plan, trials, expected=0, *args):
         with tempfile.TemporaryDirectory() as folder:
             a, b = Path(folder)/"plan", Path(folder)/"trials"
             a.write_text(plan)
             b.write_text(trials)
-            p = subprocess.run([sys.executable, SKILL/"scripts/score.py", a, b], cwd=folder,
+            p = subprocess.run([sys.executable, SKILL/"scripts/score.py", a, b, *args], cwd=folder,
                                capture_output=True, text=True, timeout=10)
         self.assertEqual(p.returncode, expected, p.stderr)
         if expected == 2:
@@ -54,3 +54,11 @@ class CrossModel(unittest.TestCase):
             self.run_cli(plan, json.dumps(row)+"\n"+json.dumps(bad), 2)
         self.run_cli(plan, '{"case":"a",'+json.dumps(row)[1:], 2)
         self.run_cli(plan.replace('["a"]', '["a","a"]'), "", 2)
+
+    def test_details_expose_shared_failures_at_equal_accuracy(self):
+        plan = '{"models":["m"],"cases":["critical"],"repeats":1}'
+        rows = [dict(model="m", case="critical", repeat=1, arm=arm, status=status)
+                for arm, status in [("baseline", "fail"), ("candidate", "timeout")]]
+        result = self.run_cli(plan, "\n".join(map(json.dumps, rows)), 0, "--details")["m"]
+        self.assertFalse(result["regressions"])
+        self.assertEqual(result["review"], [dict(case="critical", repeat=1, baseline="fail", candidate="timeout")])

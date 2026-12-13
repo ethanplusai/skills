@@ -1,5 +1,7 @@
 # How we test skills
 
+[What works across the 13 skills](acceptance/README.md) lists executable checks, observed outputs and remaining gaps.
+
 [Judge full outputs](output-review/README.md) side by side across 13 skills. Vote before seeing which draft used the guide.
 
 [Three-model advice comparison](visibility-models/README.md) reports 288 decisions across Claude, Qwen and Andy. It includes no-guide controls for the advice step, brand rate errors and an exploratory review queue.

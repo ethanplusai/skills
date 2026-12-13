@@ -22,7 +22,7 @@ def labels(xs):
     return xs
 
 
-def score(plan, rows):
+def score(plan, rows, *, details=False):
     if not isinstance(plan, dict) or set(plan) != {"models", "cases", "repeats"}:
         raise ValueError("expected models, cases and repeats")
     models, cases = labels(plan["models"]), labels(plan["cases"])
@@ -45,11 +45,15 @@ def score(plan, rows):
     for model in models:
         counts = {arm: Counter() for arm in ARMS}
         changes = {"gains": [], "regressions": [], "unpaired": []}
+        if details:
+            changes["review"] = []
         for case in cases:
             for rep in range(1, n+1):
                 a, b = [records.get((model, case, rep, arm), "missing") for arm in ARMS]
                 for arm, value in zip(ARMS, (a, b)):
                     counts[arm][value] += 1
+                if details and (a, b) != ("pass", "pass"):
+                    changes["review"].append(dict(case=case, repeat=rep, baseline=a, candidate=b))
                 if "missing" in (a, b):
                     changes["unpaired"].append([case, rep])
                 elif (a == "pass") != (b == "pass"):
@@ -66,11 +70,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
     parser.add_argument("trials", type=Path)
+    parser.add_argument("--details", action="store_true",
+                        help="include both statuses for every pair with at least one non-pass")
     args = parser.parse_args()
     try:
         plan = json.loads(args.plan.read_text(encoding="utf-8"), object_pairs_hook=unique)
         with args.trials.open(encoding="utf-8") as f:
-            result = score(plan, (json.loads(line, object_pairs_hook=unique) for line in f if line.strip()))
+            result = score(plan, (json.loads(line, object_pairs_hook=unique) for line in f if line.strip()),
+                           details=args.details)
         print(json.dumps(result, indent=2))
         if any(row["unpaired"] for row in result.values()):
             parser.exit(1, "Incomplete comparison: missing planned trials\n")
