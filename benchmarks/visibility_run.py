@@ -25,12 +25,27 @@ def transfer_cases():
     return bank
 
 
+HOLDOUT = HERE / "visibility-v3"
+REVISED = "117cc6c90375d9d439fe6d5a7b87f4382e3fce40"
+
+
+def holdout_cases():
+    bank = list(cases(HOLDOUT / "holdout.txt"))
+    for index, case in enumerate(bank, 1):
+        case["id"] = f"holdout-{index:02}"
+    return bank
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
-    parser.add_argument("--transfer", action="store_true", help="Compare the previous guide with its successor")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--holdout", action="store_true", help="Score the frozen third set")
+    mode.add_argument("--transfer", action="store_true", help="Compare the previous guide with its successor")
     args = parser.parse_args()
-    if args.transfer:
+    if args.holdout:
+        run(holdout_cases(), args.output, REVISED, None, 3, baseline=LATEST)
+    elif args.transfer:
         run(visibility_cases() + transfer_cases(), args.output, LATEST, None, 3, baseline=REVISION)
     else:
         run(visibility_cases(), args.output, REVISION, None, 3, baseline=HEAD)

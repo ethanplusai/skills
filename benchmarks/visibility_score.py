@@ -5,7 +5,7 @@ from pathlib import Path
 
 from bench import ARMS, HEAD, HERE, trial
 from score import bounds, check, pct, read_rows, validate
-from visibility_run import FOLDER, LATEST, REVISION, transfer_cases, visibility_cases
+from visibility_run import REVISED, holdout_cases, FOLDER, LATEST, REVISION, transfer_cases, visibility_cases
 
 
 def render(folder, verify=False):
@@ -15,6 +15,10 @@ def render(folder, verify=False):
     bank = visibility_cases()
     if followup:
         bank.extend(transfer_cases())
+    held = meta["candidate"] == REVISED
+    if held:
+        baseline, candidate = LATEST, REVISED
+        bank = holdout_cases()
     initial = json.loads((HERE / "results/run.json").read_text())
     for key in ("runtime", "weights", "model", "options", "instruction", "repeats"):
         check(meta[key] == initial[key], f"Changed setting: {key}")
@@ -22,7 +26,20 @@ def render(folder, verify=False):
     check(meta["cases"] == [c["id"] for c in bank], "Unexpected cases")
     matrix = validate(bank, read_rows(folder / "trials.jsonl"), 3, candidate, baseline=baseline, verify=verify)
     scores = {k: sum(r["answer"] == r["correct"] for r in v.values()) for k, v in matrix.items()}
-    if followup:
+    if held:
+        groups = [("All new questions", bank)]
+        groups.extend((topic.title(), [c for c in bank if c["topic"] == topic])
+                      for topic in dict.fromkeys(c["topic"] for c in bank))
+        lines = ["# AI visibility on unseen questions", "",
+                 "Target of 54 correct choices in 60 attempts. The [questions](holdout.txt) were frozen in "
+                 "[f71e359](https://github.com/ethanplusai/skills/commit/f71e359) before revising the guide. "
+                 "Two drafts were tried on 40 older questions (97/120 and 101/120). The second was selected before this run. The same author wrote the questions and the guide. The 20 scenarios resemble prior cases. "
+                 "Each was presented three times with shuffled choices to local Qwen3 8B. No tools were available.", "",
+                 f"[Previous](https://github.com/ethanplusai/skills/tree/{baseline}) is labeled published in the raw data. "
+                 f"[Revised](https://github.com/ethanplusai/skills/tree/{candidate}) is labeled candidate. "
+                 "Only this new set counts toward the target. The [earlier results](../visibility-v2/README.md) remain separate. "
+                 "This measures decision accuracy. It cannot establish changes in search traffic or citations.", ""]
+    elif followup:
         groups = [("Fixed benchmark", bank[:20]), ("Transfer", bank[20:]), ("Combined", bank)]
         lines = ["# AI visibility revision", "",
                  f"Same local Qwen3 8B model and three shuffled presentations. [Previous guide](https://github.com/ethanplusai/skills/tree/{baseline}) "
@@ -63,7 +80,7 @@ def render(folder, verify=False):
                 misses.append(prompt.splitlines()[-4:]["ABCD".index(r["answer"])][3:])
         lines.append(f"| {key} | {case['question']} | {case['answers'][0]} | {scores[key, 'published']} "
                      f"| {scores[key, 'candidate']} | {', '.join(misses) or 'None'} |")
-    flag = " --transfer" if followup else ""
+    flag = " --holdout" if held else " --transfer" if followup else ""
     lines += ["", "[Settings](run.json) · [All trials](trials.jsonl) · [Original scorecard](../results/README.md)", "",
               "## Reproduce", "", "Use the [same local setup](../README.md). Fetch the PR history if the snapshots are missing.", "",
               "```sh", 'work=$(mktemp -d)', 'python3 benchmarks/visibility_run.py "$work"' + flag,

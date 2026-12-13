@@ -10,10 +10,10 @@ from score import read_rows, render
 def build(folder, visibility=False):
     config = json.loads((folder / "run.json").read_text())
     if visibility:
-        from visibility_run import LATEST, transfer_cases, visibility_cases
+        from visibility_run import REVISED, holdout_cases, LATEST, transfer_cases, visibility_cases
         from visibility_score import render as visibility_report
         report = visibility_report(folder)
-        items = visibility_cases()
+        items = holdout_cases() if config["candidate"] == REVISED else visibility_cases()
         if config["candidate"] == LATEST:
             items.extend(transfer_cases())
         bank = {c["id"]: c for c in items}

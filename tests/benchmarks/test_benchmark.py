@@ -128,3 +128,15 @@ class Benchmark(unittest.TestCase):
                  if r["arm"] == "published" and not r["id"].startswith("transfer-")}
         self.assertEqual(len(previous), 60)
         self.assertEqual(previous, rerun)
+
+    def test_visibility_holdout(self):
+        import dashboard
+        from visibility_run import HOLDOUT, holdout_cases, visibility_cases, transfer_cases
+        from visibility_score import render
+        bank = holdout_cases()
+        self.assertEqual(Counter(c["topic"] for c in bank),
+                         dict(panel=5, attribution=5, access=5, evidence=5))
+        cases = visibility_cases() + transfer_cases() + bank
+        self.assertEqual(len({c["question"] for c in cases}), 60)
+        self.assertEqual(render(HOLDOUT), (HOLDOUT / "README.md").read_text())
+        self.assertIn('holdout-20', dashboard.build(HOLDOUT, visibility=True))

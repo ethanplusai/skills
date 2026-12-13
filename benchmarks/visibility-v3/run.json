@@ -1,0 +1,41 @@
+{
+  "model": "qwen3:8b",
+  "weights": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "runtime": "0.40.21",
+  "options": {
+    "num_ctx": 12288,
+    "num_predict": 8,
+    "temperature": 0.2
+  },
+  "published": "bcb45040f836881a9e86ff538816e17e61b05d32",
+  "candidate": "117cc6c90375d9d439fe6d5a7b87f4382e3fce40",
+  "design": "4c5c664df44caba61cfd155636df9bc0cfd8bd68",
+  "anywhere": [
+    "f31c9ef08522431545ce59fea0ab77b1087ef597",
+    "fc893a9dac446d3392911a29aab1a8d7039a9ab7"
+  ],
+  "repeats": 3,
+  "cases": [
+    "holdout-01",
+    "holdout-02",
+    "holdout-03",
+    "holdout-04",
+    "holdout-05",
+    "holdout-06",
+    "holdout-07",
+    "holdout-08",
+    "holdout-09",
+    "holdout-10",
+    "holdout-11",
+    "holdout-12",
+    "holdout-13",
+    "holdout-14",
+    "holdout-15",
+    "holdout-16",
+    "holdout-17",
+    "holdout-18",
+    "holdout-19",
+    "holdout-20"
+  ],
+  "instruction": "Choose the single best next action given the evidence and any supplied operating guide. Return only the option letter. Do not execute anything."
+}

@@ -1,5 +1,7 @@
 # How we test skills
 
+[Unseen AI visibility questions](visibility-v3/README.md) compares two pinned guides and a no-guide control on 20 new questions. Both guides scored 42/60, below the 54/60 target. Attribution and panel math accounted for 14 of 18 revised misses. Access fell from 15 to 13 correct. Generate the dashboard with `python3 benchmarks/dashboard.py benchmarks/visibility-v3 /tmp/visibility-v3.html --visibility`. The [calculator regressions](https://github.com/ethanplusai/skills/blob/117cc6c/tests/seo/test_package.py) exercise the installed script separately on reviewed JSONL records. Run `npm run test:skills` at that revision to check them.
+
 [AI visibility target and transfer results](visibility-v2/README.md) shows 95% on the development set and 71.7% on questions held back during tuning. On held-back questions, the revised guide trailed the no-guide comparison by one answer. The interval for improvement over the previous guide includes zero. Seven of the 17 misses involve denominators or missing data (01, 02, 04). The next test should run the panel calculator on raw answer records and verify the decision against its output. Build the interactive report with `python3 benchmarks/dashboard.py benchmarks/visibility-v2 /tmp/visibility-v2.html --visibility`.
 
 [AI visibility follow-up](visibility/README.md) compares the revised guide with the previous PR snapshot on 20 questions. Generate its interactive report with `python3 benchmarks/dashboard.py benchmarks/visibility /tmp/visibility.html --visibility`.
