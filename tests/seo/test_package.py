@@ -113,3 +113,25 @@ def test_ai_panel_rate_regressions(tmp_path):
     assert groups["sample"]["linked"] == {"count": 6, "rate": 1/3}
     assert groups["failed"]["named"]["rate"] is None
     assert groups["repeat"]["linked"]["count"] == 2
+
+
+@pytest.mark.parametrize("completed,failed,named,recommended,linked,rates", [
+    (25, 5, 10, 0, 5, (.4, 0, .2)),
+    (50, 10, 20, 5, 0, (.4, .1, 0)),
+    (0, 7, 0, 0, 0, (None, None, None)),
+    (4, 0, 0, 0, 0, (0, 0, 0)),
+])
+def test_ai_panel_signal_rates(tmp_path, completed, failed, named, recommended, linked, rates):
+    """Replay prior model errors through the installed calculator on reviewed records."""
+    base = dict(panel="audit", engine="demo", mode="search", segment="discovery", locale="en-US")
+    rows = [dict(base, id=str(i), status="ok", named=i < named,
+                 recommended=i < recommended,
+                 links=["https://pine.example/a", "https://pine.example/b"]
+                 if i < linked else ["https://press.example/pine"])
+            for i in range(completed)]
+    rows.extend(dict(base, id=f"timeout-{i}", status="timeout") for i in range(failed))
+    panel = tmp_path / "reviewed.jsonl"
+    panel.write_text("\n".join(map(json.dumps, rows)))
+    group, = json.loads(run(tmp_path, "score_visibility.py", panel, "--host", "pine.example").stdout)
+    assert (group["attempts"], group["successful"]) == (completed + failed, completed)
+    assert tuple(group[k]["rate"] for k in ("named", "recommended", "linked")) == rates
