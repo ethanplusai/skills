@@ -86,3 +86,9 @@ A project without a guide still has a brand. It's spread across its best pages, 
 ## Working across brands
 
 When you work for more than one brand (an agency, a portfolio of products, a client project), each project follows its own guide. Never carry one brand's colors, voice or signature elements into another, even when you liked them. If a project has no guide, don't fill the gap with the last brand you worked on. Ask, or write the project its own.
+
+## Check mandatory wording
+
+When the owner has explicit wording requirements, save only those constraints as JSON, such as `{"required":["$12/month","Preview duplicates"],"forbidden":["guaranteed savings"]}`. Run `node <skill-dir>/scripts/check-copy.mjs rules.json copy.txt` on the final visible text. Use a separate check for each required placement. Never treat a style example or every fact in a brief as mandatory wording.
+
+The checker normalizes case, whitespace and Unicode. Exit 1 lists missing or forbidden phrases. Exit 2 means invalid input. Check meaning, amounts, billing periods, visual fit and the actual destination yourself. Matching words cannot prove a claim is true.

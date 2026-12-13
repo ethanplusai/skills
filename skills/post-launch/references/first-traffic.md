@@ -55,3 +55,5 @@ The tool reads Top queries (or Query), Clicks, Impressions and Position. It repo
 Return two channel recommendations, one concrete asset outline per channel, the first page decision and the next review date. Separate verified findings from owner actions. No posting, verification changes, URL submissions or account creation.
 
 Report the fraction of the original 11-30 cohort still visible (`observedCoverage`) alongside the share of matched queries now in the top ten (`matchedTop10Rate`). If only one of ten queries remains and it moved up, report one observed promotion at 10% coverage. Do not generalize the matched rate to the nine missing rows. Null means no denominator.
+
+Inspect `clickChange.brand` and `clickChange.nonBrand` separately. Report the visible change and the change among matched queries. A rise in branded clicks can hide a decline in non-brand search. Before-only and after-only clicks explain export coverage differences. Do not claim that missing queries lost all clicks or that every newly visible query was created by the campaign.

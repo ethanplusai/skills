@@ -58,7 +58,13 @@ def signals(row, aliases):
     return any(present(name) for name in aliases), bool(aliases & picks)
 
 
-def score(lines, hosts, brands=(), *, include_ids=False):
+def unique_fields(pairs):
+    if len(dict(pairs)) != len(pairs):
+        raise ValueError("duplicate JSON field")
+    return dict(pairs)
+
+
+def score(lines, hosts, brands=(), *, include_ids=False, review=None):
     aliases = {normalize(name) for name in brands}
     owned = {hostname(h) for h in hosts}
     groups = {}
@@ -68,7 +74,7 @@ def score(lines, hosts, brands=(), *, include_ids=False):
         if not line.strip():
             continue
         try:
-            row = json.loads(line)
+            row = json.loads(line, object_pairs_hook=unique_fields)
             if not isinstance(row, dict) or any(not isinstance(row.get(k), str) or not row[k].strip()
                                                  for k in (*GROUP, "id", "status")):
                 raise ValueError("missing id, group or status")
@@ -91,11 +97,16 @@ def score(lines, hosts, brands=(), *, include_ids=False):
             if status != "ok":
                 if EVIDENCE.intersection(row):
                     raise ValueError("failed attempt has answer fields")
+                if review is not None:
+                    review[uid] = (key, status, None, (), None)
                 continue
             named, recommended = signals(row, aliases)
             if not isinstance(row.get("links"), list):
                 raise ValueError("links must be an array")
             cited = {link_host(url) for url in row["links"]}
+            if review is not None:
+                review[uid] = (key, status, row.get("answer"), tuple(sorted(row["links"])),
+                               (named, recommended))
             for flag, present in zip(FLAGS, (named, recommended, bool(cited & owned))):
                 counts[flag] += present
                 if include_ids and present:
@@ -115,6 +126,24 @@ def score(lines, hosts, brands=(), *, include_ids=False):
     return result
 
 
+def reviewed_score(primary, secondary, hosts, brands, include_ids):
+    first, second = {}, {}
+    result = score(primary, hosts, brands, include_ids=include_ids, review=first)
+    score(secondary, hosts, brands, review=second)
+    if first.keys() != second.keys():
+        raise ValueError("review ID mismatch: " + json.dumps(sorted(first.keys() ^ second.keys())))
+    conflicts = []
+    for uid, row in first.items():
+        other = second[uid]
+        if row[:-1] != other[:-1]:
+            raise ValueError("review evidence mismatch for " + json.dumps(uid))
+        if row[-1] != other[-1]:
+            conflicts.append(uid)
+    if conflicts:
+        raise ValueError("review required for answer IDs " + json.dumps(sorted(conflicts)))
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("panel", type=Path)
@@ -123,9 +152,18 @@ if __name__ == "__main__":
                         help="derive signals from answer and picks, repeat for aliases of one brand")
     parser.add_argument("--include-ids", action="store_true",
                         help="include matching and failed answer IDs for local reconciliation")
+    parser.add_argument("--review-against", type=Path,
+                        help="withhold rates if a second review disagrees for this target")
     args = parser.parse_args()
     try:
         with args.panel.open(encoding="utf-8-sig") as lines:
-            print(json.dumps(score(lines, args.host, args.brand, include_ids=args.include_ids), indent=2))
+            if args.review_against:
+                if args.panel.samefile(args.review_against):
+                    raise ValueError("use a separate review file")
+                with args.review_against.open(encoding="utf-8-sig") as other:
+                    result = reviewed_score(lines, other, args.host, args.brand, args.include_ids)
+            else:
+                result = score(lines, args.host, args.brand, include_ids=args.include_ids)
+            print(json.dumps(result, indent=2))
     except (OSError, ValueError) as error:
         parser.error(str(error))

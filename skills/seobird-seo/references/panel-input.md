@@ -53,3 +53,13 @@ Check each decision against the phrase that supports it before building the pick
 Keep a stable ID for each answer and target pair. Match one boolean to each ID and reject missing, extra or malformed decisions. Preserve the supporting phrase for review. Resolve disagreements before aggregating. An invalid output is not a measured negative.
 
 For a labeled sample, report how many actual recommendations the workflow found, how many endorsements it invented and the rate error for each brand. Equal overall totals can hide credit assigned to the wrong brand. Compare the same prompts and targets across models and keep provider, model version, locale and search mode separate.
+
+### Check two independent reviews
+
+Give each reviewer the same evidence and stable IDs. Keep reviewer identity outside the panel. The engine field describes the original answer source. Run the following on separate files for the same target.
+
+```sh
+python3 "<skill folder>/scripts/score_visibility.py" first.jsonl --brand Pine --host pine.example --review-against second.jsonl --include-ids
+```
+
+The script matches by ID even when row order differs. A missing ID, changed evidence or different target decision blocks the report with exit 2. Read the disputed answers, preserve the original reviews and resolve the conflict against the supporting phrase before reporting. Agreement is not proof. Sample agreements too. In manual mode the script can compare labels and destinations but cannot verify absent prose. Never copy one review to manufacture a second.

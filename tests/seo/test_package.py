@@ -159,3 +159,17 @@ def test_reconcile_truncated_losses(tmp_path):
     assert result["before_only_clicks"] == 90 and result["after_only_clicks"] == 140
     assert result["matched_gross_loss"] == 600 and result["matched_gross_gain"] == 300
     assert len(result["losses"]) == 1 and result["losses"][0]["share_of_matched_loss"] == .75
+
+
+def test_secondary_review_holds_rates_on_disagreement(tmp_path):
+    doc = (SKILL / "references/panel-input.md").read_text()
+    raw = doc.split("## Text mode")[1].split("```json\n")[1].split("```")[0]
+    a, b = tmp_path/"a", tmp_path/"b"
+    a.write_text(raw)
+    b.write_text(json.dumps(dict(json.loads(raw), picks=["Pine"])))
+    args = [a, "--host", "pine.example", "--brand", "Pine", "--review-against", b]
+    blocked = run(tmp_path, "score_visibility.py", *args, success=False)
+    assert "review required" in blocked.stderr and not blocked.stdout
+    b.write_text(raw)
+    verified, = json.loads(run(tmp_path, "score_visibility.py", *args).stdout)
+    assert verified["recommended"]["rate"] == 0

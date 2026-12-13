@@ -42,6 +42,24 @@ function report(before, after, terms) {
     }
     return out
   }
+  function reconcile(label) {
+    let matched = 0, gains = 0, losses = 0, beforeOnlyClicks = 0, afterOnlyClicks = 0
+    for (const row of before.values()) {
+      if (segment(row.query) !== label) continue
+      const next = after.get(row.query)
+      if (!next) { beforeOnlyClicks += row.clicks; continue }
+      matched++
+      const delta = next.clicks - row.clicks
+      gains += Math.max(0, delta)
+      losses += Math.max(0, -delta)
+    }
+    for (const row of after.values()) {
+      if (segment(row.query) === label && !before.has(row.query)) afterOnlyClicks += row.clicks
+    }
+    return { matched, gains, losses, beforeOnlyClicks, afterOnlyClicks,
+      matchedClickDelta: matched ? gains - losses : null,
+      visibleClickDelta: gains - losses + afterOnlyClicks - beforeOnlyClicks }
+  }
   const cohort = [...before.values()].filter(range)
   const missing = cohort.filter(r => !after.has(r.query))
   const moved = cohort.filter(r => after.get(r.query)?.position <= 10)
@@ -49,6 +67,7 @@ function report(before, after, terms) {
   const show = rows => rows.slice(0, 20).map(r => ({ ...r, segment: segment(r.query) }))
   return {
     visibleBefore: summary(before), visibleAfter: summary(after),
+    clickChange: { brand: reconcile('brand'), nonBrand: reconcile('nonBrand') },
     prior11to30: {
       total: cohort.length, matched: cohort.length - missing.length, missing: missing.length,
       movedToTop10: moved.length,
