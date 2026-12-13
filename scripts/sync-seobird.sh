@@ -13,7 +13,7 @@ fi
 stage=$(mktemp -d "$root/skills/.sync.XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
 git -C "$source_repo" archive "$commit:$skill" | tar -xf - -C "$stage"
-for file in SKILL.md scripts/compare_pages.py scripts/find_queries.py scripts/research/doctor.py; do
+for file in SKILL.md scripts/compare_pages.py scripts/find_queries.py scripts/score_visibility.py scripts/research/doctor.py; do
   test -s "$stage/$file" || { echo "Missing $file" >&2; exit 1; }
 done
 test -x "$stage/scripts/research/seo" || { echo "Missing executable research CLI" >&2; exit 1; }

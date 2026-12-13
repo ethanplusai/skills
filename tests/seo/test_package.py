@@ -81,3 +81,16 @@ def test_reject_duplicate_rows(tmp_path, script):
     args = [csv, csv] if pages else [csv]
     result = run(tmp_path, script, *args, success=False)
     assert "duplicate" in result.stderr and not result.stdout
+
+
+def test_ai_panel_installed_example(tmp_path):
+    doc = (SKILL / "references/panel-input.md").read_text()
+    example = doc.split("```json\n")[1].split("```")[0]
+    panel = tmp_path / "panel.jsonl"
+    panel.write_text(example)
+    result = run(tmp_path, "score_visibility.py", panel, "--host", "pine.example")
+    group, = json.loads(result.stdout)
+    assert group["successful"] == 2
+    assert group["failures"]["timeout"] == 1
+    assert group["named"] == {"count": 1, "rate": .5}
+    assert group["recommended"]["count"] == group["linked"]["count"] == 0

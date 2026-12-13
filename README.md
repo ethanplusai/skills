@@ -104,6 +104,8 @@ docs/                               longer guides for the bigger plugins
 
 Some of these started as their own repos, which now point here: [website-launch-skills](https://github.com/ethanplusai/website-launch-skills), [generate-image-skill](https://github.com/ethanplusai/generate-image-skill) and [conductor](https://github.com/ethanplusai/conductor). Their full commit history came with them. `memory` replaces my older [claude-ideas](https://github.com/ethanplusai/claude-ideas) command.
 
+For AI visibility, ask the skill to score a reviewed panel of assistant answers. The [offline calculator](skills/seobird-seo/references/panel-input.md) reports mentions, recommendations and links to your own sites separately, with failed attempts excluded from rates. The [access review](skills/seobird-seo/references/ai-visibility.md) checks whether crawlers can reach the facts behind an answer.
+
 ## Validate a checkout
 
 Run `npm test` for the catalog, conductor and website launch suites, `npm run test:skills` for YAML, nested links, brand guidance and offline SEO scenarios, and `uvx --with "pillow<13" pytest tests/generate-image` for image tooling. These checks use fixtures. They do not measure how often a model selects a skill or whether a page will rank.

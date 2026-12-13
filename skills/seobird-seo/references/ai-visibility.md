@@ -1,31 +1,37 @@
-# AI visibility and agent access
+# AI visibility
 
-First determine the question. “Do assistants recommend us?”, “Can a search service index this page?”, “Can an agent finish signup?” and “Did referred visitors buy?” require different evidence.
+Identify the target brand, verified hosts and question. For a full audit, consult [the evidence guide](visibility-review.md) for sampling, provider policies, reports and retests.
 
-## Measure what appears
+## Attribute an answer to the correct brand
 
-Build a small panel from genuine buyer questions: category discovery, narrow use cases, comparisons, objections and branded factual checks. Include brand-free questions when measuring discovery. Store prompt text, engine, search mode, date, language, location if known, run count, response or excerpt, brands named, recommendation context, cited URLs, and factual discrepancies. Allow independent flags for named, recommended and linked. A competitor comparison can name the brand and recommend against it. A failed run stays missing data. Repeat under the same conditions and label variability.
+Score three independent events for the target. A competitor's endorsement and links belong exclusively to the competitor.
 
-For a panel of ten successful responses, four brand mentions and two links to the domain mean 4/10 mentions and 2/10 linked responses **in that sample**. A third-party comparison naming the brand is a separate attribution. Do not treat ten prompts as the site's share of all AI search. Frequencies from different providers or changed prompt sets need separate denominators.
+- Named requires the answer itself to mention the target or its alias.
+- Recommended requires an affirmative choice of the target. A warning against it is negative evidence.
+- Linked requires at least one URL on a verified target host. Count each answer once. A review on another domain is third-party evidence.
 
-Check first-party reporting before buying more samples. Use Google's generative AI report when available. Label query groups, impression share and clicks using the report's actual definitions. An AI impression already included in the overall Search report must not be added again. A grouped query is not a verbatim user prompt. In Bing AI Performance, inspect citation counts, grounding query to page mapping and commercial/comparison intent where exposed. Record the exact report and scope. If a connector lacks a field present in the UI, request an export or report it unavailable. Acquisition analytics can measure attributable referral sessions and conversions; missing referrers prevent a complete census. [Google report details](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights) · [Bing AI visibility reports](https://blogs.bing.com/search/2026/6/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare/)
+Example: “Prefer Cedar over Elm” with only a Cedar link gives Elm a mention alone. Cedar earns all three flags.
 
-## Trace one answer
+## Use the right denominator
 
-Inspect each cited page and the passage that actually supports the response. Record whether it is owned, a directory, a comparison, a review, documentation or a discussion. When the reported price is wrong, trace the cited price to its plan, currency, billing term and date. Verify current facts against the owner. Correct the page where the discrepancy begins. If the source is external, draft a specific correction with evidence for the owner. Avoid treating an uncited source as the cause. Useful independent reviews, reproducible benchmarks and firsthand demos can fill genuine evidence gaps. Leave outreach, posting and account creation to an authorized task.
+Subtract failed, timed-out and unusable attempts before dividing. Valid answers omitting the target stay in the denominator. Divide the count for each flag by completed usable answers in the same group. Report undefined when none succeeded.
 
-## Inspect access on the public URLs in scope
+Example: 15 attempts minus 3 failures leaves 12 usable answers. Four answers linking to the target means 4/12 (33.3%) linked. Keep models, modes, locales, periods and branded versus discovery questions separate. For batches run the [offline panel calculator](panel-input.md) on reviewed flags and links.
 
-1. Sample a homepage, the page that should answer the question, a conversion or docs page, and a known-missing path. Record redirect chain, final status, content type, canonical and robots directives. Inspect the body: a 200 challenge or empty app shell does not demonstrate access to the answer.
-2. Compare raw HTML, the rendered page and, for a browser interaction, the accessibility tree. Check whether the same price, limitation, main text, descriptive links and named form controls are available. Identify the first failed step and the smallest fix. Most AI crawlers fetch raw HTML and do not run JavaScript, so when the price, product or main text appears only after rendering, rank that above a block on one host while another host serves the same pages. Stop before submitting a form or purchasing anything. Verify markup describes visible content.
-3. Read the robots rules for the exact origin, path and agent. Distinguish indexing (OAI-SearchBot, Claude-SearchBot, PerplexityBot), training (GPTBot, ClaudeBot), user-initiated fetching (ChatGPT-User, Claude-User, Perplexity-User), and interactive browsers. Names change, so confirm them in the vendor docs and say when you could not. Vendor policies differ. Record the matched rule and documented behavior separately. Preserve the owner's training preference. A request carrying a bot user-agent is a smoke test; verified logs or vendor identity checks are needed to establish actual bot access. Report CDN challenges as observations and request owner-side logs if the cause is unknown. Never remove broad security controls to improve a score. Repeat these checks on every host a link might use (the apex, www, http and any old domain): a CDN or firewall can block bots or serve a different robots.txt on one host while the other is open, and the impact depends on whether anything links to that host.
-4. If an agent client benefits from Markdown, compare HTML with a request advertising `Accept: text/markdown`. Check returned type, `Vary: Accept`, content signals and whether terms, tables and links survived conversion. HTML alone can answer the question. Treat Markdown, llms.txt, a searchable API or MCP discovery as optional usability work for a named consumer. No special AI schema or alternate file establishes inclusion. Check current provider docs before advising any dashboard or policy change. If you cannot reach them, give the change, say the docs were not checked, and name the owner-side check that confirms it.
-5. If the product is developer-facing, trace one documented installation path using a disposable environment and no real credentials when authorized. Identify the first incorrect package name, missing prerequisite or unclear auth step. Separate this product usability issue from search eligibility.
+## Correct the evidence
 
-Report URL, intended reader or agent, observed evidence, consequence, smallest fix and owner-only check. Put a blocked money page ahead of an optional representation. A noindexed or unlisted page may be private on purpose: present it as a question for the owner, not a defect. When only access was checked, say so: whether assistants actually cite the site needs the sample panel or a first-party report above, and is the one input to name. [Google AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) · [OpenAI bot roles](https://developers.openai.com/api/docs/bots) · [Anthropic bot policy](https://privacy.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) · [Perplexity crawler guidance](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) · [Cloudflare Markdown negotiation](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/)
+Trace a disputed claim to the exact cited passage. Check plan, currency, billing period and date against current owner evidence. Distinguish a stale source from an assistant misreading it. Draft corrections for external sources without sending. Retest the same questions after a verified change. Report source, uncertainty, smallest useful action and recheck.
 
-## Turn recurring citations into one action
+## Choose what to fix first
 
-For a weekly panel, group cited URLs by the actual article, retaining the original links. Count each article once per successful response. Separate brand-free discovery from branded fact checks. If one comparison recurs, identify its inclusion criteria and the missing proof. Draft a correction with a dated benchmark, sample size, method and source, or demonstrate the same buyer task in a short video. In a community thread, respect its rules and disclose any affiliation. Never manufacture endorsements.
+Trace both direct and alternate entry paths. Distinguish a broken destination from a broken route.
 
-Compare the product category, audience, job and limitations across the homepage, README and active directory profiles. Flag conflicting claims with evidence. Track attributable AI referrals separately from Google organic. If a buyer volunteered the question they asked, add a de-identified version to the next panel and mark the cohort change. Recheck existing prompts after the source updates.
+| Observation | First action | Follow-up |
+| --- | --- | --- |
+| The primary URL works but key facts require JavaScript, and an alternate hostname fails | Server-render the missing facts in the initial HTML on the primary page | Also check redirects and access on the alternate host. A repaired redirect still leads to unreadable content until the destination is fixed. |
+| No path reaches the answer | Investigate the shared access failure | Verify the response body after access is restored |
+| The answer is present and reachable but an alias fails | Diagnose that alias for the specific agent and path | Recheck legitimate requests through both paths |
+
+Check raw HTML, rendered page and robots rules for each origin. A simulated bot request does not establish real crawler behavior. Verify owner logs before assigning cause. Keep search access independent of training permissions. Preserve safeguards and ask about intentional noindex. Optional Markdown and llms.txt cannot guarantee inclusion. A fetch alone leaves citations unmeasured.
+
+**Worked audit.** A ticket seller's main domain returns 200 with an empty shell. The event dates and prices appear only after client rendering. An old www link also returns 403 to one search bot. The main defect is missing initial HTML across the event catalog. First expose the dates and prices as text on the destination. Investigate the www issue alongside that repair, then verify both routes. Fixing only the 403 would send the bot to a blank schedule. If all routes were blocked, restoring legitimate access would come first.
