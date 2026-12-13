@@ -201,6 +201,12 @@ export const externalUnverifiable = define({
   },
 })
 
+function devDestination(ctx, entry, own) {
+  if (!entry?.response?.chain?.length) return false
+  const host = hostOf(entry.finalUrl)
+  return host !== null && !own.has(host) && scanText(host, DEV_HOSTS, { extraHosts: ctx.target.devHosts }).length > 0
+}
+
 export const toDevHost = define({
   id: 'links.to-dev-host',
   severity: 'blocker',
@@ -210,7 +216,7 @@ export const toDevHost = define({
     const staging = ctx.target.staging
     const extraHosts = ctx.target.devHosts
     const own = ownHosts(ctx)
-    return perPage(ctx, toDevHost, (entry) => webLinks(entry).filter((link) => {
+    const findings = perPage(ctx, toDevHost, (entry) => webLinks(entry).filter((link) => {
       const host = hostOf(link.href)
       if (host === null || own.has(host)) return false
       return scanText(host, DEV_HOSTS, { extraHosts }).length > 0
@@ -223,6 +229,19 @@ export const toDevHost = define({
       evidence: [url(entry.url), ...hits.slice(0, EVIDENCE_LIMIT).map((link) => html(`<a href="${link.href}">${label(link) || '(no text)'}</a>`))],
       fix: 'Point the links at the production urls, and check the build for a hardcoded base url.',
     }))
+    for (const entry of ctx.crawl.pages) {
+      if (!ctx.crawl.internalLinks.has(entry.url) || !devDestination(ctx, entry, own)) continue
+      const [page] = ctx.crawl.internalLinks.get(entry.url)
+      findings.push(emit(toDevHost, {
+        page,
+        severity: staging ? 'high' : 'blocker',
+        title: 'An internal link redirects to a development host',
+        detail: 'The final destination is a development environment. A successful HTTP response does not verify a live transaction.',
+        evidence: [url(page), url(entry.url), url(entry.finalUrl)],
+        fix: 'Check the redirect destination against the intended production host and retest the route without submitting a transaction.',
+      }))
+    }
+    return findings
   },
 })
 
@@ -250,10 +269,11 @@ export const toRedirectingInternal = define({
   catches: 'A same-origin link written to the old url, so every visit costs an extra round trip.',
   run(ctx) {
     const byUrl = pageIndex(ctx)
+    const own = ownHosts(ctx)
     const out = []
     for (const [target, referrers] of ctx.crawl.internalLinks) {
       const entry = byUrl.get(target)
-      if (entry === undefined || entry.url !== target) continue
+      if (entry === undefined || entry.url !== target || devDestination(ctx, entry, own)) continue
       const chain = entry.response?.chain ?? []
       if (chain.length === 0) continue
       const pages = uniq(referrers)

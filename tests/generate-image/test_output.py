@@ -56,3 +56,17 @@ def test_numbered_outputs_multiple():
         Path("a/hero-2.webp"),
         Path("a/hero-3.webp"),
     ]
+
+
+def test_exif_orientation_before_cover_crop(tmp_path):
+    # Rotating a horizontal red/blue split must yield a vertical split.
+    source = Image.new("RGB", (64, 32), "red")
+    source.paste("blue", (32, 0, 64, 32))
+    source.getexif()[274] = 6
+    out = tmp_path / "portrait.png"
+    save_image(finalize_image(source, 32, 64), out)
+    with Image.open(out) as result:
+        assert result.size == (32, 64)
+        assert result.getpixel((16, 8)) == (255, 0, 0)
+        assert result.getpixel((16, 56)) == (0, 0, 255)
+        assert result.getexif().get(274, 1) == 1

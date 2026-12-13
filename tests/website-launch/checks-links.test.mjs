@@ -199,3 +199,13 @@ test('links.skip-link-missing is reported once for the site, listing the pages t
   assert.match(evidenceText(found[0]), /links\.test\//)
   assert.ok(!has(await good(), 'links.skip-link-missing'))
 })
+
+test('production checkout that redirects to a configured sandbox is a blocker', async () => {
+  const target = 'https://links.test/old'
+  const finalUrl = 'https://sandbox.example/pay'
+  const records = { [target]: { status: 200, finalUrl, chain: [{ url: target, status: 302, location: finalUrl }], headers: { 'content-type': 'text/html' }, body: '<p>Pay</p>' } }
+  const findings = await run('links-site.json', { url: 'https://links.test/', records, devHosts: ['sandbox.example'], cacheTag: 'sandbox-payment' })
+  const issue = of(findings, 'links.to-dev-host').find(f => evidenceText(f).includes('sandbox.example'))
+  assert.equal(issue?.severity, 'blocker')
+  assert.ok(!of(findings, 'links.to-redirecting-internal').some(f => evidenceText(f).includes('sandbox.example')))
+})

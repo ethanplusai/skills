@@ -14,6 +14,8 @@ Run `node <skill-dir>/scripts/digest.mjs [--md]`.
   `{id, agent, project, cwd, status, since, last, heuristic?}`.
 - With `--md`: `{ok, markdown}`; paste the markdown to the user as is.
 
+Preserve coverage warnings even in a short digest. A missing transcript means the latest request is unknown. An empty waiting group cannot establish that every client is clear if a client could not be read.
+
 Groups, in order:
 
 1. **Waiting on you.** Claude Code sessions whose status is `waiting` (exact). Codex

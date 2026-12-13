@@ -24,6 +24,7 @@ export function createWorktree({ repo, slug }) {
     return { ok: false, error: "refused", hint: "not a git repository root" };
   }
   const st = git(root, ["status", "--porcelain"]);
+  if (st.status !== 0) return { ok: false, error: "refused", reason: "status_failed", hint: "git status failed. Verify the repository before retrying." };
   if (st.stdout.trim()) return { ok: false, error: "refused", reason: "dirty", hint: "commit or stash first; worktree never stashes for you" };
   const target = path.join(path.dirname(root), `${path.basename(root)}-${slug}`);
   if (fs.existsSync(target)) return { ok: false, error: "refused", hint: `${target} already exists` };
