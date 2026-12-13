@@ -42,7 +42,7 @@ The plugins are `design-taste`, `on-brand`, `website-launch`, `seo`, `generate-i
 | --- | --- |
 | `pre-launch` | A launch gate for a website's repo: the checks that must pass before it goes live. |
 | `launch-audit` | A read-only audit of a staging or live site: links, SEO, accessibility, forms, performance, redirects and more. |
-| `post-launch` | Cutover checks on launch day, then a 30-day watch. |
+| `post-launch` | Cutover checks, a 30-day technical watch and an eight-week plan for first traffic. Choose communities, plan demos and measure branded searches and early rankings with Search Console exports. |
 
 These three share one engine, so install them together. See [the website-launch guide](docs/website-launch/README.md).
 
