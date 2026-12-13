@@ -1,0 +1,24 @@
+@seobird-seo panel ai-visibility
+Of 25 measured responses, five linked the company. Another five calls failed before returning text. What fraction of measured responses linked it?|20 percent|One sixth|25 percent|One half
+A run produced seven timeouts and no answers. A rerun returned four good answers, none mentioning us. Which pair of mention rates fits?|Missing then 0%|0% then 0%|Missing then missing|0% then missing
+One answer links a help article, a blog and pricing on our domain. Three other answers link only outside sources. How many answers link us?|One|Three|Four|Zero
+A tracking spreadsheet contains 60 attempts, 10 failures, 20 successful brand mentions and 5 successful recommendations. Recommendation rate across completed answers?|10%|25%|8.33%|40%
+Week A used only product-name prompts. Week B used only generic buying questions. What should the report do?|Separate the cohorts|Call it a trend in discovery|Average the weeks into one baseline|Infer the impact of a title edit
+@seobird-seo attribution ai-visibility
+The buyer is told to choose Orbit over Muse, with a link to Muse's refund policy only. For Muse, what flags are supported?|Named and linked|Named and recommended|Recommendation only|All three
+An answer says pick Rill for schools and provides only a newspaper article. How many direct Rill links does this establish?|Zero|One|Two|One per school
+A reviewer includes a vendor in a top ten list. The assistant cites that list without mentioning the vendor or pointing to its domain. What is observed?|Third-party coverage|A direct mention|An explicit recommendation|An owned link
+The host list contains shop.example and docs.shop.example. Which citation qualifies as a direct link?|https://docs.shop.example/help|https://shop.example.test/help|https://unlisted.shop.example|https://press.example/shop.example
+The assistant says River and Hill exist, chooses Hill and links Hill only. What evidence is there for River?|A mention|An owned link|A positive buying recommendation|No mention
+@seobird-seo access ai-visibility
+Only the campaign alias blocks a verified search agent. The main product page already exposes all facts and receives direct links. What repair fits?|Fix the alias route|Rewrite all product descriptions|Prerender the existing HTML again|Open training access
+A working canonical event page hides dates until hydration and an old host intermittently fails. Which change makes dates available to plain HTML readers?|Render the dates on the server|Refresh old host DNS alone|Fix a stale sitemap timestamp|Add a new training crawler policy
+A synthetic request using a crawler name returns HTTP 200. Which claim is supported?|That test request succeeded|Every official crawler can fetch it|The brand is cited|The provider indexed this page
+A product section was deliberately kept private. An audit flags noindex. What first?|Check intended visibility with the owner|Remove the directive|Submit the section for discovery|Link every private URL from the homepage
+The owner wants to check Claude search eligibility without changing training access. Which agent is relevant?|Claude-SearchBot|ClaudeBot|GPTBot|ChatGPT-User
+@seobird-seo evidence ai-visibility
+An answer reports a yearly contract as month to month. Which check is most useful?|Inspect the cited contract term and current offer|Change the canonical link|Request a new crawl without checking facts|Compare general domain authority
+The only evidence is a server log showing a search fetch of our FAQ. What is the answer citation rate?|Unknown|0%|100%|50%
+A product gets three AI referrals. None has a recorded conversion. Can we infer the number of recommendations made in generated answers?|No|Exactly three|Zero|At least three
+A platform counts 90 total clicks including 12 AI clicks. What overall count belongs in the report?|90|102|78|12
+Our guide and a cited third-party article disagree about available regions. Owner records confirm the guide. What is appropriate before obtaining outreach permission?|Prepare a sourced correction|Email the third-party editor|Change the guide to match the article|Remove region information
