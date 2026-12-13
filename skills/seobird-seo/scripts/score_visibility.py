@@ -9,7 +9,9 @@ from urllib.parse import urlsplit
 
 GROUP = ("panel", "engine", "mode", "locale", "segment")
 FLAGS = ("named", "recommended", "linked")
-EVIDENCE = {"named", "recommended", "links"}
+MANUAL = {"named", "recommended"}
+TEXT = {"answer", "picks"}
+EVIDENCE = MANUAL | TEXT | {"links"}
 
 
 def hostname(value):
@@ -32,7 +34,32 @@ def link_host(url):
     return hostname(parts.hostname)
 
 
-def score(lines, hosts):
+def normalize(value):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("expected nonempty text")
+    return " ".join(value.casefold().split())
+
+
+def signals(row, aliases):
+    if not aliases:
+        if TEXT.intersection(row) or not all(type(row.get(k)) is bool for k in MANUAL):
+            raise ValueError("use reviewed booleans or select --brand for answer and picks")
+        return row["named"], row["recommended"]
+    if MANUAL.intersection(row) or not isinstance(row.get("picks"), list):
+        raise ValueError("expected answer and picks without manual flags")
+    prose = normalize(row.get("answer"))
+    picks = {normalize(item) for item in row["picks"]}
+
+    def present(name):
+        return re.search(r"(?<!\w)" + re.escape(name) + r"(?!\w)", prose) is not None
+
+    if not all(present(name) for name in picks):
+        raise ValueError("picks must be literal names from the answer")
+    return any(present(name) for name in aliases), bool(aliases & picks)
+
+
+def score(lines, hosts, brands=()):
+    aliases = {normalize(name) for name in brands}
     owned = {hostname(h) for h in hosts}
     groups = {}
     seen = set()
@@ -60,13 +87,12 @@ def score(lines, hosts):
                 if EVIDENCE.intersection(row):
                     raise ValueError("failed attempt has answer fields")
                 continue
-            if not all(type(row.get(k)) is bool for k in ("named", "recommended")):
-                raise ValueError("named and recommended must be booleans")
+            named, recommended = signals(row, aliases)
             if not isinstance(row.get("links"), list):
                 raise ValueError("links must be an array")
             cited = {link_host(url) for url in row["links"]}
-            counts["named"] += row["named"]
-            counts["recommended"] += row["recommended"]
+            counts["named"] += named
+            counts["recommended"] += recommended
             counts["linked"] += bool(cited & owned)
         except ValueError as exc:
             raise ValueError(f"line {number}: {exc}") from exc
@@ -86,9 +112,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("panel", type=Path)
     parser.add_argument("--host", action="append", required=True)
+    parser.add_argument("--brand", action="append", default=[],
+                        help="derive signals from answer and picks, repeat for aliases of one brand")
     args = parser.parse_args()
     try:
         with args.panel.open(encoding="utf-8-sig") as lines:
-            print(json.dumps(score(lines, args.host), indent=2))
+            print(json.dumps(score(lines, args.host, args.brand), indent=2))
     except (OSError, ValueError) as error:
         parser.error(str(error))

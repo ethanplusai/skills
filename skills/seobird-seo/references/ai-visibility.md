@@ -17,6 +17,8 @@ If the canonical page loads, compare its raw and rendered text before prioritizi
 
 ## Identify the beneficiary of each signal
 
+For answer transcripts, use [text mode](panel-input.md#text-mode). Separate visible prose from destination URLs and source titles. For each reply, list the literal names the assistant advises the buyer to choose in `picks`. Include conditional selections for the audience specified. Exclude rejected options, neutral listings and opinions attributed only to someone else. Review ambiguous advice in context. Run the calculator once per brand with the same picks and links.
+
 First isolate the requested brand. Underline its name in the answer, identify who the buyer is advised to choose, then read each destination hostname. These are three independent tests. A losing option still gets a mention. A positive suggestion supported solely by press coverage gets a recommendation and zero owned links.
 
 Use a separate row per target. Award a mention for a name in the answer, a recommendation for positive buying advice and a link for an exact verified destination host. Treat lookalike hostnames and unlisted subdomains as external even when they contain the target name. A brand appearing only in a source article has indirect exposure.

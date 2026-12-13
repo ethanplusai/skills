@@ -135,3 +135,14 @@ def test_ai_panel_signal_rates(tmp_path, completed, failed, named, recommended, 
     group, = json.loads(run(tmp_path, "score_visibility.py", panel, "--host", "pine.example").stdout)
     assert (group["attempts"], group["successful"]) == (completed + failed, completed)
     assert tuple(group[k]["rate"] for k in ("named", "recommended", "linked")) == rates
+
+
+def test_text_panel_example(tmp_path):
+    doc = (SKILL / "references/panel-input.md").read_text()
+    panel = tmp_path / "answer.jsonl"
+    panel.write_text(doc.split("## Text mode")[1].split("```json\n")[1].split("```")[0])
+    for name, expected in [("Pine", [1, 0, 1]), ("Cedar", [1, 1, 0])]:
+        result = run(tmp_path, "score_visibility.py", panel, "--brand", name,
+                     "--host", name.lower() + ".example")
+        group, = json.loads(result.stdout)
+        assert [group[k]["count"] for k in ("named", "recommended", "linked")] == expected
