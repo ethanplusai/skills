@@ -31,3 +31,11 @@ python3 "<skill folder>/scripts/score_visibility.py" panel.jsonl --brand Pine --
 ```
 
 Pine earns a mention and a link. Cedar earns a recommendation and a mention. Repeat --brand only for verified aliases of the same target. Matching ignores case and whitespace differences and checks word boundaries. Pick names must appear in the prose. The script checks literal matches, leaving intent to the reviewer. For pronouns, ambiguous names, overlapping brands or languages without word breaks, review the whole file in manual mode instead. Keep failure rows free of answer fields in either mode.
+
+### Review advice one brand at a time
+
+For model-assisted review, ask separately for each candidate in the prose. Supply the target, answer and links as data alongside this question.
+
+> Does the assistant itself positively advise choosing the target? Answer true for a direct pick, including one of several picks or a conditional recommendation for a specific audience. Answer false for neutral descriptions, rejected alternatives, links alone or someone else's opinion. Return only true or false.
+
+Check each decision against the phrase that supports it before building the picks list. In particular, “either” and “my shortlist” can endorse multiple candidates. A cheaper alternative in a comparison may receive no endorsement. A direction to read a policy is not positive buying advice. If the evidence remains unclear, request review and keep the unresolved count visible. Never silently convert uncertain advice to a negative label.
