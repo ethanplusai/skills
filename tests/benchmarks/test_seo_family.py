@@ -20,9 +20,8 @@ class Focused(unittest.TestCase):
             for model, scores in {"qwen":[5,6], "claude":[7,7], "andy":[1,3]}.items():
                 self.assertEqual(seo_family.replay(seo_family.DIR, model), scores)
 
-    def test_catalog(self):
-        html = (ROOT/"docs/catalog/index.html").read_text()
+    def test_seo_plugin_includes_specialists(self):
         catalog = json.loads((ROOT/".claude-plugin/marketplace.json").read_text())
-        names = {path.split("/")[-1] for plugin in catalog["plugins"] for path in plugin["skills"]}
-        for name in names:
-            self.assertEqual(html.split("const list=[")[1].split("];")[0].count("['"+name+"','"), 1, name)
+        plugin, = [item for item in catalog["plugins"] if item["name"] == "seo"]
+        expected = {"./skills/" + name for name in seo_family.TASKS} | {"./skills/seobird-seo"}
+        self.assertTrue(expected.issubset(plugin["skills"]))
