@@ -5,6 +5,8 @@ import sys
 import tempfile
 import unittest
 
+SPECIALISTS = set(json.loads((Path(__file__).resolve().parents[2]/"benchmarks/seo-family/tasks.json").read_text()))
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "benchmarks"))
 import output_checks as review
@@ -14,7 +16,7 @@ class Outputs(unittest.TestCase):
     def test_complete_pairs(self):
         pairs = review.records(review.DIR)
         names = {p.parent.name for p in (ROOT/"skills").glob("*/SKILL.md")}
-        self.assertEqual({p["skill"] for p in pairs}, names | {"design-taste", "anywhere"})
+        self.assertEqual({p["skill"] for p in pairs} | SPECIALISTS, names | {"design-taste", "anywhere"})
         self.assertEqual(len({p["id"] for p in pairs}), 18)
         page = review.build(review.DIR)
         self.assertNotIn("/*DATA*/", page)

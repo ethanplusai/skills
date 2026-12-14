@@ -1,0 +1,4 @@
+interface:
+  display_name: "First traffic"
+  short_description: "Plan and measure early visits to a new site"
+  default_prompt: "Use $first-traffic to build a first-week distribution plan and an eight-week measurement plan for my site."

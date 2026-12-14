@@ -51,12 +51,19 @@
     },
     {
       "name": "seo",
-      "description": "Get found on Google and in AI answers: diagnose traffic drops, find keyword and page opportunities, check AI visibility and crawler access, plan programmatic pages, and write search pages that convert, with every number tied to its source. This is SEObird's own skill.",
+      "description": "Get found on Google and in AI answers: diagnose traffic drops, find keyword and page opportunities, check AI visibility and crawler access, plan programmatic pages, and write search pages that convert, with every number tied to its source. Includes the full SEObird guide and seven focused skills.",
       "category": "seo",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/seobird-seo"
+        "./skills/seobird-seo",
+        "./skills/seo-audit",
+        "./skills/programmatic-seo",
+        "./skills/ai-visibility",
+        "./skills/search-console",
+        "./skills/traffic-recovery",
+        "./skills/first-traffic",
+        "./skills/keyword-research"
       ],
       "homepage": "https://seobird.ai"
     },

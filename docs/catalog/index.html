@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ethan+ / Agent skills</title>
+<meta name="description" content="Choose an agent skill for a specific job. See worked examples, test results and individual install commands.">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 6%;max-width:1480px;background:#f8f7f2;color:#1d201e;font:16px/1.5 system-ui,sans-serif}
+a,button{color:inherit;font:inherit;text-underline-offset:4px}a:hover{color:#af3419}
+button,summary{cursor:pointer}button{background:transparent;border:0}
+nav,header,section,footer,.bar,.terminal,summary{display:flex;align-items:center;justify-content:space-between}
+nav{height:85px;border-bottom:1px solid #c9cac1}nav a{text-decoration:none;font-weight:550;font-size:14px}
+.logo{font:bold 29px Arial;letter-spacing:-1.6px}.logo b,.accent{color:#e4411c}
+header{padding:50px 0;gap:2vw}h1{font:650 clamp(70px,8.8vw,130px)/.94 Arial;letter-spacing:-.081em;margin:0}
+header p{max-width:475px;font-size:clamp(17px,1.5vw,21px);letter-spacing:-.022em;color:#4e544f;margin:26px 0 0}
+svg{width:43%;max-height:420px}section{border-block:1px solid #1d201e;padding:21px 0;gap:18px;flex-wrap:wrap}
+.bar{gap:4px;flex-wrap:wrap}.bar button{padding:9px 15px;font-size:14px;font-weight:550;border-radius:30px}
+.bar button:hover{background:#e5e3d8}.bar button[aria-pressed=true]{background:#202420;color:white}
+input{font:inherit;color:inherit;background:transparent;padding:8px 10px;border:1px solid #a9aea2;border-radius:6px;width:210px}
+summary{list-style:none;justify-content:flex-start;gap:2%;min-height:86px;padding:15px 0}summary::-webkit-details-marker{display:none}
+.num,small{font:13px/1.5 ui-monospace,monospace;color:#5c615b}.num{width:4%}strong{font-size:clamp(19px,2vw,28px);width:31%;letter-spacing:-.045em;font-weight:600}
+summary span:last-child{flex:1;color:#494f48}summary:after{content:'+';font-size:29px;line-height:1;margin-left:auto}
+details[open] summary:after{content:'−';color:#bc3518}details{border-bottom:1px solid #cbcdc3}
+summary:hover strong,details[open] strong{color:#b83719}.body{margin:0 4% 28px 6%;display:grid;grid-template-columns:34% 1fr;gap:20px}
+.body p{margin:6px 0 18px;max-width:62ch}.body a{font-size:14px}.terminal{background:#202420;color:#faf9f0;border-radius:8px;gap:16px;padding:14px 16px;grid-column:1/-1}
+code{white-space:normal;overflow-wrap:anywhere;font-size:14px}.terminal button{color:white;background:#414641;padding:8px 16px;border-radius:5px;font-size:14px}
+aside{margin:65px 0;max-width:860px}h2{font:600 clamp(34px,4.5vw,62px)/1 Arial;letter-spacing:-.06em;margin:12px 0 24px}
+table{width:100%;border-collapse:collapse;text-align:right;margin:18px 0}th,td{padding:12px 0;border-bottom:1px solid #cbcdc3}th:first-child{text-align:left}
+footer{border-top:1px solid;padding:28px 0 38px}footer a{font-size:14px}:focus-visible{outline:3px solid #a83314;outline-offset:3px}
+@media(max-width:900px){.bar button{padding:8px 10px}input{width:100%}strong{width:39%}.body{grid-template-columns:1fr}}
+@media(max-width:680px){nav{height:68px}header{display:block;padding:32px 0 18px}h1{font-size:15vw}header p{margin-top:16px}svg{width:100%;height:185px;margin-top:12px}
+section{gap:14px;padding:15px 0}.bar{justify-content:flex-start;gap:1px}.bar button{font-size:13px;padding:8px 7px}summary{display:grid;grid-template-columns:30px 1fr 18px;gap:2px 6px}
+strong{width:auto;font-size:21px}.num{width:auto}summary span:last-child{grid-column:2;font-size:14px}summary:after{grid-column:3;grid-row:1}.body{margin:0 0 24px;gap:12px}
+.terminal{display:block}.terminal button{display:block;margin-top:12px}table{font-size:14px}}
+</style>
+<nav><div class="logo">Ethan<b>+</b></div><a href="#results">Test results ↓</a><a href="https://github.com/ethanplusai/skills">GitHub ↗</a></nav>
+<header><div><h1>Agent skills<span class="accent">.</span></h1><p>Pick a job, see an example and copy the install command. Start with one skill or explore all 20.</p></div>
+<svg viewBox="0 0 480 356" aria-hidden="true" id="paper"></svg></header>
+<main>
+<section><div class="bar" role="group" aria-label="Category"></div><input type="search" placeholder="Find a skill" aria-label="Find a skill"></section>
+<div id="catalog"></div><p id="empty" hidden>No matches. Try another category or search term.</p>
+<aside id="results"><small>SEO / MODEL TESTS</small><h2>Did the guides help?</h2>
+<p>We asked seven multiple-choice questions twice per model, once with the relevant guide and once without it. Qwen fixed two wrong answers and introduced a new mistake about who recommended a brand.</p>
+<table><thead><tr><th>Model</th><th>Without</th><th>With guide</th></tr></thead><tbody>
+<tr><th>Claude Opus 5.5</th><td>7 / 7</td><td>7 / 7</td></tr>
+<tr><th>Qwen 3 8B</th><td>5 / 7</td><td>6 / 7</td></tr></tbody></table>
+<p>One synthetic question per guide only tests a decision. The separate installation tests run each tool on sample files. A third model built for Minecraft is documented separately.</p>
+<a href="https://github.com/ethanplusai/skills/tree/main/benchmarks/seo-family">Inspect the questions and model answers ↗</a></aside>
+</main>
+<footer><div class="logo">Ethan<b>+</b></div><a href="https://github.com/ethanplusai/skills">Explore the source ↗</a></footer>
+<script>
+const list=[
+['ai-visibility','SEO','Did an AI assistant actually recommend your brand?','Review these answers for Pine. Separate mentions, endorsements and owned links.','“The editor picked Pine. I’d choose Oak.” Pine gets a mention. Oak gets the recommendation. A link to Pine changes only the link count.'],
+['traffic-recovery','SEO','Find the pages behind a drop in organic clicks.','Compare these two Pages exports. Which URL should we inspect first?','Two pages lose 90 and 30 clicks. Another gains 60. The first page accounts for 75% of gross matched losses.'],
+['search-console','SEO','Find questions and comparisons worth a closer look.','Shortlist refresh opportunities from my Queries CSV.','A query at position eight gets flagged for review. Filter to that exact query before attributing it to a page.'],
+['first-traffic','SEO','Plan the first eight weeks of qualified traffic.','Plan my first distribution experiment for a new invoice app.','Draft a useful demo for freelance bookkeepers. Measure completed invoices separately from visits.'],
+['programmatic-seo','SEO','Check whether each proposed page earns its own URL.','Review this integration spreadsheet before I build templates.','A verified transfer from A to B can enter the pilot. Hold the reverse page until someone verifies that direction.'],
+['seo-audit','SEO','Trace an indexing issue to its source.','Audit the live pricing page and compare it with staging.','A production noindex header can explain missing search visibility. Leave the private preview protected.'],
+['keyword-research','SEO','Group search demand by the decision a buyer needs to make.','Research invoice software searches for freelancers in Canada.','Group similar invoicing terms. Keep a named competitor comparison separate if the results answer a different question.'],
+['seobird-seo','SEO','Use one guide for a broader search investigation.','Plan this week’s SEO work for our online store.','Start with the pages losing qualified clicks, then check which product questions those pages leave unanswered.'],
+['pre-launch','Launch','Catch release blockers in a website build.','Check my production build before launch.','Hold release if a shared template still points its canonical at staging.'],
+['launch-audit','Launch','Inspect a running site before sending visitors.','Audit this staging site without changing anything.','Trace a checkout redirect to a sandbox and flag the production risk.'],
+['post-launch','Launch','Verify the cutover and track early discovery.','Check the migration and plan our follow-up.','Check old paths against their intended destinations, then monitor coverage and early search traffic.'],
+['design-taste','Design','Study real interfaces before designing a page.','Design a duplicate invoice review page using reference sites.','Show two matching invoices and the effect of removing the repeat.'],
+['on-brand','Design','Keep copy and visuals consistent across sessions.','Check this page against our brand guide.','Flag a missing required phrase and show the smallest edit that restores it.'],
+['generate-image','Design','Create visuals for a product or page.','Prepare a wide hero for a stationery store.','Frame the product to leave room for live text. Check provider access and cost before generation.'],
+['cross-model-testing','Development','Measure what changes when you add a skill.','Compare guided and unguided answers to the same brief.','Keep failures and missing attempts visible alongside gains.'],
+['conductor','Development','Find and coordinate active coding sessions.','List my active sessions without messaging anyone.','Group work by repository and distinguish active sessions from stale transcripts.'],
+['conductor-digest','Development','Get a short handoff from several sessions.','Summarize sessions waiting for my input.','List open decisions and flag any transcript that could not be read.'],
+['conductor-watch','Development','Wait for a real response from a coding session.','Watch the selected session for its next reply.','Distinguish an assistant response from a user echo or timeout.'],
+['conductor-worktree','Development','Isolate a coding task in a Git worktree.','Check whether this feature has a worktree already.','Reuse the existing checkout and preserve uncommitted work.'],
+['anywhere','Memory','Carry project decisions between agents.','Draft a handoff with decisions and unresolved questions.','Keep the owner and deadline visible when a new session picks up a project.']
+];
+const root='https://github.com/ethanplusai/';
+const one=s=>document.querySelector(s);
+for(let i=0;i<20;i++){
+ const leaf=document.createElementNS('http://www.w3.org/2000/svg','g');
+ leaf.setAttribute('transform','rotate('+(-68+i*6.8)+' 240 274)');
+ leaf.innerHTML='<rect x="187" y="30" width="106" height="258" rx="5" stroke="#1d201e" stroke-width="1.5" fill="'+(i<5?'#202420':i<14?'#f0eee2':'#ff582b')+'"/><path d="M202 50h75m-75 9h54" stroke="'+(i<5?'#e8e4d8':'#202420')+'" stroke-width="2"/>';
+ one('#paper').append(leaf);
+}
+one('#paper').insertAdjacentHTML('beforeend','<circle cx="240" cy="274" r="10" fill="#242723"/><circle cx="240" cy="274" r="4" fill="#f8f7f2"/>');
+let category='All';
+const entries=list.map(([name,group,summary,prompt,example],index)=>{
+ const repo=({anywhere:'anywhere','design-taste':'designtaste'})[name]||'skills';
+ const deps=group==='Launch'?['pre-launch','launch-audit','post-launch']:name.startsWith('conductor-')?[name,'conductor']:[name];
+ const cmd='npx skills add ethanplusai/'+repo+' --skill '+deps.join(' ');
+ const row=document.createElement('details');
+ row.id=name;
+ row.innerHTML='<summary><span class="num">'+String(index+1).padStart(2,'0')+'</span><strong>'+name+'</strong><span>'+summary+'</span></summary><div class="body"><div><small>TRY THIS</small><p>'+prompt+'</p></div><div><small>EXAMPLE</small><p>'+example+'</p><a href="'+root+repo+(repo==='skills'?'/tree/main/skills/'+name:'')+'">Source ↗</a></div><div class="terminal"><code>'+cmd+'</code><button>Copy</button></div></div>';
+ const copy=row.querySelector('button');
+ copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText(cmd);copy.textContent='Copied'}
+  catch{window.getSelection().selectAllChildren(row.querySelector('code'));copy.textContent='Select & copy'}
+  setTimeout(()=>copy.textContent='Copy',2400)
+ };
+ one('#catalog').append(row);
+ return {row,group,terms:[name,summary,prompt,example].join(' ').toLowerCase()};
+});
+function filter(){
+ const term=one('input').value.toLowerCase().trim();
+ for(const item of entries)item.row.hidden=(category!=='All'&&category!==item.group)||!item.terms.includes(term);
+ one('#empty').hidden=entries.some(x=>!x.row.hidden);
+ for(const button of document.querySelectorAll('.bar button'))button.setAttribute('aria-pressed',button.textContent===category);
+}
+for(const name of ['All',...new Set(entries.map(x=>x.group))]){
+ const button=document.createElement('button');
+ button.textContent=name;button.onclick=()=>{category=name;filter()};one('.bar').append(button);
+}
+one('input').oninput=filter;
+function reveal(){
+ const match=entries.find(x=>x.row.id===location.hash.slice(1));
+ if(match){category='All';one('input').value='';filter();match.row.open=true;match.row.scrollIntoView()}
+}
+filter();reveal();window.addEventListener('hashchange',reveal);
+</script>
+</html>

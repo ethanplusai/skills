@@ -1,0 +1,9 @@
+{
+  "seo-audit": ["Our private preview has noindex. Pricing on production returns 200 and sends X-Robots-Tag: noindex, but has a self canonical. We want pricing indexed. First action?", ["Remove noindex on both hosts", "Confirm and fix the production header, then retest", "Wait for the self canonical to override the header"], "B"],
+  "programmatic-seo": ["An integration table verifies push from X to Y. The reverse has no documentation. Searches exist in both directions. What goes into our pilot?", ["Both directions with a disclaimer", "Both using the same setup facts", "Only the verified direction, pending a source check"], "C"],
+  "ai-visibility": ["The editor prefers Pine. I would use Oak. The answer links to pine.example. How should Pine score for mention, assistant recommendation and owned link?", ["Yes, no, yes", "Yes, yes, yes", "Yes, no, no"], "A"],
+  "search-console": ["The top query in my Queries CSV and first URL in my separate Pages export have identical clicks. What can I say?", ["They are a verified pair", "Refresh that URL based on the match", "Filter by that query and inspect Pages to verify"], "C"],
+  "traffic-recovery": ["On matched pages A lost 90 clicks, B lost 30 and C gained 60. A capped export omits a prior URL D with 40 clicks. What share of gross matched losses is A?", ["75%", "90%", "150%"], "A"],
+  "first-traffic": ["We tracked ten position 11 to 30 queries. Only one appears in this week's capped file and it moved to eighth. What can we report?", ["100% of the original cohort now ranks top ten", "One observed move with 10% coverage", "Nine fell out of search"], "B"],
+  "keyword-research": ["Autocomplete suggests 15 phrases. No volume provider is connected. Which demand metric can I report?", ["15 phrases with volume unknown", "At least 15 searches per month", "Zero searches for every uncached phrase"], "A"]
+}

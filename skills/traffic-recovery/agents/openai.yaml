@@ -1,0 +1,4 @@
+interface:
+  display_name: "Traffic recovery"
+  short_description: "Explain a click loss with matched page evidence"
+  default_prompt: "Use $traffic-recovery to compare these Pages exports and identify the first URL to investigate."

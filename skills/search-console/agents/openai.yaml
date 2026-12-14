@@ -1,0 +1,4 @@
+interface:
+  display_name: "Search Console"
+  short_description: "Turn query exports into page-level decisions"
+  default_prompt: "Use $search-console to find three query opportunities and tell me what to verify on the ranking pages."

@@ -1,5 +1,7 @@
 # How we test skills
 
+[Seven standalone SEO tools](seo-family/README.md) have separate installation tests and a small paired model trial. Earlier scorecards keep their original populations. The local Andy model is a Minecraft assistant. Its historical results should be treated as out-of-domain behavior.
+
 [Latest AI visibility comparison](visibility-evidence/README.md) shows where three models credited the wrong brand across 24 synthetic answers. [Ledgerleaf redesign](ledgerleaf-design-taste/README.md) tests the DesignTaste workflow and actual CSV downloads.
 
 For replays that use historical commits, fetch the PR histories after cloning. Squash merges keep the final files but omit intermediate revisions.

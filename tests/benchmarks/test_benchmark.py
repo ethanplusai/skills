@@ -6,6 +6,8 @@ from pathlib import Path
 import sys
 import unittest
 
+SPECIALISTS = set(json.loads((Path(__file__).resolve().parents[2]/"benchmarks/seo-family/tasks.json").read_text()))
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "benchmarks"))
 import bench
@@ -22,7 +24,7 @@ class Benchmark(unittest.TestCase):
         names = {f.parent.name for f in (ROOT / "skills").glob("*/SKILL.md")} | {"design-taste", "anywhere"}
         counts = Counter(c["skill"] for c in self.bank)
         # The initial snapshot predates the separately tested cross-model pilot.
-        self.assertEqual(names, set(counts) | {"cross-model-testing"})
+        self.assertEqual(names, set(counts) | {"cross-model-testing"} | SPECIALISTS)
         self.assertNotIn("cross-model-testing", counts)
         self.assertEqual(len(self.bank), 135)
         self.assertEqual(counts["seobird-seo"], 40)
