@@ -2,9 +2,7 @@
 
 The skills I use to get better work out of AI agents, all in one place. They work with Claude Code, Codex, Cursor, Gemini CLI, OpenCode and any agent that reads [Agent Skills](https://agentskills.io). Free and MIT licensed.
 
-[Browse the catalog source](docs/catalog/index.html) · [Check the seven SEO examples](benchmarks/seo-family/README.md)
-
-Open the downloaded [standalone catalog](https://raw.githubusercontent.com/ethanplusai/skills/main/docs/catalog/index.html) in a browser to filter by job, read prompts and copy install commands. The catalog covers 18 skills here plus two maintained in their own repositories.
+[Check the seven SEO examples](benchmarks/seo-family/README.md)
 
 ## Benchmarks
 
