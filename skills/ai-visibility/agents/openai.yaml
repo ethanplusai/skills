@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI visibility"
+  short_description: "Separate mentions, recommendations and citations"
+  default_prompt: "Use $ai-visibility to check whether these answers actually recommend my brand and show the supporting phrases."

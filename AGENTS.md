@@ -41,3 +41,7 @@ A skill that is the agent half of one of my tools lives in that tool's repo.
 - `npm test` runs the catalog, conductor and website-launch suites.
 - `uvx --with "pillow<13" pytest tests/generate-image` runs the generate-image suite.
 - `npm run gen:checks` regenerates `docs/website-launch/checks.md` after a launch check changes.
+
+## Standalone SEO resources
+
+After changing a shared SEO helper, syncing SEObird, or changing the first-traffic CSV reader, run `python3 scripts/pack-seo.py` and review the generated diff. Each specialist must work without siblings. The package tests check for drift. Keep past benchmark prompts replayable at their original revision and publish new trials separately when instructions change.

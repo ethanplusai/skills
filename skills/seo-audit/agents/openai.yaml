@@ -1,0 +1,4 @@
+interface:
+  display_name: "SEO audit"
+  short_description: "Check which pages search engines can index"
+  default_prompt: "Use $seo-audit to audit my most important template and show me the evidence for the first fix."

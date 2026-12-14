@@ -1,0 +1,4 @@
+interface:
+  display_name: "Keyword research"
+  short_description: "Find and validate demand before writing a page"
+  default_prompt: "Use $keyword-research to compare keyword clusters for this audience and flag missing demand evidence."

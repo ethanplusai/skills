@@ -1,0 +1,511 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["requests>=2.31"]
+# ///
+"""seo: CLI entry point for the seo-research skill.
+
+Full argparse surface for all eight subcommands. `schema`, `--version`,
+`status`, `setup`, `keywords`, `serp`, `ideas`, and `doctor` are fully
+wired here; `audit` is still a stub that exits 5 with a structured
+`no_provider` error until its owning task lands (Phase 2).
+"""
+
+import argparse
+import importlib.util
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from core import cache, config, ledger, output, router, schema
+from core.errors import SeoError
+from providers.base import Capability
+
+VERSION = "0.1.0"
+
+# Labels for the four ENV_CREDS providers, used when no adapter module has
+# landed yet (so we have no live Provider.label to read) -- per the design
+# spec's provider table: DataForSEO and Serper are dogfooded first-class
+# adapters, SEMrush and Ahrefs ship community-tested (no key held in-house
+# to verify against).
+_PROVIDER_LABELS = {
+    "dataforseo": "first-class",
+    "serper": "first-class",
+    "semrush": "community-tested",
+    "ahrefs": "community-tested",
+}
+
+
+def _add_data_flags(sp: argparse.ArgumentParser) -> None:
+    """Global flags shared by all four data commands."""
+    sp.add_argument("--location", default="United States")
+    sp.add_argument("--language", default="en")
+    sp.add_argument("--device", choices=("desktop", "mobile"), default="desktop")
+    sp.add_argument("--json", action="store_true")
+    sp.add_argument("--csv", action="store_true")
+    sp.add_argument("--out")
+    sp.add_argument("--fresh", action="store_true")
+    sp.add_argument("--provider")
+    sp.add_argument("--confirm-spend", type=float)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="seo", description="SEO research CLI")
+    parser.add_argument("--version", action="version", version=VERSION)
+
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    sub.add_parser("status", help="provider config, budget, cache, dep health")
+    sub.add_parser("doctor", help="stdlib-only environment check")
+
+    p_keywords = sub.add_parser("keywords", help="keyword volume/difficulty/cpc lookup")
+    p_keywords.add_argument("terms", nargs="+", metavar="TERM")
+    p_keywords.add_argument("--file", help="path to a newline-delimited terms file")
+    _add_data_flags(p_keywords)
+
+    p_ideas = sub.add_parser("ideas", help="content/topic idea expansion")
+    p_ideas.add_argument("seed", metavar="SEED")
+    p_ideas.add_argument("--enrich", action="store_true",
+                          help="attach volume to each idea (spend-gated)")
+    p_ideas.add_argument("--limit", type=int, default=None,
+                          help="return at most this many ideas (the rest are counted in a warning)")
+    _add_data_flags(p_ideas)
+
+    p_serp = sub.add_parser("serp", help="SERP results/features/PAA for one query")
+    p_serp.add_argument("term", metavar="TERM")
+    _add_data_flags(p_serp)
+
+    p_audit = sub.add_parser("audit", help="on-page technical SEO audit")
+    p_audit.add_argument("url", metavar="URL")
+    p_audit.add_argument("--depth", type=int, help="same-host crawl depth (default: single URL)")
+    _add_data_flags(p_audit)
+
+    p_schema = sub.add_parser("schema", help="print the output schema")
+    p_schema.add_argument("target", nargs="?", metavar="command", choices=schema.COMMANDS,
+                           help="print this command's record schema; omit for the envelope shape")
+
+    p_setup = sub.add_parser("setup", help="configure a provider's credentials")
+    p_setup.add_argument("--provider", required=True)
+    p_setup.add_argument("--login")
+    p_setup.add_argument("--password")
+    p_setup.add_argument("--key")
+    p_setup.add_argument("--credentials")
+    p_setup.add_argument("--check", action="store_true")
+    p_setup.add_argument("--skip-validation", action="store_true")
+
+    return parser
+
+
+def _print_json(payload: dict) -> None:
+    # Every stdout print goes through redact() -- a leaked secret in
+    # command output or an exception message must never reach stdout
+    # unmasked.
+    print(config.redact(json.dumps(payload, indent=2)))
+
+
+def _print_error(payload: dict) -> None:
+    _print_json(payload)
+
+
+# ---------------------------------------------------------------------------
+# status
+# ---------------------------------------------------------------------------
+
+def _provider_status(name: str, provider_obj) -> dict:
+    """One `providers[]` entry. `configured` is credential PRESENCE, never
+    a validation result -- status makes no network calls, ever."""
+    if name in config.ENV_CREDS:
+        configured = config.credentials(name) is not None
+    else:
+        # Keyless providers (e.g. mock) have no credential concept --
+        # "configured" degrades to "ready to serve."
+        configured = provider_obj is not None and provider_obj.available()
+
+    if provider_obj is not None:
+        label = provider_obj.label
+        capabilities = [
+            {"capability": cap.value, "tier": tier}
+            for cap, tier in provider_obj.tiers.items()
+        ]
+        if configured:
+            detail = f"ready (pricing as of {provider_obj.PRICING_AS_OF})"
+        else:
+            env_names = ", ".join(config.ENV_CREDS.get(name, ()))
+            detail = (
+                f"adapter shipped, not configured: set {env_names} or "
+                f"run `seo setup --provider {name} ...` (pricing as of {provider_obj.PRICING_AS_OF})"
+            )
+    else:
+        label = _PROVIDER_LABELS.get(name, "community-tested")
+        capabilities = []
+        if configured:
+            detail = f"credentials configured; adapter for {name!r} not shipped yet"
+        else:
+            env_names = ", ".join(config.ENV_CREDS.get(name, ()))
+            detail = (
+                f"not configured -- set {env_names} or "
+                f"run `seo setup --provider {name} ...`"
+            )
+
+    return {
+        "name": name,
+        "label": label,
+        "configured": configured,
+        "capabilities": capabilities,
+        "detail": detail,
+    }
+
+
+def _playwright_cache_dir() -> Path:
+    """Best-effort platform default for playwright's browser cache, keyed
+    off the live HOME/env vars (never a cached Path.home()) so tests can
+    redirect it via monkeypatch, same discipline as config.config_dir()."""
+    home = Path(os.environ.get("HOME", str(Path.home())))
+    if sys.platform == "darwin":
+        return home / "Library" / "Caches" / "ms-playwright"
+    if sys.platform == "win32":
+        base = os.environ.get("LOCALAPPDATA")
+        return (Path(base) if base else home / "AppData" / "Local") / "ms-playwright"
+    base = os.environ.get("XDG_CACHE_HOME")
+    return (Path(base) if base else home / ".cache") / "ms-playwright"
+
+
+def _chromium_installed() -> bool:
+    d = _playwright_cache_dir()
+    try:
+        return d.is_dir() and any(p.name.startswith("chromium") for p in d.iterdir())
+    except OSError:
+        return False
+
+
+def _dep_health() -> dict:
+    if importlib.util.find_spec("playwright") is None:
+        playwright_status = "missing"
+    else:
+        playwright_status = "ok" if _chromium_installed() else "no-browser"
+
+    return {
+        "uv": shutil.which("uv") is not None,
+        "requests": importlib.util.find_spec("requests") is not None,
+        "playwright": playwright_status,
+    }
+
+
+def _status_record() -> dict:
+    reg = router.registry()
+    cfg = config.load()
+
+    order = list(config.ENV_CREDS) + [n for n in reg if n not in config.ENV_CREDS]
+    providers = [_provider_status(name, reg.get(name)) for name in order]
+
+    spent = ledger.month_spend()
+    monthly_limit = cfg.get("monthly_budget_usd")
+    budget = {
+        "monthly_limit_usd": monthly_limit,
+        "spent_month_usd": spent,
+        "remaining_usd": None if monthly_limit is None else monthly_limit - spent,
+        "confirm_threshold_usd": cfg["confirm_threshold_usd"],
+    }
+
+    return {
+        "version": VERSION,
+        "providers": providers,
+        "budget": budget,
+        "cache": cache.stats(),
+        "dep_health": _dep_health(),
+    }
+
+
+# ---------------------------------------------------------------------------
+# setup
+# ---------------------------------------------------------------------------
+
+def _collect_credential(provider: str, args):
+    """Validate the per-provider flag shape and return the value to store
+    under cfg["providers"][provider]. Raises invalid_input if the required
+    flag(s) for `provider` weren't supplied, or if `provider` has no known
+    credential shape at all (e.g. a keyless provider like mock)."""
+    if provider == "dataforseo":
+        if not args.login or not args.password:
+            raise SeoError("invalid_input",
+                            "dataforseo requires --login and --password")
+        return [args.login, args.password]
+    if provider in ("serper", "semrush", "ahrefs"):
+        if not args.key:
+            raise SeoError("invalid_input", f"{provider} requires --key")
+        return args.key
+    raise SeoError("invalid_input",
+                    f"provider {provider!r} has no credential flags to set via setup")
+
+
+def _run_check(provider: str, provider_obj) -> dict:
+    if provider_obj is None:
+        return {
+            "provider": provider,
+            "configured": provider in config.ENV_CREDS and config.credentials(provider) is not None,
+            "validated": False,
+            "detail": f"no adapter for {provider!r} yet; nothing to validate",
+        }
+    # Raises SeoError (e.g. "auth_failed") on bad creds -- let it propagate
+    # to main()'s handler, which maps it to the right exit code.
+    result = provider_obj.validate_credentials()
+    return {
+        "provider": provider,
+        "configured": provider_obj.available(),
+        "validated": True,
+        "detail": result,
+    }
+
+
+def _run_setup(args) -> dict:
+    provider = args.provider
+    reg = router.registry()
+
+    if provider not in config.ENV_CREDS and provider not in reg:
+        raise SeoError("invalid_input", f"unknown provider: {provider!r}")
+
+    if args.check:
+        return _run_check(provider, reg.get(provider))
+
+    stored = _collect_credential(provider, args)
+    cfg = config.load()
+    providers_cfg = dict(cfg.get("providers", {}))
+    providers_cfg[provider] = stored
+    cfg["providers"] = providers_cfg
+    config.save(cfg)
+
+    result = {"provider": provider, "configured": True, "validated": False}
+    provider_obj = reg.get(provider)
+    if args.skip_validation:
+        result["detail"] = "credentials stored; validation skipped (--skip-validation)"
+    elif provider_obj is None:
+        result["detail"] = (
+            f"credentials stored; no adapter for {provider!r} yet -- "
+            "validation will run automatically once it ships"
+        )
+    else:
+        # Raises SeoError on bad creds -- propagates to main()'s handler.
+        provider_obj.validate_credentials()
+        result["validated"] = True
+        result["detail"] = "credentials stored and validated"
+    return result
+
+
+# ---------------------------------------------------------------------------
+# keywords / serp
+# ---------------------------------------------------------------------------
+
+def _terms_from_args(args) -> list[str]:
+    """Positional TERM args, extended with one term per non-blank line of
+    `--file` (if given). Raises invalid_input if the file doesn't exist."""
+    terms = list(args.terms)
+    if args.file:
+        path = Path(args.file)
+        if not path.exists():
+            raise SeoError("invalid_input", f"--file not found: {args.file}")
+        terms.extend(
+            line.strip() for line in path.read_text().splitlines() if line.strip()
+        )
+    return terms
+
+
+def _locale_from_args(args) -> dict:
+    return {"location": args.location, "language": args.language, "device": args.device}
+
+
+def _run_keywords(args) -> dict:
+    terms = _terms_from_args(args)
+    locale = _locale_from_args(args)
+    data, warnings, tiers_used, cache_hits, cost = router.call(
+        Capability.VOLUME, "keywords", (terms,), locale,
+        fresh=args.fresh, confirm_spend=args.confirm_spend, override=args.provider,
+    )
+    return schema.envelope("keywords", locale, data, warnings=warnings,
+                            tiers_used=tiers_used, cache_hits=cache_hits,
+                            estimated_cost_usd=cost)
+
+
+def _enrich_ideas(data: list, warnings: list, tiers_used: list, cache_hits: int,
+                   cost: float, locale: dict, args) -> tuple:
+    """`--enrich`: route the deduped idea strings through Capability.VOLUME
+    via router.call -- the ordinary spend gate applies (no separate
+    enrichment rule). spend_confirmation_required propagates straight out
+    of this call, same as it would from `seo keywords` (it preempts by
+    design). budget_exceeded is the one exception: the Tier-3 ideas were
+    already produced (and the initial `ideas` call may already have been
+    billed), so discarding them on top of the enrich leg failing would
+    throw away real, already-paid-for data -- instead this returns the
+    unenriched rows plus a budget_exceeded warning, exit 0.
+
+    Ideas the volume provider didn't return a row for (a fixture, or a
+    real provider, covering only part of the idea list) simply keep no
+    `volume` key -- this is a best-effort join, not a guarantee that
+    every idea gets enriched.
+    """
+    idea_texts = list(dict.fromkeys(row["idea"] for row in data))
+    if not idea_texts:
+        return data, warnings, tiers_used, cache_hits, cost
+
+    try:
+        vol_data, vol_warnings, vol_tiers, vol_hits, vol_cost = router.call(
+            Capability.VOLUME, "keywords", (idea_texts,), locale,
+            fresh=args.fresh, confirm_spend=args.confirm_spend, override=args.provider,
+        )
+    except SeoError as e:
+        if e.code == "no_data":
+            # No volume provider is configured. The free ideas are still real,
+            # so they come back without volume and the warning says why.
+            warning = {"code": e.code, "message": f"ideas returned without volume: {e.message}"}
+            return data, warnings + [warning], tiers_used, cache_hits, cost
+        if e.code != "budget_exceeded":
+            # spend_confirmation_required (and anything else) still
+            # preempts by design -- propagate straight out, same as
+            # `seo keywords` would.
+            raise
+        # budget_exceeded on the enrich leg specifically is a partial
+        # success, not a discard: the Tier-3 ideas already produced (and
+        # already paid for, if the initial `ideas` call was billed) come
+        # back as-is, with a warning noting enrichment didn't happen.
+        warning = {"code": e.code, "message": e.message, **e.details}
+        return data, warnings + [warning], tiers_used, cache_hits, cost
+
+    # DataForSEO (and providers that mirror its behavior) lowercase
+    # keywords in responses regardless of request casing -- casefold both
+    # sides of this join so a mixed-case idea still finds its volume row.
+    # The idea's original casing is untouched below (`row["idea"]` isn't
+    # replaced with the joined key).
+    volume_by_keyword = {row["keyword"].casefold(): row.get("volume") for row in vol_data}
+
+    enriched = []
+    for row in data:
+        row = dict(row)
+        volume = volume_by_keyword.get(row["idea"].casefold())
+        if volume is not None:
+            row["volume"] = volume
+        enriched.append(row)
+
+    return (
+        enriched,
+        warnings + vol_warnings,
+        tiers_used + vol_tiers,
+        cache_hits + vol_hits,
+        cost + vol_cost,
+    )
+
+
+def _run_ideas(args) -> dict:
+    locale = _locale_from_args(args)
+    data, warnings, tiers_used, cache_hits, cost = router.call(
+        Capability.IDEAS, "ideas", (args.seed,), locale,
+        fresh=args.fresh, confirm_spend=args.confirm_spend, override=args.provider,
+    )
+    limit = getattr(args, "limit", None)
+    if limit is not None and limit >= 0 and len(data) > limit:
+        warnings = warnings + [{
+            "code": "limited",
+            "message": f"showing {limit} of {len(data)} ideas (--limit {limit})",
+        }]
+        data = data[:limit]
+    if args.enrich:
+        data, warnings, tiers_used, cache_hits, cost = _enrich_ideas(
+            data, warnings, tiers_used, cache_hits, cost, locale, args)
+    return schema.envelope("ideas", locale, data, warnings=warnings,
+                            tiers_used=tiers_used, cache_hits=cache_hits,
+                            estimated_cost_usd=cost)
+
+
+def _run_serp(args) -> dict:
+    locale = _locale_from_args(args)
+    data, warnings, tiers_used, cache_hits, cost = router.call(
+        Capability.SERP, "serp", (args.term,), locale,
+        fresh=args.fresh, confirm_spend=args.confirm_spend, override=args.provider,
+    )
+    return schema.envelope("serp", locale, [data], warnings=warnings,
+                            tiers_used=tiers_used, cache_hits=cache_hits,
+                            estimated_cost_usd=cost)
+
+
+# ---------------------------------------------------------------------------
+# doctor
+# ---------------------------------------------------------------------------
+
+def _run_doctor() -> int:
+    """Shell out to `python3 scripts/doctor.py` and relay its output and
+    exit code verbatim. Deliberately runs `doctor.py` under "python3" from
+    PATH rather than sys.executable -- doctor.py exists to diagnose the
+    bare bootstrap environment a user would actually invoke it from
+    (before uv/deps are set up), so that's the interpreter under test, not
+    whatever interpreter happens to be running this already-working uv
+    script."""
+    doctor_path = Path(__file__).resolve().parent / "doctor.py"
+    try:
+        result = subprocess.run(
+            ["python3", str(doctor_path)], capture_output=True, text=True, timeout=120,
+        )
+    except subprocess.TimeoutExpired:
+        raise SeoError("dependency_missing", "doctor timed out after 120s")
+
+    if result.stdout:
+        print(result.stdout, end="")
+    if result.stderr:
+        print(result.stderr, end="", file=sys.stderr)
+    return result.returncode
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    try:
+        args = parser.parse_args(argv)
+    except SystemExit as exc:
+        # argparse calls sys.exit() directly on --help/--version/bad args;
+        # convert that into a normal return so it doesn't kill the test
+        # process (or any embedding process) out from under us.
+        code = exc.code
+        if code is None:
+            return 0
+        if isinstance(code, int):
+            return code
+        return 1
+
+    try:
+        if args.command == "schema":
+            output.emit(schema.schema_for(args.target))
+            return 0
+
+        if args.command == "status":
+            _print_json(schema.envelope("status", schema.default_locale(), [_status_record()]))
+            return 0
+
+        if args.command == "setup":
+            _print_json(_run_setup(args))
+            return 0
+
+        if args.command == "doctor":
+            return _run_doctor()
+
+        if args.command == "keywords":
+            output.emit(_run_keywords(args), as_csv=args.csv, out=args.out)
+            return 0
+
+        if args.command == "serp":
+            output.emit(_run_serp(args), as_csv=args.csv, out=args.out)
+            return 0
+
+        if args.command == "ideas":
+            output.emit(_run_ideas(args), as_csv=args.csv, out=args.out)
+            return 0
+
+        raise SeoError("no_provider", "command not yet wired")
+    except SeoError as exc:
+        _print_error(exc.payload())
+        return exc.exit_code
+    except Exception as exc:  # noqa: BLE001 - last-resort contract boundary
+        _print_error({"error": "internal", "message": str(exc)})
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

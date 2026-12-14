@@ -2,6 +2,10 @@
 
 The skills I use to get better work out of AI agents, all in one place. They work with Claude Code, Codex, Cursor, Gemini CLI, OpenCode and any agent that reads [Agent Skills](https://agentskills.io). Free and MIT licensed.
 
+[Browse the catalog source](docs/catalog/index.html) · [Check the seven SEO examples](benchmarks/seo-family/README.md)
+
+Open the downloaded [standalone catalog](https://raw.githubusercontent.com/ethanplusai/skills/main/docs/catalog/index.html) in a browser to filter by job, read prompts and copy install commands. The catalog covers 18 skills here plus two maintained in their own repositories.
+
 ## Benchmarks
 
 [See the original 12-skill scorecard](benchmarks/results/README.md) or [reproduce the benchmark](benchmarks/README.md). [Cross-model testing](benchmarks/cross-model-testing/README.md) has a separate pilot. The first run compares 135 decision cases with no guide, the published guide and the candidate guide. It also checks skill descriptions and runs eight SEO and traffic tool scenarios against pinned commits.
@@ -22,15 +26,18 @@ npx skills add ethanplusai/skills --skill on-brand
 
 `design-taste` and `memory` live in their tools' own repos, so with the skills CLI install them from there: `npx skills add ethanplusai/designtaste` and `npx skills add ethanplusai/anywhere`.
 
-In Claude Code, add the catalog once, then install plugins by name:
+In Claude Code, run the line for the plugin you want. The SEO plugin groups the seven specialists with SEObird. Launch and Conductor tools share files within their respective groups.
 
 ```sh
-/plugin marketplace add ethanplusai/skills
-/plugin install design-taste@ethanplus
-/plugin install cross-model-testing@ethanplus
+/plugin install seo --marketplace ethanplusai/skills
+/plugin install design-taste --marketplace ethanplusai/skills
+/plugin install on-brand --marketplace ethanplusai/skills
+/plugin install website-launch --marketplace ethanplusai/skills
+/plugin install generate-image --marketplace ethanplusai/skills
+/plugin install memory --marketplace ethanplusai/skills
+/plugin install cross-model-testing --marketplace ethanplusai/skills
+/plugin install conductor --marketplace ethanplusai/skills
 ```
-
-The plugins are `design-taste`, `on-brand`, `website-launch`, `seo`, `generate-image`, `memory`, `cross-model-testing` and `conductor`. Each one installs only its own skills.
 
 ## The skills
 
@@ -53,9 +60,22 @@ These three share one engine, so install them together. See [the website-launch 
 
 ### SEO
 
+Pick one tool for a specific job. Use `seobird-seo` for a broader investigation or install the `seo` plugin for the full set. Each focused skill includes its own dependencies from this repository.
+
+```sh
+npx skills add ethanplusai/skills --skill ai-visibility
+```
+
 | Skill | What it does |
 | --- | --- |
-| `seo` | Gets your site found on Google and in AI answers. It finds which pages explain a traffic drop, turns Search Console data into page decisions, checks whether ChatGPT, Claude and Perplexity can read and cite you, plans programmatic pages, and writes search pages that convert, with every number tied to where it came from. It's [SEObird](https://seobird.ai)'s own skill, named `seobird-seo`; this repo ships a copy of it. It works on its own with a Search Console export or a public page; SEObird adds the weekly loop. |
+| [`seo-audit`](skills/seo-audit/SKILL.md) | Check which pages search engines can index. |
+| [`programmatic-seo`](skills/programmatic-seo/SKILL.md) | Decide which rows deserve a search page. |
+| [`ai-visibility`](skills/ai-visibility/SKILL.md) | Separate mentions, recommendations and citations. |
+| [`search-console`](skills/search-console/SKILL.md) | Turn query exports into page-level decisions. |
+| [`traffic-recovery`](skills/traffic-recovery/SKILL.md) | Explain a click loss with matched page evidence. |
+| [`first-traffic`](skills/first-traffic/SKILL.md) | Plan and measure early visits to a new site. |
+| [`keyword-research`](skills/keyword-research/SKILL.md) | Find and validate demand before writing a page. |
+| `seo` plugin · [`seobird-seo`](skills/seobird-seo/SKILL.md) | Gets your site found on Google and in AI answers. It finds which pages explain a traffic drop, turns Search Console data into page decisions, checks whether ChatGPT, Claude and Perplexity can read and cite you, plans programmatic pages, and writes search pages that convert, with every number tied to where it came from. It's [SEObird](https://seobird.ai)'s own skill, named `seobird-seo`; this repo ships a copy of it. It works on its own with a Search Console export or a public page; SEObird adds the weekly loop. |
 
 ### Images
 
@@ -70,6 +90,9 @@ These three share one engine, so install them together. See [the website-launch 
 | `memory` | Gives all your agents one memory. It captures ideas, decisions and next steps from what you say, files each on the right page in [Anywhere](https://anywr.ai), saves ideas mid-task without breaking your focus, and brings the right things back when you start work or finish a task. It's Anywhere's own skill (named `anywhere` once installed), kept in the [Anywhere repo](https://github.com/ethanplusai/anywhere/tree/main/skill) and linked from here. |
 
 ### Development
+
+Install the Conductor helpers with their base skill. For example, `npx skills add ethanplusai/skills --skill conductor conductor-digest`.
+
 
 | Skill | What it does |
 | --- | --- |

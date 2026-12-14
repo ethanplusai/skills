@@ -1,0 +1,4 @@
+interface:
+  display_name: "Programmatic SEO"
+  short_description: "Decide which rows deserve a search page"
+  default_prompt: "Use $programmatic-seo to group these rows by buyer task and show which URLs to hold back."
