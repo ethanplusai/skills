@@ -75,11 +75,12 @@ npx skills add ethanplusai/skills --skill ai-visibility
 | [`keyword-research`](skills/keyword-research/SKILL.md) | Find and validate demand before writing a page. |
 | `seo` plugin · [`seobird-seo`](skills/seobird-seo/SKILL.md) | Gets your site found on Google and in AI answers. It finds which pages explain a traffic drop, turns Search Console data into page decisions, checks whether ChatGPT, Claude and Perplexity can read and cite you, plans programmatic pages, and writes search pages that convert, with every number tied to where it came from. It's [SEObird](https://seobird.ai)'s own skill, named `seobird-seo`; this repo ships a copy of it. It works on its own with a Search Console export or a public page; SEObird adds the weekly loop. |
 
-### Images
+### Images and film
 
 | Skill | What it does |
 | --- | --- |
 | `generate-image` | Generates real images for what you're building (heroes, product shots, illustrations, textures) from inside your agent. See [the generate-image guide](docs/generate-image/README.md). |
+| `blender-loops` | Builds cinematic Blender loops from reference frames. Compare renders with the art, check picture and sound at the cut and [run the same brief across models](skills/blender-loops/references/trial.md). Included with `generate-image`. [Three film briefs](benchmarks/blender-loops/tasks.json) cover occlusion, contact and reflections. |
 
 ### Memory
 

@@ -6,9 +6,13 @@ from pathlib import Path
 import sys
 import unittest
 
-SPECIALISTS = set(json.loads((Path(__file__).resolve().parents[2]/"benchmarks/seo-family/tasks.json").read_text()))
-
 ROOT = Path(__file__).resolve().parents[2]
+# Keep the original denominators fixed. Later suites have their own prompts.
+SPECIALISTS = {
+    name
+    for suite in ("seo-family", "blender-loops")
+    for name in json.loads((ROOT / "benchmarks" / suite / "tasks.json").read_text())
+}
 sys.path.insert(0, str(ROOT / "benchmarks"))
 import bench
 import score

@@ -1,0 +1,38 @@
+{
+  "blender-loops": {
+    "revision": 1,
+    "fps": 24,
+    "frames": 144,
+    "size": [
+      960,
+      540
+    ],
+    "audio": true,
+    "briefs": [
+      {
+        "id": "meridian",
+        "prompt": "Make a six-second, 24 fps seamless Blender loop called Meridian. A blackened brass eclipse instrument on a coastal observatory roof briefly catches the last sliver of sunlight. The instrument itself must cause the reveal. Give the shot a photographic sense of scale and a memorable return. No lettering or faces. Deliver an editable scene, a 960 by 540 proof movie and a matching sound loop.",
+        "check": "When the instrument occludes the sun, which surface receives its last light?"
+      },
+      {
+        "id": "capillary",
+        "prompt": "Make a six-second, 24 fps seamless Blender loop called Capillary. In a humid greenhouse, a scarlet bead of liquid bridges a glass tube and the bill of a mechanical bird, breaks free, then reforms. Begin close and reveal the machine. No lettering or faces. Deliver an editable scene, a 960 by 540 proof movie and a matching sound loop.",
+        "check": "Does the bridge stretch and detach without passing through either contact surface?"
+      },
+      {
+        "id": "crossing",
+        "prompt": "Make a six-second, 24 fps seamless Blender loop called Crossing. A deep-sea railway car passes an illuminated observation window. Reflections give way to a fleeting glimpse of its interior as it crosses a shaft of sunlight. No lettering or faces. Deliver an editable scene, a 960 by 540 proof movie and a matching sound loop.",
+        "check": "Do the window, passengers or props, and reflected surroundings move in distinct spaces?"
+      }
+    ],
+    "protocol": "skills/blender-loops/references/trial.md",
+    "dimensions": [
+      "Story",
+      "Matching",
+      "Physical detail",
+      "Motion",
+      "Loop",
+      "Craft"
+    ]
+  }
+}

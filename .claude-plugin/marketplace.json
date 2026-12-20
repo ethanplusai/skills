@@ -69,12 +69,13 @@
     },
     {
       "name": "generate-image",
-      "description": "Generate real images for what you're building (heroes, product shots, illustrations, textures) from inside your agent.",
+      "description": "Generate images, plan cinematic Blender shots from key art and check picture and sound at the loop boundary.",
       "category": "media",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/generate-image"
+        "./skills/generate-image",
+        "./skills/blender-loops"
       ]
     },
     {
