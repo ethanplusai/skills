@@ -7,6 +7,7 @@ import struct
 import sys
 
 import bpy
+import numpy as np
 from bpy_extras.object_utils import world_to_camera_view
 
 
@@ -46,6 +47,30 @@ def configure(scene, args):
     return getattr(settings, key) if settings is not None else None
 
 
+def projected_size(scene, graph, camera, obj):
+    """Unoccluded evaluated mesh extents before render borders and compositing."""
+    vertices = obj.data.vertices
+    if not vertices:
+        return None
+    r = scene.render
+    projection = camera.calc_matrix_camera(
+        graph, x=r.resolution_x, y=r.resolution_y,
+        scale_x=r.pixel_aspect_x, scale_y=r.pixel_aspect_y)
+    view = camera.matrix_world.normalized().inverted() @ obj.matrix_world
+    coords = np.empty((len(vertices), 3), dtype=np.float32)
+    vertices.foreach_get("co", coords.ravel())
+    matrix = np.asarray(projection @ view)
+    clip = coords @ matrix[:, :3].T + matrix[:, 3]
+    # A mesh crossing the near plane has no useful uncut silhouette in this view.
+    if np.any(clip[:, 3] <= 0) or np.any(clip[:, 2] < -clip[:, 3]):
+        return None
+    points = clip[:, :2] / clip[:, 3:] * (0.5, -0.5) + 0.5
+    left, top = points.min(axis=0)
+    right, bottom = points.max(axis=0)
+    return dict(left=float(left), top=float(top), width=float(right - left),
+                height=float(bottom - top))
+
+
 def anchor(scene, frame, track):
     scene.frame_set(frame)
     if scene.frame_current != frame:
@@ -59,10 +84,13 @@ def anchor(scene, frame, track):
     if track:
         if camera.data.type not in {"PERSP", "ORTHO"}:
             raise ValueError("--track requires a perspective or orthographic camera")
-        origin = scene.objects[track].evaluated_get(graph).matrix_world.translation
+        obj = scene.objects[track].evaluated_get(graph)
+        origin = obj.matrix_world.translation
         x, y, depth = world_to_camera_view(scene, camera, origin)
         # Coordinates refer to the uncropped camera gate, before compositor effects.
         item["track"] = dict(object=track, x=x, y=1 - y, depth=depth)
+        if obj.type == "MESH":
+            item["track"]["mesh_box"] = projected_size(scene, graph, camera, obj)
     return item
 
 
@@ -72,7 +100,7 @@ def main():
     parser.add_argument("--frames", type=int, nargs="+", required=True, help="absolute frame numbers")
     parser.add_argument("--percent", type=int, help="override resolution percentage")
     parser.add_argument("--samples", type=int, help="override Cycles or EEVEE render samples")
-    parser.add_argument("--track", help="project origin in full camera frame, normalized from top left")
+    parser.add_argument("--track", help="project origin and mesh extents in the full camera frame")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     if not bpy.data.filepath:
         parser.error("load a saved .blend before running this script")

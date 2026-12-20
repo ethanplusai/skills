@@ -30,6 +30,14 @@ blender -b --disable-autoexec shot.blend --python-exit-code 1 -P "$LOOP/scripts/
 
 This example tests a 144-frame loop. The extra proof is the virtual return. Read `proofs.json` for the camera transform, lens and projected object origin. An empty attached to a contact point can make a more useful landmark than a mesh origin. Coordinates refer to the full camera frame before compositor or crop transforms. An object can be behind the lens or outside the frame. Compare the rendered shape too. The script mutes file output nodes for the proof run, leaves the saved scene alone and expects a camera-based shot.
 
+## Correct the framing before polishing
+
+With a mesh as the track, read `track.mesh_box` for the projected left, top, width and height in frame fractions. These are the evaluated vertices of that object alone, before cropping or occlusion. Children and separate instances are excluded. Empty meshes and meshes crossing the near plane return null. Use a visible part whose edges you can identify in the reference.
+
+For example, a brass wheel in a concept spans 46% of the picture height. If the first render shows 18%, the wheel needs about 2.6 times the projected height. Compare its center and width too. If the horizon is already right, test a dolly along the viewing direction and correct the aim. If the wheel looks round where it should read as an ellipse, adjust the relative viewing angle. Changing the focal length affects every object and can lose the environment. Render and measure again before working on the patina. Use this ratio to guide the next test. Keep the physical dimensions of the instrument fixed.
+
+After matching the hero, check the adjacent action and return. A correction that works at one instant can send the bottom of the instrument out of frame as the camera moves. Keep a before and after pair with a short note on any remaining mismatch.
+
 ## Compare
 
 The optional crop is a common rectangle in normalized x, y, width, height from the top left. Use matching aspect ratios. Read the sheet and the original crops, including where the two views disagree. The tool lays out evidence for human or model inspection. It gives no realism score.
