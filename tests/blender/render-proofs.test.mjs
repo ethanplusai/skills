@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const tool = fileURLToPath(new URL('../../skills/blender-loops/scripts/render_proofs.py', import.meta.url));
+const tool = fileURLToPath(new URL('../../skills/blender/scripts/render_proofs.py', import.meta.url));
 const haveBlender = spawnSync('blender', ['--version']).status === 0;
 
 test('measures the evaluated mesh, handles near clipping and protects earlier proofs',

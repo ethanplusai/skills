@@ -1,13 +1,16 @@
 # Turn the approved frame into assets
 
-Pick the technique that meets the brief. For pure modeled work the images stay on the reference board. For a photographic shot with a known camera path, the following hybrid approach can carry detail without sacrificing motion. Tell the user which approach the film uses.
+Pick the technique that meets the brief. For pure modeled work the images stay on the reference board. For a photographic shot with a known camera path, the following hybrid approach can carry detail without sacrificing motion. Tell the user which approach the work uses.
 
 ## Make an asset list from what the lens will see
+
+For a still, distinguish a visible contour from a painted surface change. Model thin edges, recesses and the thickness of transparent parts. Give reflective surfaces something to reflect outside the frame. For a reusable asset, test more than one angle even when the approved shot is fixed.
 
 Read the target at three distances. Trace the outline at thumbnail size. At shot size identify overlapping planes, the direction of cast shadows, and what can be seen through glass or in water. At full size inspect the surface that fills the closest frame. For each visible part record three things.
 
 | Part | What must move in Blender | What can come from an image |
 | --- | --- | --- |
+| Still life of a ceramic cup | Lip profile, handle attachments, contact ring, actual liquid surface | Glaze pattern without highlights and an out-of-focus distant wall |
 | Bird at a feeder | Wing hinges, rigid overlapping feathers, a watch movement, beak, glass wall, changing liquid contact and highlights | Empty greenhouse, enamel markings and local feather color |
 | Giant suit in a flooded field | Helmet shell and rim, lens, hose, glove, contact ripples and reflection | Clear valley, fill for a cloud layer behind the lens, separate surface studies of glove and rim |
 | A wall of monitors | Thick housings, curved glass, the car, tires, road and light spill | One undivided image of the eye sampled across all the screens, a cleaned distant lot and artwork for the rear panels of the car |

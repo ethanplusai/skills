@@ -32,6 +32,7 @@ In Claude Code, run the line for the plugin you want. The SEO plugin groups the 
 /plugin install on-brand --marketplace ethanplusai/skills
 /plugin install website-launch --marketplace ethanplusai/skills
 /plugin install generate-image --marketplace ethanplusai/skills
+/plugin install blender --marketplace ethanplusai/skills
 /plugin install memory --marketplace ethanplusai/skills
 /plugin install cross-model-testing --marketplace ethanplusai/skills
 /plugin install conductor --marketplace ethanplusai/skills
@@ -80,7 +81,7 @@ npx skills add ethanplusai/skills --skill ai-visibility
 | Skill | What it does |
 | --- | --- |
 | `generate-image` | Generates real images for what you're building (heroes, product shots, illustrations, textures) from inside your agent. See [the generate-image guide](docs/generate-image/README.md). |
-| `blender-loops` | Builds cinematic Blender loops from reference frames. Compare renders with the art, check picture and sound at the cut and [run the same brief across models](skills/blender-loops/references/trial.md). Included with `generate-image`. [Three film briefs](benchmarks/blender-loops/tasks.json) cover occlusion, contact and reflections. |
+| [`blender`](skills/blender/SKILL.md) | Direct photoreal stills, environments, animated shots and short films. Start from a story and reference art, then match the camera, surfaces and lighting in Blender. Includes its own copy of the image CLI. [Compare agents on three briefs](skills/blender/references/trial.md). |
 
 ### Memory
 
@@ -136,7 +137,7 @@ For AI visibility, ask the skill to score a reviewed panel of assistant answers.
 
 ## Validate a checkout
 
-Run `npm test` for the catalog, conductor and website launch suites, `npm run test:skills` for YAML, nested links, brand guidance and offline SEO scenarios, and `uvx --with "pillow<13" pytest tests/generate-image` for image tooling. These checks use fixtures. They do not measure how often a model selects a skill or whether a page will rank.
+Run `npm test` for the catalog, conductor and website launch suites, `npm run test:skills` for YAML, nested links, brand guidance and offline SEO scenarios, and `uvx --with "pillow<13" pytest tests/generate-image tests/blender` for image and Blender tooling. These checks use fixtures. They do not measure how often a model selects a skill or whether a page will rank.
 
 ## Contributing
 

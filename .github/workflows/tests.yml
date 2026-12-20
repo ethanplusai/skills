@@ -28,6 +28,15 @@ jobs:
           enable-cache: false
       - run: npm run test:skills
       - run: python3 -m unittest discover -s tests/benchmarks
+  blender:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: false
+      - run: python3 scripts/pack-blender.py --check
+      - run: uvx --with "pillow<13" pytest tests/blender -v
   generate-image:
     runs-on: macos-15 # Apple Silicon runner
     steps:

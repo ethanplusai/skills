@@ -1,4 +1,0 @@
-interface:
-  display_name: "Blender Loops"
-  short_description: "Make cinematic Blender shots and verify looping playback"
-  default_prompt: "Use $blender-loops to turn my idea into a cinematic Blender loop with a motivated reveal and a seamless return."

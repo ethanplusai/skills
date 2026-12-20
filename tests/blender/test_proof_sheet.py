@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-SCRIPT = Path(__file__).resolve().parents[2] / "skills/blender-loops/scripts/proof_sheet.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "skills/blender/scripts/proof_sheet.py"
 
 
 def run(*args):
