@@ -78,6 +78,16 @@
       ]
     },
     {
+      "name": "blender",
+      "description": "Direct photoreal Blender stills, scenes and films. Generate reference art, develop the story, build the scene and compare rendered proofs.",
+      "category": "media",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/blender"
+      ]
+    },
+    {
       "name": "memory",
       "source": {
         "source": "git-subdir",

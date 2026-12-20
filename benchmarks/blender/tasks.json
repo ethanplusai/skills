@@ -1,0 +1,52 @@
+{
+  "blender": {
+    "revision": 2,
+    "briefs": [
+      {
+        "id": "last-guest",
+        "kind": "still",
+        "size": [
+          1920,
+          1080
+        ],
+        "prompt": "Create one photoreal Blender still of a hotel lobby ten minutes after the last guest left. A half-melted ice sculpture provides the main clue. Use reflections and one human-scale detail to tell the story without people or text. Deliver a 1920 by 1080 image and an editable scene.",
+        "check": "Does the pool touch the base, reflect the right surfaces and lead the eye toward evidence of the missing guest?"
+      },
+      {
+        "id": "meridian",
+        "kind": "shot",
+        "size": [
+          960,
+          540
+        ],
+        "fps": 24,
+        "frames": 144,
+        "audio": true,
+        "prompt": "Make a six-second Blender shot of a blackened brass eclipse instrument on a coastal observatory roof. The instrument catches a last crescent of sunlight, then the sun drops and the receiver goes dark. Make the cause and its consequence visible. Deliver a 960 by 540 movie at 24 fps with sound and an editable scene.",
+        "check": "Does the instrument create a physically plausible patch of light that vanishes as the sun sets?"
+      },
+      {
+        "id": "crossing",
+        "kind": "sequence",
+        "size": [
+          960,
+          540
+        ],
+        "fps": 24,
+        "frames": 288,
+        "audio": true,
+        "prompt": "Direct a twelve-second, three-shot Blender film. A railway signal changes underwater. A train passes the observation window. After it leaves, the observer discovers a hairline crack in the glass. Preserve screen direction and make the discovery legible without titles. Deliver a 960 by 540 film at 24 fps with sound and editable scenes.",
+        "check": "Does the direction of travel carry through the cut, and does the passing light make the final discovery believable?"
+      }
+    ],
+    "protocol": "skills/blender/references/trial.md",
+    "dimensions": [
+      "Story",
+      "Composition",
+      "Physical detail",
+      "Light",
+      "Coherence",
+      "Craft"
+    ]
+  }
+}
