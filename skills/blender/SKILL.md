@@ -5,7 +5,7 @@ description: "Direct and build photoreal Blender stills, products, environments,
 
 # Blender
 
-Start with the viewer. What should they notice, feel or understand? Follow the user's style, format and degree of creative control. Keep approved choices, including motion. Use only the guidance the work needs.
+Start with the viewer. What should they notice, feel or understand? Follow the user's style, format and degree of creative control. Keep approved choices, including motion. Treat the user's preferred take as the starting point even when reviewers favored another. Use only the guidance the work needs.
 
 ## Start from what you have
 
@@ -19,7 +19,7 @@ Start with the viewer. What should they notice, feel or understand? Follow the u
 
 Look at the actual output at viewing size before reading the builder's explanation. A fresh reviewer can do this from the brief, target and render alone. Working solo, put the construction notes aside. For motion, watch the action through its outcome. What reads immediately? What already works and must survive?
 
-- **It delivers.** Keep it and verify the export. A difference from the reference matters when it changes the requested result. Leave taste alone unless the user invites alternatives.
+- **It delivers.** Keep it and verify the export. A difference from the reference matters when it changes the requested result. If the user invites further polish and you can name a visible gain, try one alternative on a copy within budget. Preserve what they liked. Skip the experiment if the difference is only a matter of taste.
 - **Something specific breaks the shot.** Point to the frame or region and say how it affects the viewer. Choose the most consequential fix. Give the artist the problem, what to protect and a visible test of success. Leave implementation open when several solutions could work.
 - **You cannot tell yet.** Get the missing view or run a [reversible diagnostic](references/build.md) that distinguishes plausible causes. Restore the scene afterwards. If evidence is unavailable, state the uncertainty and preserve the best verified take.
 
@@ -27,6 +27,6 @@ Go deeper only where the evidence points. For lost detail, compare the [subject 
 
 ## Choose the take
 
-Compare the original and revision at the same size, angle and moments against the target. Check both the intended improvement and the strongest part of the original. Inspect neighboring frames and the end of the action. Keep the revision when the gain is visible and the protected qualities survive. On a tie, regression or inconclusive result, keep the proven take. Reopen the decision if a required change is still missing. Report unresolved issues.
+Compare the original and revision at the same size, angle and moments against the target. For a close call, use a [blind comparison](references/frames.md). Judge the subject and the whole shot before revealing the labels. If those judgments differ, follow the user's priority. Check both the intended improvement and the strongest part of the original. Inspect neighboring frames and the end of the action. Keep the revision when the gain is visible and the protected qualities survive. On a tie, regression or inconclusive result, keep the proven take. Reopen the decision if a required change is still missing. Report unresolved issues.
 
 Verify the requested files. Reopen the scene with its assets, inspect exported stills and play films with sound at normal speed. See [finishing and delivery](references/finish.md) for export, audio and optional breakdowns. Identify generated art, external finishing, checks performed and any unverified work. Use the [evaluation procedure](references/trial.md) for controlled comparisons.

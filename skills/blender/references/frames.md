@@ -82,8 +82,25 @@ uv run "$BLENDER_SKILL/scripts/proof_sheet.py" \
   --crop 0.23,0.30,0.44,0.38 --out revision.png
 ```
 
-The full frame sits above the same detail from each image. Inspect the source pixels for fine texture. The sheet scales to fit. For a blind look at the subject, add `--detail-only` and choose a fresh output name. This requires both `--revision` and `--crop`. The columns are Target, A and B in the supplied order. Shuffle A and B yourself, keep the key separate and use neutral row labels.
+The full frame sits above the same detail from each image. Inspect the source pixels for fine texture. The sheet scales to fit. To inspect the subject alone, add `--detail-only` and choose a fresh output name. This requires both `--revision` and `--crop`. By default the detail columns are Target, A and B in input order.
 
 1. In the crop, identify the feature that changed and whether the revision made it easier to see. Check a boundary where two surfaces touch or overlap.
 2. In the full image, check where your eye goes first. In motion, follow the cause and its effect through the frame where the effect ends.
 3. If a revision improves the finish but loses the subject, keep the earlier shot. Try moving only the successful change across and verify the combined result. Label any repair made after a comparison separately.
+
+## Compare two takes blind
+
+A strong approved take may already be the best answer. When the user invites exploration, name one visible improvement and one quality that must survive. Give an artist those goals and space to choose a method. An independent attempt can start from the same scene and target without the previous artist's explanation. Work on a copy. Stop when the available time is better spent verifying the chosen take.
+
+For a close decision, add `--blind-key` to a revision sheet. Use neutral names and a fresh key for each shot. Use a single command for all moments of one shot.
+
+```sh
+uv run "$BLENDER_SKILL/scripts/proof_sheet.py" \
+  --revision "Onset" start.png kept1.png new1.png \
+  --revision "Release" end.png kept2.png new2.png \
+  --crop 0.23,0.30,0.44,0.38 --blind-key private/key.json --out review/shot.png
+```
+
+The PNG labels the takes A and B. The JSON maps each letter to `previous` or `candidate`. The script shuffles once per invocation. Each column stays consistent across frames and crops. A separate invocation can reverse the letters.
+
+Give a fresh reviewer only the brief and sheet. Record their choice and the visible reason before reading the key. Check the chosen take in motion when applicable. Keep the proven take on a tie. If the user and reviewer disagree, preserve both judgments in the trial results and follow the user's direction for delivery.
