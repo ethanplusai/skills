@@ -68,3 +68,20 @@ uv run "$BLENDER_SKILL/scripts/proof_sheet.py" --pair detail detail.png proof/fr
 ```
 
 If the highlights align but the shape feels toy-sized, compare the lens height, depth of field, object thickness, rate of motion and scale cues. If the macro is right and the wide is weak, the missing evidence may be in the environment or cast light. Revisit the failed view before adding another shot.
+
+## Decide whether to keep a revision
+
+Compare the same moment from the target, the strongest previous render and the candidate. Use the same display transform for both renders. Pick a crop that includes the feature and the surface or boundary it interacts with. For a moving subject, use a common rectangle large enough for the motion or run a separate comparison at each pose.
+
+```sh
+uv run "$BLENDER_SKILL/scripts/proof_sheet.py" \
+  --revision "Before contact" target1.png kept1.png new1.png \
+  --revision "First contact" target2.png kept2.png new2.png \
+  --crop 0.23,0.30,0.44,0.38 --out revision.png
+```
+
+The full frame sits above the same detail from each image. Inspect the source pixels for fine texture. The sheet scales to fit. For a blind look at the subject, add `--detail-only` and choose a fresh output name. This requires both `--revision` and `--crop`. The columns are Target, A and B in the supplied order. Shuffle A and B yourself, keep the key separate and use neutral row labels.
+
+1. In the crop, identify the feature that changed and whether the revision made it easier to see. Check a boundary where two surfaces touch or overlap.
+2. In the full image, check where your eye goes first. In motion, follow the cause and its effect through the frame where the effect ends.
+3. If a revision improves the finish but loses the subject, keep the earlier shot. Try moving only the successful change across and verify the combined result. Label any repair made after a comparison separately.

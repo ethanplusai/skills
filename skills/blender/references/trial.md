@@ -1,6 +1,8 @@
 # Compare agents on the same creative brief
 
-Pick a case before selecting a model. Give each agent an isolated workspace with the same skill revision, Blender build, hardware, budget and delivery requirements. Use the same user prompt and preserve the first render as well as any revisions. Compare like formats.
+Choose the case and the primary question before running any model. Write down what a viewer must recognize and a failure that would rule out the shot. Decide which views and moments will expose it. Reserve a different case for testing changes inspired by the results.
+
+Use isolated workspaces with the same user prompt, Blender build, hardware, budget and delivery requirements. Pin the guide revision in each condition. Preserve the first render, revisions and the agent's selection. Compare like formats.
 
 ## A single image
 
@@ -18,15 +20,18 @@ Pick a case before selecting a model. Give each agent an isolated workspace with
 
 - **Direction and execution.** Give each agent the same image provider, number of image calls, render time and revision budget. Let it design and generate its own reference frames. This tests the complete workflow.
 - **Matching an approved design.** Give each agent the same reference images and landmark notes. Turn off additional generation for everyone. This tests the build and finish independently of a lucky concept.
-- **Effect of this guide.** Run the same agent with and without the guide under equal conditions, keeping the tools and input art accessible to both.
+- **Finishing a shared scene.** Give each agent the same unfinished file, target and controls. Hold the camera and geometry fixed for a lighting test. This reveals whether the agent can recover the subject once modeling is out of the way.
+- **Effect of this guide.** Compare within each model first. Use a fresh run without the guide and another with it. When revising the guide, include the published version too. Keep access to tools, source art and feedback equal. Record which files were provided, whether the agent could run the tools, and which steps the experiment excluded.
+
+Give each condition the same opportunity to inspect the final candidate and choose between it and its previous proof. Freeze the choice before revealing labels or scores. Report regressions and failed attempts. A forced last revision tests a different behavior from choosing a deliverable.
 
 Save the prompts, references, matched proof sheets, scene, output, elapsed time, interventions and failures. For moving work save the decoded movie report. Distinguish native geometry, projections, external compositing and manual corrections. Separate agent decisions from another model's help. Disclose the render budget and output resolution, especially if comparing previews against finished work.
 
 ## Review blind
 
-Remove model names from review copies, shuffle the order and review at equal size. Check stills at a glance and in a native crop. Watch films once muted and once with sound. Reopen each scene, compare the approved angle to its reference and inspect a second view. Include unfinished entries and label missing evidence.
+Remove model names from review copies and shuffle their order. First compare a [matched subject crop](frames.md) at equal size. Ask what the main object is, what it is made of and what it does. Record that judgment before showing the full frame. Then check the focal hierarchy at delivery size. Report subject and full-frame preferences separately if they differ. A strong background or editable scene cannot compensate for a missing action. Watch films once muted and once with sound. Reopen each scene, compare the approved angle to its reference and inspect a second view. Include unfinished entries and label missing evidence.
 
-Have at least two reviewers score each dimension from 0 to 4. Use 0 for missing or broken, 2 for a readable idea with a visible failure and 4 for convincing execution throughout. Require an observation, crop or timestamp for each mark.
+For a full creative trial, have at least two reviewers score each dimension from 0 to 4. For a narrower test, identify the relevant dimensions in advance and leave locked properties unscored. Use 0 for missing or broken, 2 for a readable idea with a visible failure and 4 for convincing execution throughout. Require an observation, crop or timestamp for each mark.
 
 | Dimension | Evidence |
 | --- | --- |

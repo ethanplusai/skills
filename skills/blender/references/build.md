@@ -10,6 +10,14 @@ Work back from the final picture. A part that fills 900 pixels needs credible co
 4. **Lighting.** Put a luminous window or a dark flag where it will appear in the reflection, including just outside the camera view. Establish the dominant source on a gray proxy. Add indirect color, occlusion and reflected movement where the real materials would see them. If plasma brightens, the facing rail, haze, floor and visor should respond at the same instant with different strength. Preserve texture in highlights and a readable shadow side. An emissive surface alone may leave the set looking unlit.
 5. **Air and motion.** Separate foreground, middle and distance. Place volume in bounded regions with plausible density variation. Have light cross it. Use depth ordering, focus and shutter integration on particles. Give small elements inertia, directional drag and a settling response to the main action. A few near-lens particles can establish scale. Check the darks before increasing density.
 
+## When the subject gets lost
+
+Work at the intended exposure and viewing angle. Compare the feature the viewer needs with its immediate surroundings. A scene can have a full tonal range while the subject is a single dark mass. Preserve a deliberate silhouette if it already tells the story.
+
+- **Dark or metallic parts merge.** Test a broad reflected shape on one plane. Sweep it across the object in low-cost proofs. Where the reflection stops should explain the curvature, thickness or gap. Shape it with a flag or narrower source. If a slot still looks painted on in moving light, inspect its inner wall and bevel in profile. If diffuse material is visible but metal stays black, check what the metal reflects before raising exposure.
+- **A bright source conceals what it does.** Check the emitter, the surface it reaches and an adjacent unlit area. Compare the moments before, during and after the change, with glare off if necessary. A missing response suggests a blocked path, a clipped effect or the wrong receiver. A whole surface changing at once can mean a mask has become constant. Inspect its input before adjusting the grade.
+- **The crop works but the shot fails.** Temporarily suppress the strongest competing reflection or background detail. If the subject reads again, direct attention by changing that distraction. Check the final export in motion before adding detail back.
+
 ## What shows up at full resolution
 
 Start with the material that dominates the frame. Inspect one crop where light grazes the surface and another where two objects meet. If a part fills the frame, enlarge its construction detail before increasing texture resolution. The following tests apply to clean objects just as much as weathered ones.
