@@ -29,6 +29,15 @@ Give each condition the same opportunity to inspect the final candidate and choo
 
 Save the prompts, references, matched proof sheets, scene, output, elapsed time, interventions and failures. For moving work save the decoded movie report. Distinguish native geometry, projections, external compositing and manual corrections. Separate agent decisions from another model's help. Disclose the render budget and output resolution, especially if comparing previews against finished work.
 
+## Test an adaptive review
+
+When testing direction alone, start each model on the same new briefs without a guide. Save each first take once. Within that model and brief, give three independent directors identical copies of the take. Use no guide, a pinned previous guide and the proposed guide. Keep the task wording neutral and the same across conditions. Give everyone the same proof views, optional diagnostic budget, implementation support and chance to keep the first take. If an artist executes the note, pass only the note and common production materials to a fresh artist. Record whether the artist followed it.
+
+Include a separate strong shot selected in advance. Give it the same treatment without announcing its status. Record whether the director proposed a change, whether the attempt helped and which take the director kept. A justified improvement is useful here too. Count unchanged selections as ties with the source. Separate a decision to leave the shot alone from an attempted repair that was rolled back.
+
+Hide the assignments and shuffle the candidates for independent review. Include the original. If two files are identical, give them the same judgment. Report preference within each brief and model, including ties, before summarizing. Separate the result of the proposed edits from the delivered choices. Keep the strong shot separate from new work. If the test shares an unassisted first take, it measures review and selection only.
+
+
 ## Review blind
 
 Remove model names from review copies and shuffle their order. First compare a [matched subject crop](frames.md) at equal size. Ask what the main object is, what it is made of and what it does. Record that judgment before showing the full frame. Then check the focal hierarchy at delivery size. Report subject and full-frame preferences separately if they differ. A strong background or editable scene cannot compensate for a missing action. Watch films once muted and once with sound. Reopen each scene, compare the approved angle to its reference and inspect a second view. Include unfinished entries and label missing evidence.
