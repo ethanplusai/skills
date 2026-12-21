@@ -51,6 +51,8 @@ blender -b --disable-autoexec shot.blend --python-exit-code 1 -P "$BLENDER_SKILL
 
 For a still, request just its single frame. For a shot, use the moments most likely to reveal a problem. Read `proofs.json` for the camera transform, lens and projected object origin. An empty attached to a contact point can make a more useful landmark than a mesh origin. Coordinates refer to the full camera frame before compositor or crop transforms. An object can be behind the lens or outside the frame. Compare the rendered shape too. The script mutes file output nodes for the proof run, leaves the saved scene alone and expects a camera-based shot.
 
+For a [controlled test](build.md), add either `--hide-object NAME` or `--disable-modifier OBJECT MODIFIER`. The original PNG remains in each frame's `file`. Compare it with that frame's `diagnostic.file` in the same folder. The top-level `diagnostic` records the override. A missing target, a hidden object, a disabled modifier or animation that undoes the change can invalidate the run. Check for a completed manifest before interpreting the pictures. A successful override can still yield identical images.
+
 ## Correct the framing before polishing
 
 With a mesh as the track, read `track.mesh_box` for the projected left, top, width and height in frame fractions. These are the evaluated vertices of that object alone, before cropping or occlusion. Children and separate instances are excluded. Empty meshes and meshes crossing the near plane return null. Use a visible part whose edges you can identify in the reference.
