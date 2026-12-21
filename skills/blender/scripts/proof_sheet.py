@@ -6,7 +6,10 @@
 """Compare target frames with one or two Blender renders on a PNG review sheet."""
 
 import argparse
+import json
 import math
+import random
+from contextlib import contextmanager
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageOps
@@ -34,9 +37,9 @@ def panel(sheet, image, col, top):
     sheet.paste(fitted, origin, fitted.getchannel("A"))
 
 
-def proof_sheet(cases, crop, *, revision=False, detail_only=False):
+def proof_sheet(cases, crop, *, revision=False, detail_only=False, blind=False):
     if revision:
-        titles = ["Target", "A", "B"] if detail_only else ["Target", "Previous", "Candidate"]
+        titles = ["Target", "A", "B"] if blind or detail_only else ["Target", "Previous", "Candidate"]
     else:
         titles = ["Storyboard", "Blender render"]
         if crop:
@@ -69,6 +72,19 @@ def proof_sheet(cases, crop, *, revision=False, detail_only=False):
     return sheet
 
 
+@contextmanager
+def new_output(path):
+    """Remove only our new file if the sheet or its key fails to write."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    stream = path.open("xb")
+    try:
+        with stream:
+            yield stream
+    except (OSError, ValueError):
+        path.unlink(missing_ok=True)
+        raise
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
@@ -80,11 +96,20 @@ def main():
     parser.add_argument("--crop", type=region, metavar="X,Y,W,H",
                         help="add matching detail views, measured from top left in fractions of each image")
     parser.add_argument("--detail-only", action="store_true",
-                        help="show just the --revision --crop views as Target, A, B in input order")
+                        help="show only --revision --crop views as Target, A, B (input order by default)")
+    parser.add_argument("--blind-key", type=Path, metavar="KEY.json",
+                        help="shuffle A/B once for the entire --revision sheet and save a separate answer key")
     parser.add_argument("--out", type=Path, required=True, help="new PNG file")
     args = parser.parse_args()
     if args.detail_only and not (args.revision and args.crop):
         parser.error("--detail-only requires --revision and --crop")
+    if args.blind_key:
+        if not args.revision:
+            parser.error("--blind-key requires --revision")
+        if args.blind_key.suffix.lower() != ".json":
+            parser.error("--blind-key must end in .json")
+        if args.blind_key.exists():
+            parser.error(f"refusing to overwrite {args.blind_key}")
     if args.out.suffix.lower() != ".png":
         parser.error("--out must end in .png")
     if args.out.exists():
@@ -93,11 +118,22 @@ def main():
     if any(not label.strip() or len(label.splitlines()) != 1 for label, *_ in cases):
         kind = "revision" if args.revision else "pair"
         parser.error(f"each {kind} needs a nonempty, single-line label")
+    if args.blind_key:
+        # A column follows the same take across every frame and matching crop.
+        roles = ["previous", "candidate"]
+        if random.choice([True, False]):
+            roles.reverse()
+            cases = [(label, target, new, old) for label, target, old, new in cases]
+        key = dict(zip("AB", roles))
     try:
-        sheet = proof_sheet(cases, args.crop, revision=bool(args.revision), detail_only=args.detail_only)
-        args.out.parent.mkdir(parents=True, exist_ok=True)
-        with args.out.open("xb") as out:
+        sheet = proof_sheet(cases, args.crop, revision=bool(args.revision),
+                            detail_only=args.detail_only, blind=bool(args.blind_key))
+        with new_output(args.out) as out:
             sheet.save(out, format="PNG")
+            if args.blind_key:
+                out.flush()
+                with new_output(args.blind_key) as answer:
+                    answer.write((json.dumps(key) + "\n").encode("utf-8"))
     except (OSError, ValueError, Image.DecompressionBombError) as exc:
         parser.error(str(exc))
     print(args.out)

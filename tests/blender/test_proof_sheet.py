@@ -1,5 +1,6 @@
 """Exercise the review-sheet command with local, synthetic images."""
 
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -67,13 +68,23 @@ def test_shared_crop_preserves_pair_and_column_order(pair, tmp_path):
         assert sheet.getpixel((w // 8 - 30, h // 4)) == (255, 0, 0)
 
 
-def test_revision_stacks_matching_details_under_each_case(revision, tmp_path):
+@pytest.mark.parametrize("blind, detail_only", [(False, False), (True, False), (True, True)])
+def test_revision_stacks_matching_details_under_each_case(revision, tmp_path, blind, detail_only):
     target, previous, candidate = revision
     out = tmp_path / "review.png"
+    key = tmp_path / "key.json"
+    options = ["--blind-key", key] if blind else []
+    if detail_only:
+        options.append("--detail-only")
     result = run("--revision", "First", target, previous, candidate,
                  "--revision", "Second", target, candidate, previous,
-                 "--crop", ".5,.5,.5,.5", "--out", out)
+                 "--crop", ".5,.5,.5,.5", *options, "--out", out)
     assert result.returncode == 0, result.stderr
+    order = {"A": "previous", "B": "candidate"}
+    if blind:
+        mapping = json.loads(key.read_text())
+        assert mapping in (order, {"A": "candidate", "B": "previous"})
+        order = mapping
     with Image.open(out) as sheet:
         w, h = sheet.size
         assert w == 3 * 640 + 4 * 16
@@ -81,10 +92,48 @@ def test_revision_stacks_matching_details_under_each_case(revision, tmp_path):
         blue, yellow, light = (0, 0, 255), (255, 255, 0), (51, 62, 73)
         rows = [[red, green, dark], [blue, yellow, light],
                 [red, dark, green], [blue, light, yellow]]
+        if detail_only:
+            rows = rows[1::2]
         # Sample just left of each panel center, outside the lower-right detail.
         for i, expected in enumerate(rows):
-            y = (2 * i + 1) * h // 8
+            if order["A"] == "candidate":
+                expected = [expected[0], expected[2], expected[1]]
+            y = (2 * i + 1) * h // (2 * len(rows))
             assert [sheet.getpixel((w * j // 6 - 30, y)) for j in (1, 3, 5)] == expected
+
+
+@pytest.mark.parametrize("existing", ["review.png", "key.json"])
+def test_blind_revision_requires_two_new_files(revision, tmp_path, existing):
+    out, key = tmp_path / "review.png", tmp_path / "key.json"
+    saved = tmp_path / existing
+    saved.write_bytes(b"original")
+    result = run("--revision", "Visor", *revision, "--blind-key", key, "--out", out)
+    assert result.returncode == 2
+    assert saved.read_bytes() == b"original"
+    assert not (key if saved == out else out).exists()
+
+
+def test_blind_key_write_failure_removes_unusable_sheet(revision, tmp_path):
+    out = tmp_path / "review" / "sheet.png"
+    blocked = tmp_path / "blocked"
+    blocked.write_text("existing file")
+    result = run("--revision", "Visor", *revision, "--out", out,
+                 "--blind-key", blocked / "key.json")
+    assert result.returncode == 2
+    assert not out.exists()
+    assert blocked.read_text() == "existing file"
+
+
+def test_invalid_blind_revision_leaves_no_files(revision, tmp_path):
+    out = tmp_path / "review.png"
+    for args, key in [
+        (("--pair", "Visor", *revision[:2]), tmp_path / "key.json"),
+        (("--revision", "Visor", *revision), tmp_path / "key.txt"),
+        (("--revision", "Visor", *revision[:2], tmp_path / "missing.png"), tmp_path / "key.json"),
+    ]:
+        result = run(*args, "--blind-key", key, "--out", out)
+        assert result.returncode == 2
+        assert not out.exists() and not key.exists()
 
 
 @pytest.mark.parametrize("options, expected", [
