@@ -3,7 +3,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["pillow>=10.1,<13"]
 # ///
-"""Compare storyboard frames with matching Blender renders on a PNG review sheet."""
+"""Compare target frames with one or two Blender renders on a PNG review sheet."""
 
 import argparse
 import math
@@ -34,47 +34,67 @@ def panel(sheet, image, col, top):
     sheet.paste(fitted, origin, fitted.getchannel("A"))
 
 
-def proof_sheet(pairs, crop):
-    titles = ["Storyboard", "Blender render"]
-    if crop:
-        titles += ["Storyboard detail", "Render detail"]
+def proof_sheet(cases, crop, *, revision=False, detail_only=False):
+    if revision:
+        titles = ["Target", "A", "B"] if detail_only else ["Target", "Previous", "Candidate"]
+    else:
+        titles = ["Storyboard", "Blender render"]
+        if crop:
+            titles += ["Storyboard detail", "Render detail"]
+    stacked = revision and crop is not None and not detail_only
+    rows_per_case = 2 if stacked else 1
     pitch = HEADER + HEIGHT + PAD
-    size = PAD + len(titles) * (WIDTH + PAD), HEADER + len(pairs) * pitch
+    size = PAD + len(titles) * (WIDTH + PAD), HEADER + len(cases) * rows_per_case * pitch
     sheet = Image.new("RGB", size, "#16181b")
     draw = ImageDraw.Draw(sheet)
     for i, title in enumerate(titles):
         draw.text((PAD + i * (WIDTH + PAD), PAD), title, "#afbbc5", font_size=17)
-    for row, (label, target, actual) in enumerate(pairs):
-        top = 2 * HEADER + row * pitch
+    for row, (label, *paths) in enumerate(cases):
+        top = 2 * HEADER + row * rows_per_case * pitch
         draw.text((PAD, top - 32), label, "#f6f6f6", font_size=20)
-        for col, path in enumerate([target, actual]):
+        if stacked:
+            draw.text((PAD, top + pitch - 32), f"{label} (detail)", "#f6f6f6", font_size=20)
+        for col, path in enumerate(paths):
             with Image.open(path) as source:
                 image = ImageOps.exif_transpose(source).convert("RGBA")
-            panel(sheet, image, col, top)
+            if not detail_only:
+                panel(sheet, image, col, top)
             if crop:
                 x, y, right, bottom = crop
                 box = (math.floor(x * image.width), math.floor(y * image.height),
                        math.ceil(right * image.width), math.ceil(bottom * image.height))
-                panel(sheet, image.crop(box), col + 2, top)
+                detail_col = col if revision else col + 2
+                detail_top = top + pitch if stacked else top
+                panel(sheet, image.crop(box), detail_col, detail_top)
     return sheet
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pair", action="append", nargs=3, required=True,
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--pair", action="append", nargs=3,
                         metavar=("LABEL", "TARGET", "ACTUAL"), help="repeat for each row")
+    inputs.add_argument("--revision", action="append", nargs=4,
+                        metavar=("LABEL", "TARGET", "PREVIOUS", "CANDIDATE"),
+                        help="repeat for each comparison, with optional detail below each row")
     parser.add_argument("--crop", type=region, metavar="X,Y,W,H",
                         help="add matching detail views, measured from top left in fractions of each image")
+    parser.add_argument("--detail-only", action="store_true",
+                        help="show just the --revision --crop views as Target, A, B in input order")
     parser.add_argument("--out", type=Path, required=True, help="new PNG file")
     args = parser.parse_args()
+    if args.detail_only and not (args.revision and args.crop):
+        parser.error("--detail-only requires --revision and --crop")
     if args.out.suffix.lower() != ".png":
         parser.error("--out must end in .png")
     if args.out.exists():
         parser.error(f"refusing to overwrite {args.out}")
-    if any(not label.strip() or len(label.splitlines()) != 1 for label, _, _ in args.pair):
-        parser.error("each pair needs a nonempty, single-line label")
+    cases = args.revision or args.pair
+    if any(not label.strip() or len(label.splitlines()) != 1 for label, *_ in cases):
+        kind = "revision" if args.revision else "pair"
+        parser.error(f"each {kind} needs a nonempty, single-line label")
     try:
-        sheet = proof_sheet(args.pair, args.crop)
+        sheet = proof_sheet(cases, args.crop, revision=bool(args.revision), detail_only=args.detail_only)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         with args.out.open("xb") as out:
             sheet.save(out, format="PNG")

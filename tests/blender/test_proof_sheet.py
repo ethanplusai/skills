@@ -1,4 +1,4 @@
-"""Exercise the review-sheet command with local, synthetic image pairs."""
+"""Exercise the review-sheet command with local, synthetic images."""
 
 import subprocess
 import sys
@@ -23,6 +23,15 @@ def pair(tmp_path):
         img.paste(detail, (size[0] // 2, size[1] // 2, *size))
         img.save(path)
     return target, actual
+
+
+@pytest.fixture
+def revision(pair, tmp_path):
+    candidate = tmp_path / "candidate.png"
+    image = Image.new("RGB", (80, 80), (24, 36, 48))
+    image.paste((51, 62, 73), (40, 40, 80, 80))
+    image.save(candidate)
+    return *pair, candidate
 
 
 def test_native_aspect_and_transparency(pair, tmp_path):
@@ -56,6 +65,69 @@ def test_shared_crop_preserves_pair_and_column_order(pair, tmp_path):
         assert [sheet.getpixel((w * i // 8, h // 4)) for i in (5, 7)] == [blue, yellow]
         assert [sheet.getpixel((w * i // 8, h * 3 // 4)) for i in (5, 7)] == [yellow, blue]
         assert sheet.getpixel((w // 8 - 30, h // 4)) == (255, 0, 0)
+
+
+def test_revision_stacks_matching_details_under_each_case(revision, tmp_path):
+    target, previous, candidate = revision
+    out = tmp_path / "review.png"
+    result = run("--revision", "First", target, previous, candidate,
+                 "--revision", "Second", target, candidate, previous,
+                 "--crop", ".5,.5,.5,.5", "--out", out)
+    assert result.returncode == 0, result.stderr
+    with Image.open(out) as sheet:
+        w, h = sheet.size
+        assert w == 3 * 640 + 4 * 16
+        red, green, dark = (255, 0, 0), (0, 255, 0), (24, 36, 48)
+        blue, yellow, light = (0, 0, 255), (255, 255, 0), (51, 62, 73)
+        rows = [[red, green, dark], [blue, yellow, light],
+                [red, dark, green], [blue, light, yellow]]
+        # Sample just left of each panel center, outside the lower-right detail.
+        for i, expected in enumerate(rows):
+            y = (2 * i + 1) * h // 8
+            assert [sheet.getpixel((w * j // 6 - 30, y)) for j in (1, 3, 5)] == expected
+
+
+@pytest.mark.parametrize("options, expected", [
+    ([], [(255, 0, 0), (0, 255, 0), (24, 36, 48)]),
+    (["--crop", ".5,.5,.5,.5", "--detail-only"], [(0, 0, 255), (255, 255, 0), (51, 62, 73)]),
+])
+def test_revision_single_row_preserves_colors_and_order(revision, tmp_path, options, expected):
+    out = tmp_path / "review.png"
+    result = run("--revision", "Visor", *revision, *options, "--out", out)
+    assert result.returncode == 0, result.stderr
+    with Image.open(out) as sheet:
+        w, h = sheet.size
+        assert (w, h) == (3 * 640 + 4 * 16, 2 * 42 + 360 + 16)
+        assert [sheet.getpixel((w * j // 6 - 30, h // 2)) for j in (1, 3, 5)] == expected
+
+
+def test_revision_and_pair_are_exclusive(revision, tmp_path):
+    out = tmp_path / "result.png"
+    result = run("--revision", "Visor", *revision, "--pair", "First", *revision[:2], "--out", out)
+    assert result.returncode == 2
+    assert "--revision" in result.stderr and "--pair" in result.stderr
+    assert not out.exists()
+
+
+def test_revision_validates_each_label_and_candidate(revision, tmp_path):
+    out = tmp_path / "result.png"
+    first = ["--revision", "First", *revision]
+    result = run(*first, "--revision", "Two\nlines", *revision, "--out", out)
+    assert result.returncode == 2 and "single-line label" in result.stderr
+    assert not out.exists()
+    result = run(*first, "--revision", "Second", *revision[:2], tmp_path / "missing.png", "--out", out)
+    assert result.returncode == 2 and "missing.png" in result.stderr
+    assert not out.exists()
+
+
+def test_detail_only_requires_revision_and_crop(revision, tmp_path):
+    out = tmp_path / "result.png"
+    for args in [("--revision", "Visor", *revision),
+                 ("--pair", "Visor", *revision[:2], "--crop", ".5,.5,.5,.5")]:
+        result = run(*args, "--detail-only", "--out", out)
+        assert result.returncode == 2
+        assert "--detail-only requires" in result.stderr
+        assert not out.exists()
 
 
 @pytest.mark.parametrize("crop", ["0,0,.8", "nan,0,1,1", "0,0,1,0", ".8,.8,.3,.1"])

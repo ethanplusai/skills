@@ -51,6 +51,8 @@ blender -b --disable-autoexec shot.blend --python-exit-code 1 -P "$BLENDER_SKILL
 
 For a still, request just its single frame. For a shot, use the moments most likely to reveal a problem. Read `proofs.json` for the camera transform, lens and projected object origin. An empty attached to a contact point can make a more useful landmark than a mesh origin. Coordinates refer to the full camera frame before compositor or crop transforms. An object can be behind the lens or outside the frame. Compare the rendered shape too. The script mutes file output nodes for the proof run, leaves the saved scene alone and expects a camera-based shot.
 
+For a [controlled test](build.md), add either `--hide-object NAME` or `--disable-modifier OBJECT MODIFIER`. The original PNG remains in each frame's `file`. Compare it with that frame's `diagnostic.file` in the same folder. The top-level `diagnostic` records the override. A missing target, a hidden object, a disabled modifier or animation that undoes the change can invalidate the run. Check for a completed manifest before interpreting the pictures. A successful override can still yield identical images.
+
 ## Correct the framing before polishing
 
 With a mesh as the track, read `track.mesh_box` for the projected left, top, width and height in frame fractions. These are the evaluated vertices of that object alone, before cropping or occlusion. Children and separate instances are excluded. Empty meshes and meshes crossing the near plane return null. Use a visible part whose edges you can identify in the reference.
@@ -68,3 +70,20 @@ uv run "$BLENDER_SKILL/scripts/proof_sheet.py" --pair detail detail.png proof/fr
 ```
 
 If the highlights align but the shape feels toy-sized, compare the lens height, depth of field, object thickness, rate of motion and scale cues. If the macro is right and the wide is weak, the missing evidence may be in the environment or cast light. Revisit the failed view before adding another shot.
+
+## Decide whether to keep a revision
+
+Compare the same moment from the target, the strongest previous render and the candidate. Use the same display transform for both renders. Pick a crop that includes the feature and the surface or boundary it interacts with. For a moving subject, use a common rectangle large enough for the motion or run a separate comparison at each pose.
+
+```sh
+uv run "$BLENDER_SKILL/scripts/proof_sheet.py" \
+  --revision "Before contact" target1.png kept1.png new1.png \
+  --revision "First contact" target2.png kept2.png new2.png \
+  --crop 0.23,0.30,0.44,0.38 --out revision.png
+```
+
+The full frame sits above the same detail from each image. Inspect the source pixels for fine texture. The sheet scales to fit. For a blind look at the subject, add `--detail-only` and choose a fresh output name. This requires both `--revision` and `--crop`. The columns are Target, A and B in the supplied order. Shuffle A and B yourself, keep the key separate and use neutral row labels.
+
+1. In the crop, identify the feature that changed and whether the revision made it easier to see. Check a boundary where two surfaces touch or overlap.
+2. In the full image, check where your eye goes first. In motion, follow the cause and its effect through the frame where the effect ends.
+3. If a revision improves the finish but loses the subject, keep the earlier shot. Try moving only the successful change across and verify the combined result. Label any repair made after a comparison separately.

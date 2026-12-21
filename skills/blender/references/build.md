@@ -10,6 +10,32 @@ Work back from the final picture. A part that fills 900 pixels needs credible co
 4. **Lighting.** Put a luminous window or a dark flag where it will appear in the reflection, including just outside the camera view. Establish the dominant source on a gray proxy. Add indirect color, occlusion and reflected movement where the real materials would see them. If plasma brightens, the facing rail, haze, floor and visor should respond at the same instant with different strength. Preserve texture in highlights and a readable shadow side. An emissive surface alone may leave the set looking unlit.
 5. **Air and motion.** Separate foreground, middle and distance. Place volume in bounded regions with plausible density variation. Have light cross it. Use depth ordering, focus and shutter integration on particles. Give small elements inertia, directional drag and a settling response to the main action. A few near-lens particles can establish scale. Check the darks before increasing density.
 
+## Isolate a defect
+
+Use this when the same symptom could lead to different repairs. Start with the most consequential mismatch. Save the current take and choose the frame and crop where it is easiest to see. Include a nearby feature that should stay unchanged.
+
+1. **Separate observation from explanation.** “The lettering doubles through the shop window” leaves open whether the sign is duplicated or the pane creates a second image. Inspect the scene for the objects, shader paths and modifiers that could produce either result.
+2. **Predict a difference before rendering.** For example, if the pane contributes the second image, hiding just that pane should leave a single sign. If the lettering still doubles, inspect the sign and the image processing. Keep the camera, pose, seed, color transform, samples and other settings matched. For a motion fault, compare the same instant in both takes.
+3. **Look at the result.** Verify that the override took effect. Compare the same pixels and the unchanged landmark. If hiding the pane helps, the pane is implicated, but its thickness, reflections and edge shading are still candidates. Narrow the test if needed. If the entire sign disappears, the test removed the evidence. Revert and try a different separation. If the budget runs out, describe the uncertainty.
+4. **Repair in the original setup.** Restore the test change first. Correct the supported cause and preserve required surfaces, their reflections and shadows. Compare the reference, original and repaired crop with all layers back on. Inspect the full frame and neighboring poses. If the defect survives or the action suffers, keep the previous take. When another artist will implement the fix, pass along the visible symptom, observed result, specific edit and a check that could reject it.
+
+For a saved scene, the [proof renderer](frames.md) can make a control and a diagnostic PNG per frame without saving changes to the blend. Use a fresh output directory and the actual scene names. Choose one switch per run.
+
+```sh
+blender -b --disable-autoexec shot.blend --python-exit-code 1 -P "$BLENDER_SKILL/scripts/render_proofs.py" -- --out pane-check --frames 36 --hide-object "Shop window"
+blender -b --disable-autoexec shot.blend --python-exit-code 1 -P "$BLENDER_SKILL/scripts/render_proofs.py" -- --out edge-check --frames 36 --disable-modifier "Shop window" "Bevel"
+```
+
+For other causes, use a disposable copy or a temporary override. Substitute one neutral shader to separate surface detail from silhouette, switch off one contributing light to trace a highlight, or bypass one finishing effect to locate a halo. Check for indirect changes such as a removed shadow. A broad override can locate a layer without proving a particular setting.
+
+## When the subject gets lost
+
+Work at the intended exposure and viewing angle. Compare the feature the viewer needs with its immediate surroundings. A scene can have a full tonal range while the subject is a single dark mass. Preserve a deliberate silhouette if it already tells the story.
+
+- **Dark or metallic parts merge.** Test a broad reflected shape on one plane. Sweep it across the object in low-cost proofs. Where the reflection stops should explain the curvature, thickness or gap. Shape it with a flag or narrower source. If a slot still looks painted on in moving light, inspect its inner wall and bevel in profile. If diffuse material is visible but metal stays black, check what the metal reflects before raising exposure.
+- **A bright source conceals what it does.** Check the emitter, the surface it reaches and an adjacent unlit area. Compare the moments before, during and after the change, with glare off if necessary. A missing response suggests a blocked path, a clipped effect or the wrong receiver. A whole surface changing at once can mean a mask has become constant. Inspect its input before adjusting the grade.
+- **The crop works but the shot fails.** Temporarily suppress the strongest competing reflection or background detail. If the subject reads again, direct attention by changing that distraction. Check the final export in motion before adding detail back.
+
 ## What shows up at full resolution
 
 Start with the material that dominates the frame. Inspect one crop where light grazes the surface and another where two objects meet. If a part fills the frame, enlarge its construction detail before increasing texture resolution. The following tests apply to clean objects just as much as weathered ones.
@@ -24,7 +50,7 @@ Start with the material that dominates the frame. Inspect one crop where light g
 | Fog reads as a uniform wash | Look at the darkest nearby surface, the middle distance and the far wall. Is the light shaft blocked where solid objects cross it? | Compare with the volume off. Start with the lowest density that separates the planes. Break it up at room scale and add local pockets near vents or heat. Keep contrast close to the lens. |
 | A luminous effect feels pasted on | Look away from the effect. Can the surrounding surfaces tell you its location, color and intensity? | Test a low and high intensity frame. Keep the bright core, rim structure, scattering and nearby light response adjustable. Let occluders break the spill. Check that bright color channels retain structure before adding glare. |
 
-Choose one diagnostic pass. A neutral clay render reveals scale and contact. A glossy test material shows the shape of the lighting. A normal pass exposes pinched geometry. A depth pass can reveal an incorrect focus plane. Compare the pass with the beauty render from exactly the same camera. Keep the result that fixes the visible problem.
+For pinched geometry, compare a normal pass to the beauty render. A depth pass can reveal a misplaced focus plane.
 
 For a still, inspect the intended viewing size after any downsampling. Tiny repeated patterns can alias. A bright rim can disappear during conversion. Preserve highlight detail, avoid sharpening halos and keep the reference's tonal hierarchy. For motion, carry the same correction across the move and inspect the frames on both sides of contact.
 
